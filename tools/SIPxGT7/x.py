@@ -1,22 +1,36 @@
-from notify import notify
 import sys
 from config import PlayStations
-
+from notify import notify
+def welcome():
+  msg = "SIPxGT7 takes raw 'SIP' and writes it to file."
+  notify.INFO(msg)
+  msg = "SIP: 'Simulator Interface Packet GT7 ver 0.0'."
+  notify.INFO(msg)
+  msg = "Specify SIP PlayStations in config.py."
+  notify.INFO(msg) 
+  shutdown()
 def get_PlayStation():
   PS = check_config()
-  is_validated(PS)
-  PS_search()
+  validate_config(PS)
+  PS_SRCH()
   return PS
-
 def check_config():
-  x = [ (PS_name, ip) for PS_name, ip in PlayStations ]
+  x = [ (name, ip) for name, ip in PlayStations ]
   if not x:
-    notify.FAIL(msg="check config.py")
-    sys.exit(1)
+    welcome()
   PS_name, ip = x[0]
-  #for PS_name, ip in x:notify.PASS(msg=f"{PS_name} {ip}")
   return x
-
+def validate_config(PlayStations):
+  for name, ip in PlayStations:
+    if not is_ip(ip):
+      notify.FAIL(msg=f"{name} {ip}")
+      welcome()
+def is_ip(ip):
+  octet = ip.split('.')
+  return \
+  len(octet) == 4 \
+  and all(x.isdigit() \
+  and 0 <= int(x) <= 255 for x in octet)
 def get_socket(SIP_port):
   import socket
   s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -24,54 +38,65 @@ def get_socket(SIP_port):
   s.bind(('0.0.0.0', SIP_port))
   s.settimeout(.1)
   return s
-
-def is_validated(PS_list):
-  for PS_name, ip in PS_list:
-    if not is_ip(ip):
-      notify.FAIL(msg=f"check config.py {PS_name} {ip}")
-      sys.exit(1)
-    #notify.PASS(msg=f"{PS_name} {ip}")
-
-def is_ip(ip):
-  octet = ip.split('.')
-  return \
-  len(octet) == 4 \
-  and all(x.isdigit() \
-  and 0 <= int(x) <= 255 for x in octet)
-def PS_search():
+def PS_SRCH():
   import socket
   x = []
   for port, ver in [(987, "00020020"), (9302, "00030010")]:
+    SRCH = (f"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:{ver}\n").encode()
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
     s.settimeout(1)
-    SRCH = (f"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:{ver}\n").encode()
     try:
       s.sendto(SRCH, ('255.255.255.255', port))
       while True:
         data, addr = s.recvfrom(512)
-        body = data.decode(errors='replace')
-        #notify.INFO(f"\n{body}")
-        x.append(addr[0])
+        x.append(PS_SRCH_parse(data, addr))
     except socket.timeout: pass
     finally: s.close()
-  if x: notify.INFO(f"PlayStation(s) {x}")
-  else: notify.INFO("no PlayStation")
+  cfgn = {f"{name} {ip}" for name, ip in PlayStations}
+  cfgi = {ip for name, ip in PlayStations}
+  srch = {d['ip'] for d in x}   
+  live = srch & set(cfgi )
+  dead = set(cfgi ) - srch
+  more = srch - set(cfgi )
+  host = {f"{d['host-name']} {d['ip']}" for d in x}
+  if not cfgi:
+    notify.FAIL("check config.py"); shutdown()
+  if cfgn: notify.CFGN(f"{cfgn}")
+  if host: notify.NAME(f"{host}")
+  if not srch: notify.FAIL("check GT7")
+  if live: notify.LIVE(f"{live}")
+  else: notify.FAIL("check GT7")
+  if dead: notify.DEAD(f"{dead}")
+  if more: notify.MORE(f"{more}")
+def PS_SRCH_parse(data: bytes, addr: tuple) -> dict:
+  ip, port = addr
+  lines = data.decode().split('\n')
+  # lines[0] = "HTTP/1.1 200 Ok", rest are key:value
+  fields = {}
+  for line in lines[1:]:
+    if ':' in line:
+      k, v = line.split(':', 1)
+      fields[k.strip()] = v.strip()
+  fields['ip'] = ip
+  fields['port'] = port
+  return fields
+'''
+Example parsed: data, addr
+{'host-id': '00D9D100090B', 'host-type': 'PS4', 'host-name': 'PS4', 'host-request-port': '997', 'device-discovery-protocol-version': '00020020', 'system-version': '14020001', 'ip': '192.168.0.79', 'port': 57080}
 
-  in_config = {ip for _, ip in PlayStations}
-  discovered = set(x)
-  extra = discovered - set(in_config)
-  dead = set(in_config) - discovered
+# Print all of them
+for d in x:
+  print(d)
 
-  if discovered & in_config:
-    notify.PASS(f"{discovered}")
-  else: notify.FAIL(f"check config.py {in_config}")
+# Access one specific field
+print(x[0]['host-type']) # 'PS4'
+print(x[1]['host-id'])   # 'EC748CB7FDA3'
 
-  if dead: notify.FAIL(f"check PlayStation: {dead}")
-
-
+# Get all IPs
+ips = [d['ip'] for d in x]
+'''
 def shutdown():
-  print("\n")
-  notify.STOP()
+  print("\r")
+  #notify.STOP()
   sys.exit()
-
