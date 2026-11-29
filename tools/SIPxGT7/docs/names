@@ -3,11 +3,15 @@ async def HB_send(HB, HB_port, PS_list, PS_socket)
 async def main()
 async def SIP_decryt(SIP_raw)
 async def SIP_get_raw(PS_socket, SIP_size)
-body = data.decode(errors='replace')
+cfgi = {ip for name, ip in PlayStations}
+cfgn = {f"{name} {ip}" for name, ip in PlayStations}
 data, addr = s.recvfrom(512)
-dead = set(in_config) - discovered
+dead = set(cfgi ) - srch
 def action(_x, msg)
+def CFGN(_x, msg=None)
 def check_config()
+def DBUG(_x, msg=None)
+def DEAD(_x, msg=None)
 def _do(_x, msg)
 def FAIL(_x, msg=None)
 def funcname(depth=1)
@@ -17,23 +21,30 @@ def IDLE(_x, msg=None)
 def INFO(_x, msg=None)
 def __init__(_x, name, handler)
 def is_ip(ip)
-def is_validated(PS_list)
+def LIVE(_x, msg=None)
 def modulename(depth=1)
+def MORE(_x, msg=None)
 def msg_body(_x, msg)
+def NAME(_x, msg=None)
 def PASS(_x, msg=None)
-def PS_search()
+def PS_SRCH()
+def PS_SRCH_parse(data
 def shutdown()
-def SIPr(_x, PS_addr, SIP_raw)
+def SIPR(_x, PS_addr, SIP_raw)
 def SIP_size(HB)
+def SRCH(_x, msg=None)
 def STOP(_x, msg=None)
-discovered = set(x)
-extra = discovered - set(in_config)
-file config.py
+def validate_config(PlayStations)
+def welcome()
+duplicates = {n for n in names if names.count(n) > 1}
+fields = {}
+fields['ip'] = ip
+fields[k.strip()] = v.strip()
+fields['port'] = port
 file main.py
 file notify.py
 file SIPx.py
 file x.py
-#for PS_name, ip in x
 from config import PlayStations
 from Crypto.Cipher import Salsa20
 from notify import notify
@@ -41,16 +52,17 @@ from notify import status
 funcname(depth=3),
 funcname(depth=4),
 funcname(depth=5),
-HB = "A" 
 HB = 'A'
 HB_port = 33739
 HB_send.last = 0
 HB_send.last = now
 HB_send.rate = 8
+host = {f"{d['host-name']} {d['ip']}" for d in x}
 if HB == '~'
 if HB == 'A'
 if HB == 'B'
 if HB == 'C'
+if ip == PS_addr
 if len(SIP_raw) == 296
 if len(SIP_raw) == 316
 if len(SIP_raw) == 344
@@ -64,22 +76,29 @@ import socket
 import sys
 import time
 import x
-in_config = {ip for _, ip in PlayStations}
+ip, port = addr
+ips = [d['ip'] for d in x]
 iv1 = int.from_bytes(SIP_raw[0x40
 iv2 = iv1 ^ mask
 key = b"Simulator Interface Packet GT7 ver 0.0"[
+k, v = line.split('
 len(octet) == 4 \
+# lines[0] = "HTTP/1.1 200 Ok", rest are key
+lines = data.decode().split('\n')
+live = srch & set(cfgi )
 loop = asyncio.get_event_loop()
 modulename(depth=4),
+more = srch - set(cfgi )
+msg = "SIP
+msg = "SIPxGT7 takes raw 'SIP' and writes it to file."
+msg = "Specify SIP PlayStations in config.py."
+names = [n for n, ip in PlayStations]
 nonce += iv1.to_bytes(4,"little")
 nonce = iv2.to_bytes(4,"little")
-notify.FAIL(msg="check config.py")
-notify.FAIL(msg=f"check config.py {PS_name} {ip}")
+notify.FAIL(msg=f"{name} {ip}")
 notify = _n("notify", logging.StreamHandler())
-#notify.PASS(msg=f"{PS_name} {ip}")
 now = time.perf_counter()
 octet = ip.split('.')
-PlayStations = [ # uncomment for multiple
 print(f"\r\033[13G{xf}", end="", flush=True)
 print(f"\r\033[2K[ {funcname(depth=1)} ]", end="", flush=True)
 print(f"\r\033[2K{x}", end="", flush=True)
@@ -89,18 +108,20 @@ PS_name, ip = x[0]
 PS_port = 33740
 PS_socket = x.get_socket(PS_port)
 SIP_plaintext = Salsa20.new(key,nonce).decrypt(SIP_raw)
-SIP_raw, PS_addr = await x
+SIP_raw, (PS_addr, port) = await x
 SIP_size = SIPx.SIP_size(HB)
+srch = {d['ip'] for d in x} 
 SRCH = (f"SRCH * HTTP/1.1\ndevice-discovery-protocol-version
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 status = _s("status", logging.FileHandler('tmp'))
 x = []
-xf = f'SIP_raw-{PS_addr}'
+xf = f"SIP_raw-{name}"
+xf = f"SIP_raw-{name}-{n
 x = f.read()
 x = f.read().strip()
 x = int.from_bytes(SIP_plaintext[0
 _x.LOG = logging.getLogger(name)
 _x.LOG.propagate = False
 x = loop.run_in_executor(
-x = [ (PS_name, ip) for PS_name, ip in PlayStations ]
+x = [ (name, ip) for name, ip in PlayStations ]
 x = x[
