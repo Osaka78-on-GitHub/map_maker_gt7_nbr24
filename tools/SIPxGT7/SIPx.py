@@ -25,8 +25,8 @@ async def SIP_get_raw(PS_socket, SIP_size):
   try:
     x = loop.run_in_executor(
     None, PS_socket.recvfrom, SIP_size)
-    SIP_raw, PS_addr = await x
-    if SIP_raw: status.SIPr(PS_addr, SIP_raw)
+    SIP_raw, (PS_addr, port) = await x
+    if SIP_raw: status.SIPR(PS_addr, SIP_raw)
   except TimeoutError:
     status.INFO("check GT7")
 def SIP_size(HB):
@@ -50,10 +50,3 @@ async def HB_send(HB, HB_port, PS_list, PS_socket):
       pass
 HB_send.last = 0
 HB_send.rate = 8
-
-
-
-
-
-
-
