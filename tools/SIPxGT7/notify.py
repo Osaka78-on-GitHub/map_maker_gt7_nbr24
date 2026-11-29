@@ -20,11 +20,18 @@ class scenario:
     _x.LOG.addHandler(handler)
     _x.LOG.propagate = False
   def action(_x, msg): pass
+  def CFGN(_x, msg=None): _do(_x, msg)
+  def DBUG(_x, msg=None): _do(_x, msg)
+  def DEAD(_x, msg=None): _do(_x, msg)
   def FAIL(_x, msg=None): _do(_x, msg)
-  def INFO(_x, msg=None): _do(_x, msg)
-  def PASS(_x, msg=None): _do(_x, msg)
-  def STOP(_x, msg=None): _do(_x, msg)
   def IDLE(_x, msg=None): _do(_x, msg)
+  def INFO(_x, msg=None): _do(_x, msg)
+  def LIVE(_x, msg=None): _do(_x, msg)
+  def MORE(_x, msg=None): _do(_x, msg)
+  def NAME(_x, msg=None): _do(_x, msg)
+  def PASS(_x, msg=None): _do(_x, msg)
+  def SRCH(_x, msg=None): _do(_x, msg)
+  def STOP(_x, msg=None): _do(_x, msg)
 class _n(scenario): pass
 notify = _n("notify", logging.StreamHandler())
 class _s(scenario):
@@ -34,8 +41,16 @@ class _s(scenario):
       x = f.read().strip()
     print(f"\r\033[2K{x}", end="", flush=True)
     open('tmp', 'w').close()
-  def SIPr(_x, PS_addr, SIP_raw):
-    xf = f'SIP_raw-{PS_addr}'
+  def SIPR(_x, PS_addr, SIP_raw):
+    from config import PlayStations
+    names = [n for n, ip in PlayStations]
+    duplicates = {n for n in names if names.count(n) > 1}
+    for n, (name, ip) in enumerate(PlayStations):
+      if ip == PS_addr:
+        if name in duplicates:
+          xf = f"SIP_raw-{name}-{n:02d}"
+        else:
+          xf = f"SIP_raw-{name}"
     print(f"\r\033[2K[ {funcname(depth=1)} ]", end="", flush=True)
     with open(xf, 'wb') as f:
       f.write(SIP_raw)
