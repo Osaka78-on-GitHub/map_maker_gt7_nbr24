@@ -2,13 +2,15 @@ import asyncio
 import x
 import SIPx
 from notify import status
-HB = 'A'
-HB_port = 33739
-PS_port = 33740
-PS_list = x.get_PlayStation()
-PS_socket = x.get_socket(PS_port)
-SIP_size = SIPx.SIP_size(HB)
-
+try:
+  HB = 'A'
+  HB_port = 33739
+  PS_port = 33740
+  PS_list = x.get_PlayStation()
+  PS_socket = x.get_socket(PS_port)
+  SIP_size = SIPx.SIP_size(HB)
+except KeyboardInterrupt:
+  x.shutdown()
 async def main():
   while True:
     for PS_name, ip in PS_list:
