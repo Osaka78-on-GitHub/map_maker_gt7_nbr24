@@ -1,6 +1,8 @@
 # config.py is user configuration for SIPxGT7.
-# SIPxGT7 takes raw ‘Simulator Interface Packet GT7 ver 0.0’ (SIP) and writes it to file.
+# SIPxGT7 takes raw 'SIP' and writes it to file.
+# SIP is 'Simulator Interface Packet GT7 ver 0.0'
 
+# Specify which PlayStations you want SIP from.
 PlayStations = [ 
   #("PlayStation", "<PlayStation ip address>"),
   #("PlayStation", "<PlayStation ip address>"),
