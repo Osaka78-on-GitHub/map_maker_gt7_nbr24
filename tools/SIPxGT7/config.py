@@ -3,6 +3,7 @@
 # SIP is 'Simulator Interface Packet GT7 ver 0.0'
 
 # Specify which PlayStations you want SIP from.
+
 PlayStations = [ 
   #("PlayStation", "<PlayStation ip address>"),
   #("PlayStation", "<PlayStation ip address>"),
