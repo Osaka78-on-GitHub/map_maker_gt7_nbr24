@@ -7,13 +7,13 @@ abbreviation s     #socket
 abbreviation x     #throwaway variable name
 abbreviation xf    #throwaway variable for filename
 abbreviation y     #throwaway variable name
-file x.py          #SIPxGT7 helpers
 file config.py     #user config, blank for github
 file names         #all names used in SIPxGT7
 file tmp           #resusable tmp file
 file main.py       #SIPxGT7 main loop
 file notify.py     #SIPxGT7 writer
 file SIPx.py       #various SIP tools
+file x.py          #SIPxGT7 helpers
 folder __pycache__ #python created
 folder archive     #for milestones
 HB = 'A'         #heartbeart for SIP default
