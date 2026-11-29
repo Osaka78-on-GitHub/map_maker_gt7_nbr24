@@ -1,5 +1,8 @@
+abbreviation cfgi  #config ip address
+abbreviation cfgn  #config name ip
 abbreviation ip    #PlayStation ip address
 abbreviation msg   #generic name for message
+abbreviation n     #number or name
 abbreviation s     #socket
 abbreviation x     #throwaway variable name
 abbreviation xf    #throwaway variable for filename
