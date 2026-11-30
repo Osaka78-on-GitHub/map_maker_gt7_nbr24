@@ -19,4 +19,5 @@ async def main():
 try:
   asyncio.run(main())
 except KeyboardInterrupt:
+  print("\r")
   x.shutdown()
