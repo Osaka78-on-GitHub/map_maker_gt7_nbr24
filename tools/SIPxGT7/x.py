@@ -7,7 +7,9 @@ def welcome():
   msg = "SIP: 'Simulator Interface Packet GT7 ver 0.0'."
   notify.INFO(msg)
   msg = "Specify SIP PlayStations in config.py."
-  notify.INFO(msg) 
+  notify.INFO(msg)
+  msg = "Help docs at SIPxGT7/docs/README.md."
+  notify.INFO(msg)
   shutdown()
 def get_PlayStation():
   PS = check_config()
@@ -36,7 +38,7 @@ def get_socket(SIP_port):
   s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
   s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
   s.bind(('0.0.0.0', SIP_port))
-  s.settimeout(.1)
+  s.settimeout(3)
   return s
 def PS_SRCH():
   import socket
@@ -97,6 +99,4 @@ print(x[1]['host-id'])   # 'EC748CB7FDA3'
 ips = [d['ip'] for d in x]
 '''
 def shutdown():
-  print("\r")
-  #notify.STOP()
   sys.exit()
