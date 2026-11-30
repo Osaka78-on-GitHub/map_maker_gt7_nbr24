@@ -58,7 +58,7 @@ export function openSIPraw() {
     return;
     }
     const buf = new Uint8Array(await f.arrayBuffer());
-    pre.textContent = hexdump(buf);
+    pre.textContent = xxd(buf);
     }, 17);
     }
     sortFeeds();
