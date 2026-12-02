@@ -13,6 +13,7 @@ export function openSIPraw(getDc) {
   const openSIPbtn = document.getElementById("open-SIP-raw");
   const feeds = document.getElementById("feeds");
   const xxdOut = document.getElementById("xxd-out");
+  let xxdPre = null;
   
   function sortFeeds() {
     const divs = [...feeds.children];
@@ -21,7 +22,11 @@ export function openSIPraw(getDc) {
   }
   function data_in(e) {
     const buf = new Uint8Array(e.data);
-    xxdOut.textContent = xxd(buf);
+    if (!xxdPre) {
+    xxdPre = document.createElement("pre");
+    xxdOut.appendChild(xxdPre);
+    }
+    xxdPre.textContent = xxd(buf);
   }
   openSIPbtn.onclick = async () => {
     const handles = await showOpenFilePicker({ multiple: true });
