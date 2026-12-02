@@ -58,7 +58,9 @@ export function openSIPraw(getDc) {
     return;
     }
     const d = getDc();
-    const buf = new Uint8Array(await f.arrayBuffer());
+    let buf;
+    try { buf = new Uint8Array(await f.arrayBuffer()); }
+    catch { return; }
     pre.textContent = xxd(buf);
     if (d) d.send(buf.buffer);
     }, 17);
