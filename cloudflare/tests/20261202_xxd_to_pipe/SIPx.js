@@ -9,7 +9,7 @@ export function xxd(bytes) {
   }
   return s;
 }
-export function openSIPraw() {
+export function openSIPraw(getDc) {
   const openSIPbtn = document.getElementById("open-SIP-raw");
   const feeds = document.getElementById("feeds");
   const xxdOut = document.getElementById("xxd-out");
@@ -57,9 +57,10 @@ export function openSIPraw() {
     wrapper.remove();
     return;
     }
+    const d = getDc();
     const buf = new Uint8Array(await f.arrayBuffer());
     pre.textContent = xxd(buf);
-    if (dc) dc.send(buf.buffer);
+    if (d) d.send(buf.buffer);
     }, 17);
     }
     sortFeeds();
