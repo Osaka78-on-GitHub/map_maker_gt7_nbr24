@@ -1,0 +1,21 @@
+body {
+  flex-direction: column;
+  overflow: hidden;
+}
+#feeds > div > span {
+  font-size: 1em;
+}
+#header {
+  display: flex;
+}
+#filename {
+  overflow: hidden;
+  margin: 0;
+  font-size: 1em;
+}
+pre {
+  font-family: inherit;
+  overflow: hidden;
+  margin: 0;
+  font-size: 1em;
+}
