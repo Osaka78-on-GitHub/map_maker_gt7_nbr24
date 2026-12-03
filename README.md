@@ -98,9 +98,10 @@ This is the big one. The Salsa20 key, packet sizes, masks (0xDEADBEAF / 0xDEADBE
 
 ## Other credits
 
-|                |                                                                                 |
-| -------------- | ------------------------------------------------------------------------------- |
-| Dual Maps Free | Years of inspiration. Thank you [Map Channels](https://dualmaps.com/opensource) |
+|                |                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------                               |
+| Dual Maps Free | Years of inspiration. Thank you [Map Channels](https://dualmaps.com/opensource)                               |
+| Steve Seguin   | My favourite computer programmer. Thank you [VDO.ninja](https://vdo.ninja) |
 
 
 # LET THERE BE LIGHT
