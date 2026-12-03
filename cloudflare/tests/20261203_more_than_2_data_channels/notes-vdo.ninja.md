@@ -1,11 +1,7 @@
 WebRTC one-to-many signaling challenges
-
 Copilot Chat
-
 WebRTC one-to-many signaling challenges
-
 20261115_test_hardcode_stun_android.html
-
 ive hit a major road block
 
 Here's a copy-paste ready summary:
@@ -559,14 +555,11 @@ any of them can publish telem
 
 eventually something is going to have to track
 
-blocked ips
-current public rooms
-current private rooms
-
-
-and somehow share blocked ips 
-
-and somehow a staging area to see all the current rooms
+- blocked ips
+- current public rooms
+- current private rooms
+- and somehow share blocked ips 
+- and somehow a staging area to see all the current rooms
 
 
 but i think the first thing that needs to get solved is one room with many publishers and many viewers
@@ -695,6 +688,5 @@ It's a dumb switchboard. It knows who's in the room, it routes JSON messages by 
 ---
 
 Want me to write the Phase 1 code when you're ready, or do you want to chew on this plan first?
-
 
 
