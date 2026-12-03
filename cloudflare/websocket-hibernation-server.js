@@ -10,7 +10,7 @@ import { DurableObject } from "cloudflare:workers";
 // Worker
 export default {
 	async fetch(request, env, ctx) {
-		if (request.url.endsWith("/websocket")) {
+		if (request.url.endsWith("/world")) {
 			const upgradeHeader = request.headers.get("Upgrade");
 			if (!upgradeHeader || upgradeHeader !== "websocket") {
 				return new Response("Worker expected Upgrade: websocket", {
