@@ -43,7 +43,12 @@ export function get_WebRTC(stun_urls, onMessage) {
     return;
     }
     if (msg.type === "peer-left") {
-    if (msg.peerID === targetUUID) pc.close();
+    if (msg.peerID === targetUUID) {
+    pc.close();
+    targetUUID = null;
+    offered = false;
+    dc = null;
+    }
     return;
     }
     if (msg.type === "offer") {
