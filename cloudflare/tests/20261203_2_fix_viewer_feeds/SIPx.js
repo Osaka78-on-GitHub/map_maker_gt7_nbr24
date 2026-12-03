@@ -23,6 +23,7 @@ export function openSIPraw(getDc, createChannel) {
   }
 
   function data_in(e, label) {
+    console.log(label, performance.now());
     const buf = new Uint8Array(e.data);
     let panel = panels.get(label);
     if (!panel) {
