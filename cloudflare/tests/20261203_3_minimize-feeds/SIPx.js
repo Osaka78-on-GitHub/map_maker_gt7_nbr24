@@ -19,11 +19,20 @@ export function openSIPraw(getDc, createChannel) {
   function makeFeed(label, parent, onClose) {
     const wrapper = document.createElement("div");
     const span = document.createElement("span");
-    const space = document.createElement("span");
+    const space1 = document.createElement("span");
+    const min = document.createElement("button");
+    const space2 = document.createElement("span");
     const close = document.createElement("button");
     const pre = document.createElement("pre");
     span.textContent = label;
-    space.textContent = "\u0020";
+    space1.textContent = "\u0020";
+    min.textContent = "-";
+    min.style.cursor = "pointer";
+    min.onclick = () => {
+      pre.style.display = pre.style.display === "none" ? "" : "none";
+      min.textContent = pre.style.display === "none" ? "+" : "-";
+    };
+    space2.textContent = "\u0020";
     close.textContent = "x";
     close.style.cursor = "pointer";
     close.onclick = () => {
@@ -31,7 +40,9 @@ export function openSIPraw(getDc, createChannel) {
       wrapper.remove();
     };
     wrapper.appendChild(span);
-    wrapper.appendChild(space);
+    wrapper.appendChild(space1);
+    wrapper.appendChild(min);
+    wrapper.appendChild(space2);
     wrapper.appendChild(close);
     wrapper.appendChild(pre);
     parent.appendChild(wrapper);
