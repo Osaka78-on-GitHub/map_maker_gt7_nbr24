@@ -67,7 +67,7 @@ export function openSIPraw(getDc) {
     try { buf = new Uint8Array(await f.arrayBuffer()); }
     catch { return; }
     pre.textContent = xxd(buf);
-    if (d) d.send(buf.buffer);
+    if (d && d.readyState === "open") d.send(buf.buffer);
     }, 17);
     }
     sortFeeds();
