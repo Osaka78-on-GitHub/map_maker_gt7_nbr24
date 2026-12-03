@@ -4,5 +4,5 @@ import { xxd } from './SIPx.js';
 const stun_urls = await loadStunUrls();
 const xxdOut = document.getElementById('xxd-out');
 let webrtc;
-const data_in = openSIPraw(() => webrtc?.dc);
+const data_in = openSIPraw(() => webrtc?.getAllDc());
 webrtc = get_WebRTC(stun_urls, data_in);   
