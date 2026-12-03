@@ -20,6 +20,7 @@ const ROOM = 'world';
 export function get_WebRTC(stun_urls, onMessage) {
   let myUUID = null;
   const peers = new Map();
+  const feedChannels = new Map();
   const w = new WebSocket('wss://'
   + WORKER + '/' + ROOM);
   function connectTo(targetUUID) {
@@ -42,11 +43,21 @@ export function get_WebRTC(stun_urls, onMessage) {
       dc.onmessage = (ev) => onMessage(
       ev, e.channel.label);
     };
-
     pc.onconnectionstatechange = () => {
+      if (pc.connectionState === "connected") {
+        for (const [label, arr] of feedChannels) {
+          if (!pc._labels) pc._labels = new Set();
+          if (!pc._labels.has(label)) {
+            const ch = pc.createDataChannel(label);
+            ch.onmessage = (ev) => onMessage(ev, label);
+            arr.push(ch);
+            pc._labels.add(label);
+          }
+        }
+      }
       if ([
-      "closed", 
-      "failed", 
+      "closed",
+      "failed",
       "disconnected"
       ].includes(pc.connectionState)) {
         peers.delete(targetUUID);
@@ -69,7 +80,6 @@ export function get_WebRTC(stun_urls, onMessage) {
   }
   w.onmessage = async (e) => {
     const msg = JSON.parse(e.data);
-
     if (msg.type === "assigned") {
       myUUID = msg.peerID;
       w.send(JSON.stringify({ type: "join" }));
@@ -121,7 +131,6 @@ export function get_WebRTC(stun_urls, onMessage) {
     get dc() {
       for (const { dc } of peers.values()) {
         if (dc && dc.readyState === "open") return dc;
-        
       }
       return null;
     },
@@ -134,15 +143,20 @@ export function get_WebRTC(stun_urls, onMessage) {
       return result;
     },
     createChannel(label) {
-      const channels = [];
+      if (!feedChannels.has(label)) feedChannels.set(label, []);
+      const arr = feedChannels.get(label);
       for (const {pc} of peers.values()) {
         if (pc.connectionState === "connected") {
-          const ch = pc.createDataChannel(label);
-          ch.onmessage = (ev) => onMessage(ev, label);
-          channels.push(ch);
+          if (!pc._labels) pc._labels = new Set();
+          if (!pc._labels.has(label)) {
+            const ch = pc.createDataChannel(label);
+            ch.onmessage = (ev) => onMessage(ev, label);
+            arr.push(ch);
+            pc._labels.add(label);
+          }
         }
       }
-      return channels;
+      return arr;
     }
   };
-}
+}   
