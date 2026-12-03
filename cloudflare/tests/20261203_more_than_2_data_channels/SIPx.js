@@ -62,12 +62,12 @@ export function openSIPraw(getDc) {
     wrapper.remove();
     return;
     }
-    const d = getDc();
+    const dcs = getDc();
     let buf;
     try { buf = new Uint8Array(await f.arrayBuffer()); }
     catch { return; }
     pre.textContent = xxd(buf);
-    if (d && d.readyState === "open") d.send(buf.buffer);
+    if (dcs) for (const ch of dcs) ch.send(buf.buffer);
     }, 17);
     }
     sortFeeds();
