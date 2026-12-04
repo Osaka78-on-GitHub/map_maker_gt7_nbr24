@@ -42,7 +42,7 @@ Even the most pessimistic case (lowest-end drive, worst-case amplification) give
 
 #### House fire
 
-Same answer as before: **no meaningful risk.** A 296-byte write at 60 Hz draws negligible current and generates no significant heat. Your house is not going to burn down because of a GT7 telemetry packet.
+**No meaningful risk.** A 296-byte write at 60 Hz draws negligible current and generates no significant heat. Your house is not going to burn down because of a GT7 telemetry packet.
 
 **TL;DR:** You'd need to run this for roughly **25–30 years minimum** before write endurance even becomes a theoretical concern on a budget drive — and in reality the drive will die of old age first. Log away.
 
