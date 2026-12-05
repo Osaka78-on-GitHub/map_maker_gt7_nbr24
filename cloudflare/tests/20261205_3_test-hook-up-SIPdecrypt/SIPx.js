@@ -77,7 +77,7 @@ export function SIPfeeds(getDc, createChannel) {
     let x = SIPye.get(label);
     if (!x) { 
       x = makeFeed(
-        label, SIPxxd, () => SIPye.delete(label));
+        label, SIPme, () => SIPye.delete(label));
       SIPye.set(label, x);
     }
     x.SIPpre.textContent = xxd(SIP_raw)
@@ -107,7 +107,8 @@ export function SIPfeeds(getDc, createChannel) {
           return;
         }
         let SIP_raw;
-        try { SIP_raw = new Uint8Array(await f.arrayBuffer()); }
+        try { SIP_raw = new Uint8Array(
+        await f.arrayBuffer()); }
         catch { return; }
         SIPpre.textContent = xxd(SIP_raw);
         if (chs) for (const ch of chs) {
