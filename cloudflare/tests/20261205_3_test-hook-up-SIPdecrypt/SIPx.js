@@ -1,4 +1,5 @@
 import { salsa20 } from 'https://esm.sh/@noble/ciphers/salsa';
+
 export function SIPdecrypt(SIP_raw) {
   let x = SIP_raw
   const key = new TextEncoder().encode(
@@ -25,12 +26,13 @@ export function SIPdecrypt(SIP_raw) {
   if (z.getUint32(0, true) !== 0x47375330) return null;
   return SIP_plaintext;
 }
+
 export function SIPfeeds(getDc, createChannel) {
   const SIPopenBtn = document.getElementById("SIPopen");
   const SIPme = document.getElementById("SIPme");
   const SIPye = new Map();
-  const SIPxxd = document.getElementById("SIPxxd");
-  function makeFeed(label, parent, onClose) {
+
+  function makeFeed(label, onClose) {
     const SIPdiv = document.createElement("div");
     const SIPid = document.createElement("span");
     const s1 = document.createElement("span");
@@ -60,9 +62,10 @@ export function SIPfeeds(getDc, createChannel) {
     SIPdiv.appendChild(s2);
     SIPdiv.appendChild(more);
     SIPdiv.appendChild(SIPpre);
-    parent.appendChild(SIPdiv);
+    SIPme.appendChild(SIPdiv);
     return { SIPdiv, SIPpre };
   }
+
   function SIPsort() {
     const divs = [...SIPme.children];
     divs.sort((a, b) => a.querySelector("span")
@@ -71,46 +74,49 @@ export function SIPfeeds(getDc, createChannel) {
       .textContent));
     divs.forEach(el => SIPme.appendChild(el));
   }
-  function data_in(e, label) {
-    const SIP_raw = new Uint8Array(e.data);
-    const SIP_plaintext = SIPdecrypt(SIP_raw)
-    let x = SIPye.get(label);
-    if (!x) { 
-      x = makeFeed(
-        label, SIPme, () => SIPye.delete(label));
-      SIPye.set(label, x);
-    }
+
+  function SIPshow(label, SIP_raw) {
+    const x = SIPye.get(label);
+    if (!x) return;
+    const SIP_plaintext = SIPdecrypt(SIP_raw);
     x.SIPpre.textContent = xxd(SIP_raw)
-                         + "\n"
-                         + xxd(SIP_plaintext);
+      + "\n"
+      + xxd(SIP_plaintext);
   }
+
+  function data_in(e, label) {
+    SIPshow(label, new Uint8Array(e.data));
+  }
+
   SIPopenBtn.onclick = async () => {
     const handles = await showOpenFilePicker({ multiple: true });
     for (const handle of handles) {
       const file = await handle.getFile();
       const SIPsize = [296, 316, 344, 368];
       if (!SIPsize.includes(file.size)) continue;
-      if ([...SIPme.children].some(d => d.querySelector("span").textContent === file.name)) continue;
+      if (SIPye.has(file.name)) continue;
 
       const chs = createChannel(file.name);
-      const { SIPdiv, SIPpre } = makeFeed(file.name, SIPme, () => {
+      const { SIPdiv, SIPpre } = makeFeed(file.name, () => {
         clearInterval(SIPdiv._id);
+        SIPye.delete(file.name);
         if (chs) for (const ch of chs) ch.close();
       });
+      SIPye.set(file.name, { SIPdiv, SIPpre });
       SIPdiv._id = setInterval(async () => {
         const f = await handle.getFile();
         if (f.size === 0) return;
         if (!SIPsize.includes(f.size)) {
           clearInterval(SIPdiv._id);
+          SIPye.delete(file.name);
           if (chs) for (const ch of chs) ch.close();
           SIPdiv.remove();
           return;
         }
         let SIP_raw;
-        try { SIP_raw = new Uint8Array(
-        await f.arrayBuffer()); }
+        try { SIP_raw = new Uint8Array(await f.arrayBuffer()); }
         catch { return; }
-        SIPpre.textContent = xxd(SIP_raw);
+        SIPshow(file.name, SIP_raw);
         if (chs) for (const ch of chs) {
           if (ch.readyState === "open")
             ch.send(SIP_raw.buffer);
@@ -119,8 +125,10 @@ export function SIPfeeds(getDc, createChannel) {
     }
     SIPsort();
   };
+
   return data_in;
 }
+
 export function xxd(bytes) {
   let s = "";
   for (let i = 0; i < bytes.length; i += 16) {
@@ -137,4 +145,4 @@ export function xxd(bytes) {
       .padEnd(48) + "  " + ascii + "\n";
   }
   return s;
-}
+}   
