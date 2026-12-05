@@ -34,7 +34,7 @@ export function SIPfeeds(getDc, createChannel) {
     const SIPdiv = document.createElement("div");
     const SIPid = document.createElement("span");
     const s1 = document.createElement("span");
-    const min = document.createElement("button");
+    const more = document.createElement("button");
     const s2 = document.createElement("span");
     const close = document.createElement("button");
     const SIPpre = document.createElement("pre");
@@ -56,7 +56,7 @@ export function SIPfeeds(getDc, createChannel) {
     };
     SIPdiv.appendChild(SIPid);
     SIPdiv.appendChild(s1);
-    SIPdiv.appendChild(min);
+    SIPdiv.appendChild(more);
     SIPdiv.appendChild(s2);
     SIPdiv.appendChild(close);
     SIPdiv.appendChild(SIPpre);
