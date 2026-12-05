@@ -26,13 +26,30 @@ export function SIPdecrypt(SIP_raw) {
   if (z.getUint32(0, true) !== 0x47375330) return null;
   return SIP_plaintext;
 }
-
+export function xxd(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 16) {
+    const raw = Array
+      .from(bytes.slice(i, i + 16))
+      .map(b => b.toString(16)
+      .padStart(2, "0")).join(" ");
+    const ascii = Array
+      .from(bytes.slice(i, i + 16))
+      .map(b => b >= 0x20 && b < 0x7f ? String
+      .fromCharCode(b) : ".").join("");
+    s += i.toString(16)
+      .padStart(3, "0") + "  " + raw
+      .padEnd(48) + "  " + ascii + "\n";
+  }
+  return s;
+}
 export function SIPfeeds(getDc, createChannel) {
   const SIPopenBtn = document.getElementById("SIPopen");
   const SIPme = document.getElementById("SIPme");
+  const SIPthem = document.getElementById("SIPthem");
   const SIPye = new Map();
 
-  function makeFeed(label, onClose) {
+  function makeFeed(label, parent, onClose) {
     const SIPdiv = document.createElement("div");
     const SIPid = document.createElement("span");
     const s1 = document.createElement("span");
@@ -62,7 +79,7 @@ export function SIPfeeds(getDc, createChannel) {
     SIPdiv.appendChild(s2);
     SIPdiv.appendChild(more);
     SIPdiv.appendChild(SIPpre);
-    SIPme.appendChild(SIPdiv);
+    parent.appendChild(SIPdiv);
     return { SIPdiv, SIPpre };
   }
 
@@ -74,7 +91,7 @@ export function SIPfeeds(getDc, createChannel) {
     }
     const SIP_plaintext = SIPdecrypt(SIP_raw);
     x.SIPpre.textContent = xxd(SIP_raw) + "\n" + xxd(SIP_plaintext);
-  }   
+  }
 
   function data_in(e, label) {
     SIPshow(label, new Uint8Array(e.data), SIPthem);
@@ -89,20 +106,16 @@ export function SIPfeeds(getDc, createChannel) {
       if (SIPye.has(file.name)) continue;
 
       const chs = createChannel(file.name);
-      const { SIPdiv, SIPpre } = makeFeed(file.name, () => {
-        clearInterval(SIPdiv._id);
-        SIPye.delete(file.name);
-        if (chs) for (const ch of chs) ch.close();
-      });
-      SIPye.set(file.name, { SIPdiv, SIPpre });
-      SIPdiv._id = setInterval(async () => {
+      SIPshow(file.name, new Uint8Array(await file.arrayBuffer()), SIPme);
+      const x = SIPye.get(file.name);
+      x.SIPdiv._id = setInterval(async () => {
         const f = await handle.getFile();
         if (f.size === 0) return;
         if (!SIPsize.includes(f.size)) {
-          clearInterval(SIPdiv._id);
+          clearInterval(x.SIPdiv._id);
           SIPye.delete(file.name);
           if (chs) for (const ch of chs) ch.close();
-          SIPdiv.remove();
+          x.SIPdiv.remove();
           return;
         }
         let SIP_raw;
@@ -115,26 +128,7 @@ export function SIPfeeds(getDc, createChannel) {
         }
       }, 17);
     }
-    SIPsort();
   };
 
   return data_in;
 }
-
-export function xxd(bytes) {
-  let s = "";
-  for (let i = 0; i < bytes.length; i += 16) {
-    const raw = Array
-      .from(bytes.slice(i, i + 16))
-      .map(b => b.toString(16)
-      .padStart(2, "0")).join(" ");
-    const ascii = Array
-      .from(bytes.slice(i, i + 16))
-      .map(b => b >= 0x20 && b < 0x7f ? String
-      .fromCharCode(b) : ".").join("");
-    s += i.toString(16)
-      .padStart(3, "0") + "  " + raw
-      .padEnd(48) + "  " + ascii + "\n";
-  }
-  return s;
-}   
