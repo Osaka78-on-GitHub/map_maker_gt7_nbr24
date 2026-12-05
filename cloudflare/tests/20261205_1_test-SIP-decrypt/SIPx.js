@@ -44,7 +44,7 @@ export function SIPfeeds(getDc, createChannel) {
     more.style.cursor = "pointer";
     more.onclick = () => {
       SIPpre.style.display = SIPpre.style.display === "none" ? "" : "none";
-      more.textContent = SIPpre.style.display === "none" ? "<" : ">";
+      more.textContent = SIPpre.style.display === "none" ? ">" : "<";
     };
     SIPpre.style.display = "none";
     s2.textContent = "\u0020";
