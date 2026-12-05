@@ -76,8 +76,11 @@ export function SIPfeeds(getDc, createChannel) {
   }
 
   function SIPshow(label, SIP_raw) {
-    const x = SIPye.get(label);
-    if (!x) return;
+    let x = SIPye.get(label);
+    if (!x) {
+      x = makeFeed(label, () => SIPye.delete(label));
+      SIPye.set(label, x);
+    }
     const SIP_plaintext = SIPdecrypt(SIP_raw);
     x.SIPpre.textContent = xxd(SIP_raw)
       + "\n"
