@@ -68,12 +68,16 @@ export function SIPfeeds(getDc, createChannel) {
 
   function SIPsort() {
     const divs = [...SIPme.children];
-    divs.sort((a, b) => a.querySelector("span")
-      .textContent
-      .localeCompare(b.querySelector("span")
-      .textContent));
+    divs.sort((a, b) => {
+      const an = a.querySelector("span").textContent;
+      const bn = b.querySelector("span").textContent;
+      const am = SIPmine.has(an) ? 0 : 1;
+      const bm = SIPmine.has(bn) ? 0 : 1;
+      if (am !== bm) return am - bm;
+      return an.localeCompare(bn);
+    });
     divs.forEach(el => SIPme.appendChild(el));
-  }
+  }   
 
   function SIPshow(label, SIP_raw) {
     let x = SIPye.get(label);
