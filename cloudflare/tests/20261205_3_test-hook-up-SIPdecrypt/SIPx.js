@@ -46,7 +46,7 @@ export function xxd(bytes) {
 export function SIPfeeds(getDc, createChannel) {
   const SIPopenBtn = document.getElementById("SIPopen");
   const SIPme = document.getElementById("SIPme");
-  const SIPthem = document.getElementById("SIPthem");
+  const world = document.getElementById("world");
   const SIPye = new Map();
 
   function makeFeed(label, parent, onClose) {
@@ -100,7 +100,7 @@ export function SIPfeeds(getDc, createChannel) {
   }
 
   function data_in(e, label) {
-    SIPshow(label, new Uint8Array(e.data), SIPthem);
+    SIPshow(label, new Uint8Array(e.data), world);
   }
 
   SIPopenBtn.onclick = async () => {
