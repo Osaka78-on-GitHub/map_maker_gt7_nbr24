@@ -66,33 +66,18 @@ export function SIPfeeds(getDc, createChannel) {
     return { SIPdiv, SIPpre };
   }
 
-  function SIPsort() {
-    const divs = [...SIPme.children];
-    divs.sort((a, b) => {
-      const an = a.querySelector("span").textContent;
-      const bn = b.querySelector("span").textContent;
-      const am = SIPmine.has(an) ? 0 : 1;
-      const bm = SIPmine.has(bn) ? 0 : 1;
-      if (am !== bm) return am - bm;
-      return an.localeCompare(bn);
-    });
-    divs.forEach(el => SIPme.appendChild(el));
-  }   
-
-  function SIPshow(label, SIP_raw) {
+  function SIPshow(label, SIP_raw, parent) {
     let x = SIPye.get(label);
     if (!x) {
-      x = makeFeed(label, () => SIPye.delete(label));
+      x = makeFeed(label, parent, () => SIPye.delete(label));
       SIPye.set(label, x);
     }
     const SIP_plaintext = SIPdecrypt(SIP_raw);
-    x.SIPpre.textContent = xxd(SIP_raw)
-      + "\n"
-      + xxd(SIP_plaintext);
-  }
+    x.SIPpre.textContent = xxd(SIP_raw) + "\n" + xxd(SIP_plaintext);
+  }   
 
   function data_in(e, label) {
-    SIPshow(label, new Uint8Array(e.data));
+    SIPshow(label, new Uint8Array(e.data), SIPthem);
   }
 
   SIPopenBtn.onclick = async () => {
@@ -123,7 +108,7 @@ export function SIPfeeds(getDc, createChannel) {
         let SIP_raw;
         try { SIP_raw = new Uint8Array(await f.arrayBuffer()); }
         catch { return; }
-        SIPshow(file.name, SIP_raw);
+        SIPshow(file.name, SIP_raw, SIPme);
         if (chs) for (const ch of chs) {
           if (ch.readyState === "open")
             ch.send(SIP_raw.buffer);
