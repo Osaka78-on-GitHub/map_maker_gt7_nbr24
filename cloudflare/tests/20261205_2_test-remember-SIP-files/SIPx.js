@@ -40,25 +40,25 @@ export function SIPfeeds(getDc, createChannel) {
     const SIPpre = document.createElement("pre");
     SIPid.textContent = label;
     s1.textContent = "\u0020";
+    more.textContent = ">";
+    more.style.cursor = "pointer";
+    more.onclick = () => {
+      SIPpre.style.display = SIPpre.style.display === "none" ? "" : "none";
+      more.textContent = SIPpre.style.display === "none" ? "<" : ">";
+    };
+    SIPpre.style.display = "none";
+    s2.textContent = "\u0020";
     close.textContent = "x";
     close.style.cursor = "pointer";
     close.onclick = () => {
       onClose();
       SIPdiv.remove();
     };
-    s2.textContent = "\u0020";
-    more.textContent = ">";
-    more.style.cursor = "pointer";
-    more.onclick = () => {
-      SIPpre.style.display = SIPpre.style.display === "none" ? "" : "none";
-      more.textContent = SIPpre.style.display === "none" ? ">" : "<";
-    };
-    SIPpre.style.display = "none";
     SIPdiv.appendChild(SIPid);
     SIPdiv.appendChild(s1);
-    SIPdiv.appendChild(close);
-    SIPdiv.appendChild(s2);
     SIPdiv.appendChild(more);
+    SIPdiv.appendChild(s2);
+    SIPdiv.appendChild(close);
     SIPdiv.appendChild(SIPpre);
     parent.appendChild(SIPdiv);
     return { SIPdiv, SIPpre };
@@ -81,23 +81,8 @@ export function SIPfeeds(getDc, createChannel) {
     }
     x.SIPpre.textContent = xxd(SIP_raw);
   }
-  function SIPdb(handles) {
-    return new Promise((res, rej) => {
-      const req = indexedDB.open("SIPx", 1);
-      req.onupgradeneeded = () => req.result.createObjectStore("handles");
-      req.onsuccess = () => {
-        const tx = req.result.transaction("handles", "readwrite");
-        for (const h of handles)
-          tx.objectStore("handles").put(h, h.name);
-        tx.oncomplete = res;
-        tx.onerror = () => rej(tx.error);
-      };
-      req.onerror = () => rej(req.error);
-    });
-}
   SIPopenBtn.onclick = async () => {
     const handles = await showOpenFilePicker({ multiple: true });
-    await SIPdb(handles)
     for (const handle of handles) {
       const file = await handle.getFile();
       const SIPsize = [296, 316, 344, 368];
@@ -130,18 +115,7 @@ export function SIPfeeds(getDc, createChannel) {
     }
     SIPsort();
   };
-  return { data_in, load: SIPload() };
-}
-function SIPload() {
-  return new Promise((res, rej) => {
-    const req = indexedDB.open("SIPx", 1);
-    req.onsuccess = () => {
-      const tx = req.result.transaction("handles").objectStore("handles").getAll();
-      tx.onsuccess = () => res(tx.result);
-      tx.onerror = () => rej(tx.error);
-    };
-    req.onerror = () => rej(req.error);
-  });
+  return data_in;
 }
 export function xxd(bytes) {
   let s = "";
