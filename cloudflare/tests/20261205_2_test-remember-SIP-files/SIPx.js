@@ -82,7 +82,7 @@ export function SIPfeeds(getDc, createChannel) {
     x.SIPpre.textContent = xxd(SIP_raw);
   }
   SIPopenBtn.onclick = async () => {
-    const handles = await showOpenFilePicker({ multiple: true });
+    const handles = await showOpenFilePicker({ multiple: true, id: "SIP_raw" });
     for (const handle of handles) {
       const file = await handle.getFile();
       const SIPsize = [296, 316, 344, 368];
