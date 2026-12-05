@@ -56,9 +56,9 @@ export function SIPfeeds(getDc, createChannel) {
     SIPpre.style.display = "none";
     SIPdiv.appendChild(SIPid);
     SIPdiv.appendChild(s1);
-    SIPdiv.appendChild(more);
-    SIPdiv.appendChild(s2);
     SIPdiv.appendChild(close);
+    SIPdiv.appendChild(s2);
+    SIPdiv.appendChild(more);
     SIPdiv.appendChild(SIPpre);
     parent.appendChild(SIPdiv);
     return { SIPdiv, SIPpre };
