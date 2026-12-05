@@ -94,6 +94,17 @@ export function SIPfeeds(getDc, createChannel) {
       };
       req.onerror = () => rej(req.error);
     });
+  function SIPload() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open("SIPx", 1);
+    req.onsuccess = () => {
+      const tx = req.result.transaction("handles").objectStore("handles").getAll();
+      tx.onsuccess = () => res(tx.result);
+      tx.onerror = () => rej(tx.error);
+    };
+    req.onerror = () => rej(req.error);
+  });
+}
 }
   SIPopenBtn.onclick = async () => {
     const handles = await showOpenFilePicker({ multiple: true });
@@ -130,7 +141,7 @@ export function SIPfeeds(getDc, createChannel) {
     }
     SIPsort();
   };
-  return data_in;
+  return { data_in, load: SIPload() };
 }
 export function xxd(bytes) {
   let s = "";
