@@ -40,12 +40,13 @@ export function SIPfeeds(getDc, createChannel) {
     const SIPpre = document.createElement("pre");
     SIPid.textContent = label;
     s1.textContent = "\u0020";
-    min.textContent = "<";
-    min.style.cursor = "pointer";
-    min.onclick = () => {
+    more.textContent = ">";
+    more.style.cursor = "pointer";
+    more.onclick = () => {
       SIPpre.style.display = SIPpre.style.display === "none" ? "" : "none";
-      min.textContent = SIPpre.style.display === "none" ? ">" : "<";
+      more.textContent = SIPpre.style.display === "none" ? "<" : ">";
     };
+    SIPpre.style.display = "none";
     s2.textContent = "\u0020";
     close.textContent = "x";
     close.style.cursor = "pointer";
