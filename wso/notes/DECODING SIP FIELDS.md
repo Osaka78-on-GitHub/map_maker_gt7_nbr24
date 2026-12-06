@@ -189,6 +189,7 @@ https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13806077
 
 0x44 EV weird
+
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13806105
 
 ### tarnheld 
@@ -293,6 +294,248 @@ https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/
 Github repo Spa Bathurst
 
 detailed breadcrumbs to diy it
+
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14075778
+
+### Skinny McLean
+GT Sport C++
+
+Potentially official names
+
+// List of Gran Turismo Sport MoTeC i2 telemetry channels
+
+// Format: "long name", "short name", "[unit]"
+
+```
+Code:
+Simulator Interface Packet ver 0.0
+{
+    \"engineRPS\":%f,
+    \"maxEngineRPS\":%f,
+    \"fuelPressure\":%f,
+    \"fuelLiters\":%f,
+    \"fuelCapacityLiters\":%f,
+    \"engineWaterTemp\":%f,
+    \"engineOilTemp\":%f,
+    \"engineOilPressure\":%f,
+    \"carSpeed\":%f,
+    \"numberOfLaps\":%ld,
+    \"completedLaps\":%ld,
+    \"lapTimeBest\":%f,
+    \"lapTimePrevious\":%f,
+    \"lapTimeCurrent\":%f,
+    \"position\":%ld,
+    \"numCars\":%ld,
+    \"gear\":%ld,
+    \"tireTemp\":[ [%f, %f, %f], [%f, %f, %f], [%f, %f, %f], [%f, %f, %f]],
+    \"numPenalties\":%ld,
+    \"carCGLoc\":[%f, %f, %f],
+    \"carOri\":[%f, %f, %f],
+    \"localAcceleration\":[%f, %f, %f],
+    \"bodyHeight\":%f
+}
+
+Apparently exporting telemetry from replays was also possible:
+Code:
+// List of Gran Turismo Sport MoTeC i2 telemetry channels
+// Format: "long name", "short name", "[unit]"
+
+"Vehicle Speed", "VehSpd", "[km/h]"
+"G Force Long", "G Long", "[G]"
+"G Force Lat", "G Lat", "[G]"
+"G Force Vert", "G Vert", "[G]"
+"Throttle Pos", "TPD", "[angle%]"
+"Brake Press", "Brake P", "[bar]"
+"Gear", "Gear", "[]"
+"Engine RPM", "RPM", "[rpm]" 
+"Wheel Speed FL", "WSpd FL", "[km/h]"
+"Wheel Speed FR", "WSpd FR", "[km/h]"
+"Wheel Speed RL", "WSpd RL", "[km/h]"
+"Wheel Speed RR", "WSpd RR", "[km/h]"
+"Susp Pos FL", "SPosHFL", "[mm]"
+"Susp Pos FR", "SPosHFR", "[mm]"
+"Susp Pos RL", "SPosHRL", "[mm]"
+"Susp Pos RR", "SPosHRR", "[mm]"
+"Wheel Load FL", "WH L FL", "[N]"
+"Wheel Load FR", "WH L FR", "[N]"
+"Wheel Load RL", "WH L RL", "[N]"
+"Wheel Load RR", "WH L RR", "[N]"
+"Contact Press FL", "CT P FL", "[kPa]"
+"Contact Press FR", "CT P FR", "[kPa]"
+"Contact Press RL", "CT P RL", "[kPa]"
+"Contact Press RR", "CT P RR", "[kPa]"
+"Tire Tread Temp FL", "T T FL", "[C]"
+"Tire Tread Temp FR", "T T FR", "[C]"
+"Tire Tread Temp RL", "T T RL", "[C]"
+"Tire Tread Temp RR", "T T RR", "[C]"
+"Tire Contact Temp FL", "CT T FL", "[C]"
+"Tire Contact Temp FR", "CT T FR", "[C]"
+"Tire Contact Temp RL", "CT T RL", "[C]"
+"Tire Contact Temp RR", "CT T RR", "[C]"
+"Steered Angle", "StAngBK", "[deg]"
+"Yaw", "Yaw", "[deg/s]"
+"Pitch", "Pitch", "[deg/s]"
+"Roll", "Roll", "[deg/s]"
+"GPS Longitude", "GPSLong", "[deg]"
+"GPS Latitude", "GPSLat", "[deg]"
+"GPS Altitude", "GPS Alt", "[m]"
+"GPS Heading", "GPS Head", "[deg]"
+```
+
+https://www.gtplanet.net/forum/threads/gran-turismo-7-telemetry-udp-support.405879/post-13740121
+
+### MoTec i2 GT6
+https://www.gtplanet.net/motec-i2-data-analysis-gt6/
+
+### Stoobert
+using 255.255.255.255 to heartbeat GT
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14044980
+
+### GeekyDeaks
+description of SIP splitter
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14050105
+
+### Stoobert
+method to figure on track off track
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14050263
+
+
+logic using flag bits
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14055213
+
+
+### Origin3k
+beautiful image of Lovely Dashboard working on GT7 with Simhub
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14178078
+
+### jonoholland29
+information about automatically discovering PlayStation on LAN
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14185402
+
+
+### Heppler
+
+SIP key comparison
+
+GT7 GTS
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14248041
+
+### snc
+
+Guessing how coach dave does tyre temps. Makes sense, Dave Perrell is race driver he would actually know
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14325574
+
+
+### Telemetry
+another extremely detailed table with almost every value for every variable
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14472506
+
+### Bornhall
+another extremly detailed table with a ton of data on the SIP
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/page-9
+
+
+
+
+### Telemetry
+mixing data packets using multiple devices
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14478149
+
+### kevinschaich
+description of lateral g meter
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14487911
+
+### gti_sdn
+detailed description of mapmaking using sim to motec
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14507258
+
+### funpolice2
+
+sector map making
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14512678
+
+
+### FluxWildly
+interesting feature requests: ignore in out laps, remove unwanted laps, decimal place for fuel, filter, sort laps by car, tyre, category, percentage tyre wear
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14534076
+
+
+
+### MacManley
+
+reports new packet type C
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14579990
+
+### gbech_pl
+using pitbox as fingerprint for track id
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14629851
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14629933
+
+### Lord Grey
+discussing pit lane for track id
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14629924
+
+
+### Bornhall
+gives excellent method to determine track id
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14630123
+
+### Lord Grey
+decoding packet C
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14632529
+
+### Green RC
+decoding packet C
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14637201
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14641185
+
+### Mumster
+
+extremely detailed analysis of packet c unknown variable from dev/gearhead pov
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14642044
+
+
+https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14653905
+
+
+### Skinny McLean
+braking anomalies on replay
+
+https://www.gtplanet.net/forum/threads/accurate-braking-distance-gr3-nissan-gtr.414721/post-13903992
+
+### meekrab
+noticing the G force precedes the brake trace on replays
+
+https://www.gtplanet.net/forum/threads/accurate-braking-distance-gr3-nissan-gtr.414721/post-13904027
+
+
+
+
+
+
+
 
 
