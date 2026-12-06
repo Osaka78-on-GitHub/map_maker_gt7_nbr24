@@ -466,6 +466,7 @@ https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011
 
 ### FluxWildly
 interesting feature requests: ignore in out laps, remove unwanted laps, decimal place for fuel, filter, sort laps by car, tyre, category, percentage tyre wear
+
 https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14534076
 
 
