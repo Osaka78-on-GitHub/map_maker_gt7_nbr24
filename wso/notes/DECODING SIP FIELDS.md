@@ -143,3 +143,71 @@ https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/
 
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13803149
 
+
+### tarnheld
+0x100 0x44 0x48 0x94
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13803645
+
+### Stoobert
+beautiful layout for data troll
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13804158
+### tarnheld
+tire spin rpm lateral angular acceleration suspension tire wear
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13805463
+
+### TR1TON
+0xC4 Suspension travel 0xD4
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13805594
+
+### TheAdmiester
+lap counter automate db creation list carmakes names ids
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13805662
+
+### tarnheld
+0x44 fuel
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13805963
+
+### Bornhall
+0x48 EV
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13806047
+
+### tarnheld
+fuel algo
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13806068
+
+### Bornhall
+0x48 Kart fuel
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13806077
+
+0x44 EV weird
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13806105
+
+### tarnheld 
+0xA4 Wheel Speed, 0xB4 tire radius, 0x4C car speed
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13807013
+
+### vthinsel
+
+extremely detailed table with complete values for SIP
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13808762
+
+### tarnheld
+
+deriving acceleration formula??
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13809477
+
+
+
+
