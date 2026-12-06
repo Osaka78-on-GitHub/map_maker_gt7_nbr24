@@ -33,5 +33,113 @@ Or suck it up and derive the fields from scratch.
 ## Below is a list of potentially valid, non copyright sources for decoding SIP fields
 ### tarnheld
 detailed table with byte positions, assumed data interpretations and so on
+
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13799643
+
+### MGR
+0x38 - Body Height (Meters)
+
+0x54 - Oil Pressure (Bar)
+
+0xB4 - Tire Radius (Meters) FL FR RL RR
+
+0xF4 - Clutch pedal (0.0 - 1.0)
+
+0xF8 - Clutch engagement (0.0 - 1.0)
+
+0xFC - RPM transferred through clutch to gearbox
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13799749
+
+### tarnheld
+0xB4 Tire "speeds" 
+
+### TheAdmiester
+warning about fields overflowing 
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13799764
+
+### NitrogenQL
+0x58 is water temperature, 0x5C is oil temperature. Ideas about using various cars to decode
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/page-4#post-13799922
+
+### tarnheld
+0x48,0x58,0x5C
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13800254
+
+## Bornhall
+0x98, 0xA0, 0x94-0xA0
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13800472
+
+## Hyurt
+using graphs to figure out the decodes
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13801077
+
+## Bornhall
+current position (0x84) of total positions (0x86) doesn't seem to work in all cases
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13801084
+
+I was wondering if bit 3 in the flags ("HasThrottleControlMaybe") is the "On Track" flag rather than bit 0. Bit 0 seems to be more of a "Entered race" flag.
+Edit: Seeing as bit 3 changes to 0 when you enter the pits during a race.
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13801233
+
+0 and 3 of 0x8E, I think you could use bit 0 and 3 to more or less start and stop logging (bit 0=1 and bit 3=0 seemingly means entered race, and is out on track). With some logic, you should be able to listen for bit 0 to change from 0 to 1, and first time bit 3 switches from 1 to 0 (don't take my word for this) it should mean car enters the track proper for first time after "enter track". When bit 3 switches to 1 it looks to me like it's in pit lane, so could possibly pause the logging and restart again when bit 3 switches back.
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13801512
+
+### tarnheld
+0x94 4 mystery floats plane equation? This would describe a plane in space
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13801864
+
+### bornhall
+0x98 0xA0 0x88 0x8A
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802075
+
+### Stoobert
+0x48
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802141
+
+NBR24 in blender
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802198
+
+### BlazingDragon
+bit 0 1 3 on track game paused in gear?
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802398
+
+### tarnheld
+0x94 plane equation
+bit 3
+
+I noticed that the Bit 3 will change to 0 when shifting, but for detection of the race start it should be ok if you check that all three bits "in race, not paused and in gear" are set, and after that if you want to determine when the race has ended, you can check only for "not in race and not paused". Take this with a grain of salt, i haven't figured out all intricacies of these bits.
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802460
+### Skidude88
+Position ln42 ln62 Suggest you rename the 2nd 'LAP_POSITION'
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802473
+### Stoobert
+NBR24 blender
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802574
+
+### F1Bernardo
+laptime from Lap variable
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13802993
+
+### Bornhall
+0x88 full bar 0x8A 
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13803149
 
