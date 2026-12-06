@@ -208,6 +208,91 @@ deriving acceleration formula??
 
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13809477
 
+### Bornhall
 
+Neutral reverse gears
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13809510
+
+
+### tarnheld
+gears neutral -1 15 all four bits on
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13809522
+
+### sminat
+
+unknown 0x94, 0x98, 0x9c, 0xA0
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13809540
+
+### tarnheld
+
+reply to sminat 0x94, 0x98, 0x9c, 0xA0
+
+This is a description of the plane of the road below the car tires
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13809550
+
+### Stoobert
+
+Lap times various methods
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13810300
+
+## tarnheld
+
+accurate lap timer based on magic packet
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13810797
+
+### tarnheld
+
+quarternion equations 0x1C to 0x28
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13823560
+
+### nokazito
+local velocity simple equation
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13824067
+
+### tarnheld
+detailed python script covering rendition of rotation vector math used by SIP
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13829730
+
+### vthinsel
+accurate g-forces
+
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14053647
+
+### GeekyDeaks
+
+using 60hz as delta rather than arrival time
+
+use world then rotate the maths off that
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14053650
+
+
+### Skinny McLean
+
+disagreement on wxyz v xyzw
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14054003
+
+
+### brujito84
+QGIS
+Spa SIP on aerial imagery
+
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14073266
+
+Github repo Spa Bathurst
+
+detailed breadcrumbs to diy it
+https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14075778
 
 
