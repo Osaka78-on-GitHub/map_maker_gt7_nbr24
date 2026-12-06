@@ -91,8 +91,6 @@ export function SIPfeeds(getDc, createChannel) {
       SIPye.set(label, x);
     }
     const SIP_plaintext = SIPdecrypt(SIP_raw);
-    x.SIPpre.textContent = xxd(SIP_raw)
-      + "\n"
       + xxd(SIP_plaintext);
   }
   function data_in(e, label) {
