@@ -149,8 +149,7 @@ https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/
 
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13803645
 
-### Stoobert
-beautiful layout for data troll
+
 
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-13804158
 ### tarnheld
@@ -408,10 +407,6 @@ logic using flag bits
 https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14055213
 
 
-### Origin3k
-beautiful image of Lovely Dashboard working on GT7 with Simhub
-
-https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14178078
 
 ### jonoholland29
 information about automatically discovering PlayStation on LAN
