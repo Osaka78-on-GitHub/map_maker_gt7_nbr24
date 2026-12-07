@@ -31,6 +31,95 @@ But without cutting each other's lunch.
 Or suck it up and derive the fields from scratch.
 
 ## Below is a list of potentially valid, non copyright sources for decoding SIP fields
+### Skinny McLean
+GT Sport C++
+
+Potentially official names
+
+// List of Gran Turismo Sport MoTeC i2 telemetry channels
+
+// Format: "long name", "short name", "[unit]"
+
+```
+Code:
+Simulator Interface Packet ver 0.0
+{
+    \"engineRPS\":%f,
+    \"maxEngineRPS\":%f,
+    \"fuelPressure\":%f,
+    \"fuelLiters\":%f,
+    \"fuelCapacityLiters\":%f,
+    \"engineWaterTemp\":%f,
+    \"engineOilTemp\":%f,
+    \"engineOilPressure\":%f,
+    \"carSpeed\":%f,
+    \"numberOfLaps\":%ld,
+    \"completedLaps\":%ld,
+    \"lapTimeBest\":%f,
+    \"lapTimePrevious\":%f,
+    \"lapTimeCurrent\":%f,
+    \"position\":%ld,
+    \"numCars\":%ld,
+    \"gear\":%ld,
+    \"tireTemp\":[ [%f, %f, %f], [%f, %f, %f], [%f, %f, %f], [%f, %f, %f]],
+    \"numPenalties\":%ld,
+    \"carCGLoc\":[%f, %f, %f],
+    \"carOri\":[%f, %f, %f],
+    \"localAcceleration\":[%f, %f, %f],
+    \"bodyHeight\":%f
+}
+
+Apparently exporting telemetry from replays was also possible:
+Code:
+// List of Gran Turismo Sport MoTeC i2 telemetry channels
+// Format: "long name", "short name", "[unit]"
+
+"Vehicle Speed", "VehSpd", "[km/h]"
+"G Force Long", "G Long", "[G]"
+"G Force Lat", "G Lat", "[G]"
+"G Force Vert", "G Vert", "[G]"
+"Throttle Pos", "TPD", "[angle%]"
+"Brake Press", "Brake P", "[bar]"
+"Gear", "Gear", "[]"
+"Engine RPM", "RPM", "[rpm]" 
+"Wheel Speed FL", "WSpd FL", "[km/h]"
+"Wheel Speed FR", "WSpd FR", "[km/h]"
+"Wheel Speed RL", "WSpd RL", "[km/h]"
+"Wheel Speed RR", "WSpd RR", "[km/h]"
+"Susp Pos FL", "SPosHFL", "[mm]"
+"Susp Pos FR", "SPosHFR", "[mm]"
+"Susp Pos RL", "SPosHRL", "[mm]"
+"Susp Pos RR", "SPosHRR", "[mm]"
+"Wheel Load FL", "WH L FL", "[N]"
+"Wheel Load FR", "WH L FR", "[N]"
+"Wheel Load RL", "WH L RL", "[N]"
+"Wheel Load RR", "WH L RR", "[N]"
+"Contact Press FL", "CT P FL", "[kPa]"
+"Contact Press FR", "CT P FR", "[kPa]"
+"Contact Press RL", "CT P RL", "[kPa]"
+"Contact Press RR", "CT P RR", "[kPa]"
+"Tire Tread Temp FL", "T T FL", "[C]"
+"Tire Tread Temp FR", "T T FR", "[C]"
+"Tire Tread Temp RL", "T T RL", "[C]"
+"Tire Tread Temp RR", "T T RR", "[C]"
+"Tire Contact Temp FL", "CT T FL", "[C]"
+"Tire Contact Temp FR", "CT T FR", "[C]"
+"Tire Contact Temp RL", "CT T RL", "[C]"
+"Tire Contact Temp RR", "CT T RR", "[C]"
+"Steered Angle", "StAngBK", "[deg]"
+"Yaw", "Yaw", "[deg/s]"
+"Pitch", "Pitch", "[deg/s]"
+"Roll", "Roll", "[deg/s]"
+"GPS Longitude", "GPSLong", "[deg]"
+"GPS Latitude", "GPSLat", "[deg]"
+"GPS Altitude", "GPS Alt", "[m]"
+"GPS Heading", "GPS Head", "[deg]"
+```
+
+https://www.gtplanet.net/forum/threads/gran-turismo-7-telemetry-udp-support.405879/post-13740121
+
+### MoTec i2 GT6
+https://www.gtplanet.net/motec-i2-data-analysis-gt6/
 ### tarnheld
 detailed table with byte positions, assumed data interpretations and so on
 
@@ -295,96 +384,6 @@ Github repo Spa Bathurst
 detailed breadcrumbs to diy it
 
 https://www.gtplanet.net/forum/threads/gt7-is-compatible-with-motion-rig.410728/post-14075778
-
-### Skinny McLean
-GT Sport C++
-
-Potentially official names
-
-// List of Gran Turismo Sport MoTeC i2 telemetry channels
-
-// Format: "long name", "short name", "[unit]"
-
-```
-Code:
-Simulator Interface Packet ver 0.0
-{
-    \"engineRPS\":%f,
-    \"maxEngineRPS\":%f,
-    \"fuelPressure\":%f,
-    \"fuelLiters\":%f,
-    \"fuelCapacityLiters\":%f,
-    \"engineWaterTemp\":%f,
-    \"engineOilTemp\":%f,
-    \"engineOilPressure\":%f,
-    \"carSpeed\":%f,
-    \"numberOfLaps\":%ld,
-    \"completedLaps\":%ld,
-    \"lapTimeBest\":%f,
-    \"lapTimePrevious\":%f,
-    \"lapTimeCurrent\":%f,
-    \"position\":%ld,
-    \"numCars\":%ld,
-    \"gear\":%ld,
-    \"tireTemp\":[ [%f, %f, %f], [%f, %f, %f], [%f, %f, %f], [%f, %f, %f]],
-    \"numPenalties\":%ld,
-    \"carCGLoc\":[%f, %f, %f],
-    \"carOri\":[%f, %f, %f],
-    \"localAcceleration\":[%f, %f, %f],
-    \"bodyHeight\":%f
-}
-
-Apparently exporting telemetry from replays was also possible:
-Code:
-// List of Gran Turismo Sport MoTeC i2 telemetry channels
-// Format: "long name", "short name", "[unit]"
-
-"Vehicle Speed", "VehSpd", "[km/h]"
-"G Force Long", "G Long", "[G]"
-"G Force Lat", "G Lat", "[G]"
-"G Force Vert", "G Vert", "[G]"
-"Throttle Pos", "TPD", "[angle%]"
-"Brake Press", "Brake P", "[bar]"
-"Gear", "Gear", "[]"
-"Engine RPM", "RPM", "[rpm]" 
-"Wheel Speed FL", "WSpd FL", "[km/h]"
-"Wheel Speed FR", "WSpd FR", "[km/h]"
-"Wheel Speed RL", "WSpd RL", "[km/h]"
-"Wheel Speed RR", "WSpd RR", "[km/h]"
-"Susp Pos FL", "SPosHFL", "[mm]"
-"Susp Pos FR", "SPosHFR", "[mm]"
-"Susp Pos RL", "SPosHRL", "[mm]"
-"Susp Pos RR", "SPosHRR", "[mm]"
-"Wheel Load FL", "WH L FL", "[N]"
-"Wheel Load FR", "WH L FR", "[N]"
-"Wheel Load RL", "WH L RL", "[N]"
-"Wheel Load RR", "WH L RR", "[N]"
-"Contact Press FL", "CT P FL", "[kPa]"
-"Contact Press FR", "CT P FR", "[kPa]"
-"Contact Press RL", "CT P RL", "[kPa]"
-"Contact Press RR", "CT P RR", "[kPa]"
-"Tire Tread Temp FL", "T T FL", "[C]"
-"Tire Tread Temp FR", "T T FR", "[C]"
-"Tire Tread Temp RL", "T T RL", "[C]"
-"Tire Tread Temp RR", "T T RR", "[C]"
-"Tire Contact Temp FL", "CT T FL", "[C]"
-"Tire Contact Temp FR", "CT T FR", "[C]"
-"Tire Contact Temp RL", "CT T RL", "[C]"
-"Tire Contact Temp RR", "CT T RR", "[C]"
-"Steered Angle", "StAngBK", "[deg]"
-"Yaw", "Yaw", "[deg/s]"
-"Pitch", "Pitch", "[deg/s]"
-"Roll", "Roll", "[deg/s]"
-"GPS Longitude", "GPSLong", "[deg]"
-"GPS Latitude", "GPSLat", "[deg]"
-"GPS Altitude", "GPS Alt", "[m]"
-"GPS Heading", "GPS Head", "[deg]"
-```
-
-https://www.gtplanet.net/forum/threads/gran-turismo-7-telemetry-udp-support.405879/post-13740121
-
-### MoTec i2 GT6
-https://www.gtplanet.net/motec-i2-data-analysis-gt6/
 
 ### Stoobert
 using 255.255.255.255 to heartbeat GT
