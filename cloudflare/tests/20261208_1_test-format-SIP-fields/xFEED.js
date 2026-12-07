@@ -1,4 +1,4 @@
-import { SIPdecrypt, SIPdecode } from 'SIPx.js';
+import { SIPdecrypt, SIPdecode } from './SIPx.js';
 export function SIPfeeds(getDc, createChannel) {
   const SIPopenBt = document.getElementById("SIPopen");
   const SIPme     = document.getElementById("SIPme");
