@@ -190,7 +190,6 @@ export function SIPdecode(SIP_plaintext) {
       case "str": x = new TextDecoder()
         .decode(SIP_plaintext.subarray(
         f.pos, f.pos + f.len)); break;
-      case "u16": x = dv.getUint16( f.pos,true); break;
       case "u16": x = dv.getUint16(f.pos, true);
         if (f.name === "flags") {
           for (const [mask, name] of flagBits) {
@@ -198,9 +197,9 @@ export function SIPdecode(SIP_plaintext) {
               + "\t" + ((x & mask) !== 0) + "\n";
             }
           } 
-          else {
-            output += f.name + "\t" + x + "\n";
-          }
+        else {
+          output += f.name + "\t" + x + "\n";
+        }
       break;
       default: continue;
     }
