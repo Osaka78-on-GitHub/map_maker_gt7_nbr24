@@ -173,7 +173,7 @@ export function SIPdecode(SIP_plaintext) {
     [ 0x8000, "WIP0x8000" ],
   ];
   let output = "";
-  x = SIP_plaintext
+  const x = SIP_plaintext
   const SIP_LUT = [...SIP_A_LUT];
   if (x.length === 316) SIP_LUT.push(...SIP_B_LUT);
   if (x.length === 344) SIP_LUT.push(...SIP_T_LUT);
