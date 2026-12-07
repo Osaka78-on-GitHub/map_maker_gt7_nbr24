@@ -175,9 +175,9 @@ export function SIPdecode(SIP_plaintext) {
   let output = "";
   x = SIP_plaintext
   const SIP_LUT = [...SIP_A_LUT];
-  if (x.length === 316) SIP_LUT.push(SIP_B_LUT);
-  if (x.length === 344) SIP_LUT.push(SIP_T_LUT);
-  if (x.length === 368) SIP_LUT.push(SIP_C_LUT);
+  if (x.length === 316) SIP_LUT.push(...SIP_B_LUT);
+  if (x.length === 344) SIP_LUT.push(...SIP_T_LUT);
+  if (x.length === 368) SIP_LUT.push(...SIP_C_LUT);
   for (const f of SIP_LUT) {
     let x;
     switch (f.type) {
