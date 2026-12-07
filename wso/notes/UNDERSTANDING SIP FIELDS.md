@@ -1,6 +1,55 @@
 # UNDERSTANDING SIP FIELDS
 
 ## OSAKA says
+yeah i know how blender works
+
+
+im trying to understand what the values refer to ([Bornhall's table](https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14472539))
+
+
+roadPlaneX	Float32	4	0x94	Road-surface unit normal, world X.
+roadPlaneY	Float32	4	0x98	Road-surface unit normal, world Y (up); ≈ 1.0 on the flat.
+roadPlaneZ	Float32	4	0x9C	Road-surface unit normal, world Z.
+roadPlaneD	Float32	4	0xA0	Plane constant: A·x + B·y + C·z + D = 0, with (A, B, C) = roadPlaneX/Y/Z and (x, y, z) the car's position.
+## BRAVE says
+Each value is one number in the plane equation. That's all they are:
+
+| Field | Value on flat ground | What it physically means |
+|-------|---------------------|--------------------------|
+| roadPlaneX (A) | 0.0 | "The road tilts this much sideways (X)" |
+| roadPlaneY (B) | 1.0 | "The road tilts this much up (Y)" |
+| roadPlaneZ (C) | 0.0 | "The road tilts this much fore/aft (Z)" |
+| roadPlaneD (D) | e.g. -2.5 | "The road surface is 2.5 m below the origin" |
+
+On perfectly flat ground the normal is straight up, so `(A, B, C) = (0, 1, 0)`. The road is flat, no banking, no hill. `D` just tells you where that flat surface sits vertically.
+
+On a **10° banked corner**, the normal tilts sideways:
+```
+A ≈ 0.17   (sin 10° — road leans into the corner)
+B ≈ 0.98   (cos 10° — still mostly up)
+C ≈ 0.0
+```
+
+On a **5° uphill**:
+```
+A ≈ 0.0
+B ≈ 0.996
+C ≈ -0.087  (road faces slightly "backwards" because it's climbing)
+```
+
+So the three normal components are **one direction vector** split into three numbers. The fourth number (`D`) is **one distance**. That's the whole content: "the road here faces this direction, and it's this far from the origin."
+
+Nothing more. No size, no edges, no curvature. Just direction + distance.
+
+## OSAKA says
+so basicly those are derived numbers based off normals at the intersection of the car posititon and track position
+
+## ASK BRAVE says
+Yes. The game's track mesh has a normal at every vertex. Every frame it looks up the triangle under the car, reads that triangle's normal, and packs it into those four `f32`s. The values are **derived from the track geometry at the car's current position** — not measured, not calculated from the car, just looked up from the mesh.
+
+
+
+## OSAKA says
 
 what are these calculations? ([Bornhall's table](https://www.gtplanet.net/forum/threads/overview-of-gt7-telemetry-software.418011/post-14472539))
 
