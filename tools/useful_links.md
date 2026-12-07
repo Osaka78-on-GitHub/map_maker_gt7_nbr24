@@ -8,7 +8,7 @@ chrome:webrtc-internals
 ## How to find Gran Turismo Car Ids and Localization Information
 go to your profile on gran-turismo.com
 
-Dev Tools > Sources > Top > www.gran-turismo.com > common > companion > localize16.js
+Dev Tools > Sources > Top > `www.gran-turismo.com` > common > companion > localize16.js
 
 Similar but way more detailed can be found at
 
