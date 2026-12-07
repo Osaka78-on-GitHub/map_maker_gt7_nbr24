@@ -71,6 +71,8 @@ export function SIPdecode(SIP_plaintext) {
         f.offset, f.offset + f.len)); break;
       default: continue;
     }
+    out += f.name + "\t" + val + "\n";
+  }
   return out;
 }
 export function SIPfeeds(getDc, createChannel) {
