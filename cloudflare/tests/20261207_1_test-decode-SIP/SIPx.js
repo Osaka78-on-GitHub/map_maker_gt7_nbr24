@@ -57,19 +57,19 @@ export function SIPdecode(SIP_plaintext) {
   for (const f of SIP_LUT) {
     let val;
     switch (f.type) {
-      if "f32": val = dv.getFloat32(
+      case "f32": val = dv.getFloat32(
         f.offset, true); break;
-      if "i32": val = dv.getInt32(
+      case "i32": val = dv.getInt32(
         f.offset, true); break;
-      if "u32": val = dv.getUint32(
+      case "u32": val = dv.getUint32(
         f.offset, true); break;
-      if "i16": val = dv.getInt16(
+      case "i16": val = dv.getInt16(
         f.offset, true); break;
-      if "u16": val = dv.getUint16(
+      case "u16": val = dv.getUint16(
         f.offset, true); break;
-      if "i8":  val = dv.getInt8(f.offset); break;
-      if "u8":  val = dv.getUint8(f.offset); break;
-      if "str": val = new TextDecoder().decode(
+      case "i8":  val = dv.getInt8(f.offset); break;
+      case "u8":  val = dv.getUint8(f.offset); break;
+      case "str": val = new TextDecoder().decode(
         SIP_plaintext.subarray(
         f.offset, f.offset + f.len)); break;
       default: continue;
