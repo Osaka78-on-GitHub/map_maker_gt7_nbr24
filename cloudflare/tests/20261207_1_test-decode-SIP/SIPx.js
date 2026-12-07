@@ -42,6 +42,41 @@ export function xxd(bytes) {
   }
   return s;
 }
+export function SIPdecode(SIP_plaintext) {
+  const dv = new DataView(
+    SIP_plaintext.buffer, SIP_plaintext.byteOffset);
+  const SIP_LUT = [
+    { offset: 0x00, type: "u32", name: "07SG" },
+  ];
+  const SIP_metadata = {
+    "07SG": { shortname: "07SG",
+              longname: "07SG",
+              unit: "" },
+  };
+  let out = "";
+  for (const f of SIP_LUT) {
+    let val;
+    switch (f.type) {
+      case "f32": val = dv.getFloat32(
+        f.offset, true); break;
+      case "i32": val = dv.getInt32(
+        f.offset, true); break;
+      case "u32": val = dv.getUint32(
+        f.offset, true); break;
+      case "i16": val = dv.getInt16(
+        f.offset, true); break;
+      case "u16": val = dv.getUint16(
+        f.offset, true); break;
+      case "i8":  val = dv.getInt8(f.offset); break;
+      case "u8":  val = dv.getUint8(f.offset); break;
+      default: continue;
+    }
+    const m = SIP_metadata[f.name] ?? {};
+    out += (m.shortname ?? f.name)
+      + "\t" + val + "\t" + (m.unit ?? "") + "\n";
+  }
+  return out;
+}
 export function SIPfeeds(getDc, createChannel) {
   const SIPopenBt = document.getElementById("SIPopen");
   const SIPme = document.getElementById("SIPme");
@@ -91,7 +126,8 @@ export function SIPfeeds(getDc, createChannel) {
       SIPye.set(label, x);
     }
     const SIP_plaintext = SIPdecrypt(SIP_raw);
-    x.SIPpre.textContent = xxd(SIP_plaintext);
+    x.SIPpre.textContent = xxd(SIP_plaintext)
+    + "\n" + SIPdecode(SIP_plaintext);
   }
   function data_in(e, label) {
     SIPshow(label, new Uint8Array(e.data), world);
