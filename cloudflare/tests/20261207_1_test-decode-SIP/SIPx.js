@@ -46,34 +46,65 @@ export function SIPdecode(SIP_plaintext) {
   const dv = new DataView(
     SIP_plaintext.buffer, SIP_plaintext.byteOffset);
   const SIP_LUT = [
-    {offset: 0x00, type: "str", name: "07SG", len: 4},
-    {offset: 0x40, type: "f32", name: "posX"},
-    //{offset: , type: , name: },
+  {pos: 0x0,  type: "str", name: "07SG", len: 4},
+  {pos: 0x4,  type: "f32", name: "carCGLocX"},
+  {pos: 0x8,  type: "f32", name: "carCGLocY"},
+  {pos: 0xC,  type: "f32", name: "carCGLocZ"},
+  {pos: 0x10, type: "f32", name: "localAccelerationX"},
+  {pos: 0x14, type: "f32", name: "localAccelerationY"},
+  {pos: 0x18, type: "f32", name: "localAccelerationZ"},
+  {pos: 0x1C, type: "f32", name: "carOriX"},
+  {pos: 0x20, type: "f32", name: "carOriY"},
+  {pos: 0x24, type: "f32", name: "carOriZ"},
+  {pos: 0x28, type: "f32", name: "carOriN"},
+  {pos: 0x2C, type: "f32", name: "carOriP"},
+  {pos: 0x30, type: "f32", name: "carOriR"},
+  {pos: 0x34, type: "f32", name: "carOriY"},
+  {pos: 0x38, type: "f32", name: "bodyHeight"},
+  {pos: 0x3C, type: "f32", name: "engineRPM"},
+  {pos: 0x40, type: "u32", name: "iv_seed"},
+  {pos: 0x44, type: "f32", name: "fuelLiters"},
+  {pos: 0x48, type: "f32", name: "fuelCapacityLiters"},
+  {pos: 0x4C, type: "f32", name: "carSpeed"},
+  {pos: 0x50, type: "f32", name: "turboBoost"},
+  {pos: 0x54, type: "f32", name: "engineOilPressure"},
+  {pos: 0x58, type: "f32", name: "engineWaterTemp"},
+  {pos: 0x5C, type: "f32", name: "engineOilTemp"},
+  {pos: 0x60, type: "f32", name: "TireTempFL"},
+  {pos: 0x64, type: "f32", name: "TireTempFR"},
+  {pos: 0x68, type: "f32", name: "TireTempRL"},
+  {pos: 0x6C, type: "f32", name: "TireTempRR"},
+  {pos: 0x70, type: "u32", name: "SIP_number"},
+  {pos: 0x74, type: "u16", name: "completedLaps"},
+  {pos: 0x76, type: "u16", name: "numberOfLaps"},
+  {pos: 0x78, type: "u32", name: "lapTimeBest"},
+  {pos: 0x7C, type: "u32", name: "lapTimePrevious"},
+  {pos: 0x80, type: "f32", name: "Timestamp"},
+  {pos: 0x84, type: "u16", name: "position"},
+  {pos: 0x86, type: "u16", name: "numCars"},
+  {pos: 0x88, type: "u16", name: "engineRPS"},
+  {pos: 0x8A, type: "u16", name: "maxEngineRPS"},
+  {pos: 0x8E, type: "u16", name: "flags"},
   ];
-  let out = "";
+  let output = "";
   for (const f of SIP_LUT) {
-    let val;
+    let x;
     switch (f.type) {
-      case "f32": val = dv.getFloat32(
-        f.offset, true); break;
-      case "i32": val = dv.getInt32(
-        f.offset, true); break;
-      case "u32": val = dv.getUint32(
-        f.offset, true); break;
-      case "i16": val = dv.getInt16(
-        f.offset, true); break;
-      case "u16": val = dv.getUint16(
-        f.offset, true); break;
-      case "i8":  val = dv.getInt8(f.offset); break;
-      case "u8":  val = dv.getUint8(f.offset); break;
-      case "str": val = new TextDecoder()
+      case "f32": x = dv.getFloat32(f.pos,true); break;
+      case "i32": x = dv.getInt32(  f.pos,true); break;
+      case "u32": x = dv.getUint32( f.pos,true); break;
+      case "i16": x = dv.getInt16(  f.pos,true); break;
+      case "u16": x = dv.getUint16( f.pos,true); break;
+      case "i8":  x = dv.getInt8( f.pos); break;
+      case "u8":  x = dv.getUint8(f.pos); break;
+      case "str": x = new TextDecoder()
         .decode(SIP_plaintext.subarray(
-        f.offset, f.offset + f.len)); break;
+        f.pos, f.pos + f.len)); break;
       default: continue;
     }
-    out += f.name + "\t" + val + "\n";
+    output += f.name + "\t" + x + "\n";
   }
-  return out;
+  return output;
 }
 export function SIPfeeds(getDc, createChannel) {
   const SIPopenBt = document.getElementById("SIPopen");
