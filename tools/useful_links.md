@@ -2,8 +2,8 @@
 ## WebRTC Monitoring
 When you're on the WebRTC
 in address bar go to
-vivaldi:webrtc-internals
-chrome:webrtc-internals
+`vivaldi:webrtc-internals`
+`chrome:webrtc-internals`
 
 ## How to find Gran Turismo Car Ids and Localization Information
 go to your profile on gran-turismo.com
