@@ -148,6 +148,24 @@ export function SIPdecode(SIP_plaintext) {
   {pos: 0x168, type: "f32", name: "wheelBase"},
   {pos: 0x16C, type: "str", name: "carClass"},
   ];
+  const flagBits = [
+    [ 0x1,    "onTrack"   ],
+    [ 0x2,    "inMenu"    ],
+    [ 0x4,    "loading"   ],
+    [ 0x8,    "inGear"    ],
+    [ 0x10,   "turbo"     ],
+    [ 0x20,   "revLimit"  ],
+    [ 0x40,   "handbrake" ],
+    [ 0x80,   "lights"    ],
+    [ 0x100,  "hiBeam"    ],
+    [ 0x200,  "loBeam"    ],
+    [ 0x400,  "ASM"       ],
+    [ 0x800,  "TCS"       ],
+    [ 0x1000, "WIP0x1000" ],
+    [ 0x2000, "WIP0x2000" ],
+    [ 0x4000, "WIP0x4000" ],
+    [ 0x8000, "WIP0x8000" ],
+  ];
   let output = "";
   for (const f of SIP_LUT) {
     let x;
@@ -156,12 +174,23 @@ export function SIPdecode(SIP_plaintext) {
       case "i32": x = dv.getInt32(  f.pos,true); break;
       case "u32": x = dv.getUint32( f.pos,true); break;
       case "i16": x = dv.getInt16(  f.pos,true); break;
-      case "u16": x = dv.getUint16( f.pos,true); break;
       case "i8":  x = dv.getInt8( f.pos); break;
       case "u8":  x = dv.getUint8(f.pos); break;
       case "str": x = new TextDecoder()
         .decode(SIP_plaintext.subarray(
         f.pos, f.pos + f.len)); break;
+      case "u16": x = dv.getUint16( f.pos,true); break;
+      case "u16": x = dv.getUint16(f.pos, true);
+        if (f.name === "flags") {
+          for (const [mask, name] of flagBits) {
+            output += name 
+              + "\t" + ((x & mask) !== 0) + "\n";
+            }
+          } 
+          else {
+            output += f.name + "\t" + x + "\n";
+          }
+      break;
       default: continue;
     }
     output += f.name + "\t" + x + "\n";
