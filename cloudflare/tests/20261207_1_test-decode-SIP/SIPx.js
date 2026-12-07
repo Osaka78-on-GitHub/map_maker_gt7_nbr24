@@ -45,7 +45,7 @@ export function xxd(bytes) {
 export function SIPdecode(SIP_plaintext) {
   const dv = new DataView(
     SIP_plaintext.buffer, SIP_plaintext.byteOffset);
-  const SIP_LUT = [
+  const SIP_A_LUT = [
   {pos: 0x0, type: "str", name: "07SG", len: 4},
   {pos: 0x4, type: "f32", name: "carCGLocX"},
   {pos: 0x8, type: "f32", name: "carCGLocY"},
@@ -126,11 +126,15 @@ export function SIPdecode(SIP_plaintext) {
   {pos: 0x11C, type: "f32", name: "gearRatio7"},
   {pos: 0x120, type: "f32", name: "gearRatio8"},
   {pos: 0x124, type: "u32", name: "carID"},
+  ];
+  const SIP_B_LUT = [
   {pos: 0x128, type: "f32", name: "steeredAngle"},
   {pos: 0x12C, type: "f32", name: "steeredSpeed"},
   {pos: 0x130, type: "f32", name: "sway"},
   {pos: 0x134, type: "f32", name: "heave"},
   {pos: 0x138, type: "f32", name: "surge"},
+  ];
+  const SIP_T_LUT = [
   {pos: 0x13C, type: "u8", name: "trottleRaw"},
   {pos: 0x13D, type: "u8", name: "brakeRaw"},
   {pos: 0x13E, type: "u8", name: "WIP0x13E"},
@@ -141,6 +145,8 @@ export function SIPdecode(SIP_plaintext) {
   {pos: 0x14C, type: "f32", name: "WIP0x14C"},
   {pos: 0x150, type: "f32", name: "energyRecovery"},
   {pos: 0x154, type: "f32", name: "torque"},
+  ];
+  const SIP_C_LUT = [
   {pos: 0x158, type: "str", name: "terrain"},
   {pos: 0x15C, type: "u32", name: "lapTimeCurrent"},
   {pos: 0x160, type: "f32", name: "steeredAngleFL"},
@@ -167,6 +173,11 @@ export function SIPdecode(SIP_plaintext) {
     [ 0x8000, "WIP0x8000" ],
   ];
   let output = "";
+  x = SIP_plaintext
+  const SIP_LUT = [...SIP_A_LUT];
+  if (x.length === 316) SIP_LUT.push(SIP_B_LUT);
+  if (x.length === 344) SIP_LUT.push(SIP_T_LUT);
+  if (x.length === 368) SIP_LUT.push(SIP_C_LUT);
   for (const f of SIP_LUT) {
     let x;
     switch (f.type) {
