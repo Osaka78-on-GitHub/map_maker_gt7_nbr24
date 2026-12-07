@@ -46,7 +46,7 @@ export function SIPdecode(SIP_plaintext) {
   const dv = new DataView(
     SIP_plaintext.buffer, SIP_plaintext.byteOffset);
   const SIP_LUT = [
-    { offset: 0x00, type: "u32", name: "07SG" },
+    {offset: 0x00, type: "str", len: 4, name: "07SG"},
   ];
   const SIP_metadata = {
     "07SG": { shortname: "07SG",
@@ -57,18 +57,21 @@ export function SIPdecode(SIP_plaintext) {
   for (const f of SIP_LUT) {
     let val;
     switch (f.type) {
-      case "f32": val = dv.getFloat32(
+      if "f32": val = dv.getFloat32(
         f.offset, true); break;
-      case "i32": val = dv.getInt32(
+      if "i32": val = dv.getInt32(
         f.offset, true); break;
-      case "u32": val = dv.getUint32(
+      if "u32": val = dv.getUint32(
         f.offset, true); break;
-      case "i16": val = dv.getInt16(
+      if "i16": val = dv.getInt16(
         f.offset, true); break;
-      case "u16": val = dv.getUint16(
+      if "u16": val = dv.getUint16(
         f.offset, true); break;
-      case "i8":  val = dv.getInt8(f.offset); break;
-      case "u8":  val = dv.getUint8(f.offset); break;
+      if "i8":  val = dv.getInt8(f.offset); break;
+      if "u8":  val = dv.getUint8(f.offset); break;
+      if "str": val = new TextDecoder().decode(
+        SIP_plaintext.subarray(
+        f.offset, f.offset + f.len)); break;
       default: continue;
     }
     const m = SIP_metadata[f.name] ?? {};
