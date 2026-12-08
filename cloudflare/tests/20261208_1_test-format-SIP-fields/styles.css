@@ -5,6 +5,23 @@ body {
 #SIPme > div > span {
   font-size: 1em;
 }
+#SIPme > div {
+  display: flex;
+  align-items: baseline;
+}
+#SIPme pre {
+  font-family: inherit;
+  margin: 0;
+  tab-size: 13;
+  white-space: pre;
+}
+#SIPme button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}   
 #SIPxxd > div > span {
   font-size: 1em;
 }
