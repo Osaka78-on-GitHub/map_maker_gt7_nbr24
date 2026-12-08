@@ -1,0 +1,32 @@
+body {
+  flex-direction: column;
+  overflow: hidden;
+}
+* {
+  gap: 0 1ch;
+}
+#SIPme > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+#SIPme pre {
+  font-family: inherit;
+  margin: 0;
+}
+#SIPme > div > div {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+#SIPme > div > div > pre {
+  flex-basis: 100%;
+}
+#header {
+  display: flex;
+}
+pre {
+  overflow: hidden;
+  margin: 0;
+  tab-size: 21;
+}
