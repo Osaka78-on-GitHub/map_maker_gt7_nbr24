@@ -25,9 +25,9 @@ body {
 }
 // test shutdown SIPme css end */
 #SIPcontent {
-  display: flex;
-  flex: 1;          /* added this */
-  flex-basis: 100%; /* added this didnt fix weird thing*/
+/*  display: flex; //removed this*/
+  flex: 1;          /*added this didnt fix weird thing*/
+  flex-basis: 100%; /*added this didnt fix weird thing*/
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 1ch;
