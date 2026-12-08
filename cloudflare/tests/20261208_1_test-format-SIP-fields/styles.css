@@ -2,6 +2,9 @@ body {
   flex-direction: column;
   overflow: hidden;
 }
+* {
+  gap: 0 1ch;
+}
 #SIPme > div > span {
   font-size: 1em;
 }
@@ -9,12 +12,10 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 1ch;
 }
 #SIPme pre {
   font-family: inherit;
   margin: 0;
-  white-space: pre;
 }
 #SIPme button {
   background: none;
@@ -22,7 +23,6 @@ body {
   font: inherit;
   cursor: pointer;
   padding: 0;
-  white-space: pre;
 }
 #SIPme > div > div {
   width: 100%;
@@ -39,4 +39,5 @@ pre {
   margin: 0;
   font-size: 1em;
   tab-size: 21;
+  white-space: pre;
 }
