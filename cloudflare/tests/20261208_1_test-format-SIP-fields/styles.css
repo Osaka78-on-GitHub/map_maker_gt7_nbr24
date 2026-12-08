@@ -7,6 +7,7 @@ body {
 }
 #SIPme > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
 }
 #SIPme pre {
@@ -21,7 +22,10 @@ body {
   font: inherit;
   cursor: pointer;
   padding: 0;
-}   
+}
+#SIPme > div > div {
+  width: 100%;
+}
 #SIPxxd > div > span {
   font-size: 1em;
 }
