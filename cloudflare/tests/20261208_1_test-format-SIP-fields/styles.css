@@ -9,6 +9,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  gap: 0 1ch;
 }
 #SIPme pre {
   font-family: inherit;
