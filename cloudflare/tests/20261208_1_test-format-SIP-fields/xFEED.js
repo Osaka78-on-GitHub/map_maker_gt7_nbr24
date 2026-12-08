@@ -13,29 +13,28 @@ export function SIPfeeds(getDc, createChannel) {
     close.textContent     = "x";
     // layout
     const SIPcontent = document.createElement("div");
-    SIPcontent.id = "SIPcontent";
     SIPcontent.style.display    = "none";
-    
+    SIPcontent.style.flexBasis  = "100%";
+    SIPcontent.style.flexWrap   = "wrap";
+    SIPcontent.style.alignItems = "baseline";
+    SIPcontent.style.gap        = "0 1ch";
     // SIP_raw
     const rawBtn = document.createElement("button");
     rawBtn.textContent     = "raw <";
     rawBtn.style.textAlign = "left";
     const SIPraw = document.createElement("pre");
-    SIPraw.id = "SIPraw";
     SIPraw.style.display = "none";
     // SIP_plaintext
     const ptBtn = document.createElement("button");
     ptBtn.textContent     = "plaintext <";
     ptBtn.style.textAlign = "left";
     const SIPplaintext = document.createElement("pre");
-    SIPplaintext.id = "SIPplaintext";
     SIPplaintext.style.display = "none";
     // SIP_fields (scrollable)
     const flBtn = document.createElement("button");
     flBtn.textContent     = "fields <";
     flBtn.style.textAlign = "left";
     const SIPfields = document.createElement("pre");
-    SIPfields.id = "SIPfields";
     SIPfields.style.display   = "none";
     SIPfields.style.overflowY = "auto";
     // wire up toggles
@@ -67,27 +66,16 @@ export function SIPfeeds(getDc, createChannel) {
       SFdiv.remove();
     };
     // assemble
-    const headRow = document.createElement("div");
-    headRow.style.display = "flex";
-    headRow.style.gap = "0 1ch";
-    headRow.appendChild(close);
-    headRow.appendChild(SIPid);
-    SFdiv.appendChild(headRow);
+    SFdiv.appendChild(close);
+    SFdiv.appendChild(SIPid);
     SFdiv.appendChild(SIPcontent);
-
-    const topRow = document.createElement("div");
-    topRow.style.display = "flex";
-    topRow.style.gap = "0 1ch";
-    topRow.appendChild(rawBtn);
-    topRow.appendChild(ptBtn);
-    topRow.appendChild(flBtn);
-    SIPcontent.appendChild(topRow);
+    SIPcontent.appendChild(rawBtn);
     SIPcontent.appendChild(SIPraw);
+    SIPcontent.appendChild(ptBtn);
     SIPcontent.appendChild(SIPplaintext);
+    SIPcontent.appendChild(flBtn);
     SIPcontent.appendChild(SIPfields);
-    
     parent.appendChild(SFdiv);
-    
     return { SFdiv, SIPraw, SIPplaintext, SIPfields };
   }
   function SIPshow(label, SIP_raw, parent) {
