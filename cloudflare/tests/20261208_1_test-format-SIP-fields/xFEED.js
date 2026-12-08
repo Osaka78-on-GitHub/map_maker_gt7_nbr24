@@ -6,17 +6,14 @@ export function SIPfeeds(getDc, createChannel) {
   const SIPye     = new Map();
   function makeSIPfeed(label, parent, onClose) {
     const SFdiv  = document.createElement("div");
-    const SIPid  = document.createElement("span");
-    const s1     = document.createElement("span");
+    const SIPid  = document.createElement("button");
     const close  = document.createElement("button");
-    const s2     = document.createElement("span");
-    const more   = document.createElement("button");
-    SIPid.textContent  = label;
+    
+    SIPid.textContent  = label = " < ";
     // omit "SIP_raw-" from start of label
-    s1.textContent     = "\u0020";
-    more.textContent   = "<";
-    more.style.cursor  = "pointer";
-    s2.textContent     = "\u0020";
+    
+    SIPid.style.cursor  = "pointer";
+    SIPid.style.textAlign = "left";
     close.textContent  = "x";
     close.style.cursor = "pointer";
     
@@ -26,7 +23,7 @@ export function SIPfeeds(getDc, createChannel) {
 
     // SIP_raw
     const rawBtn = document.createElement("button");
-    rawBtn.textContent = "SIP_raw <";
+    rawBtn.textContent = "SIP_raw < ";
     rawBtn.style.cursor = "pointer";
     rawBtn.style.textAlign = "left";
     const SIPraw = document.createElement("pre");
@@ -34,7 +31,7 @@ export function SIPfeeds(getDc, createChannel) {
 
     // SIP_plaintext
     const ptBtn = document.createElement("button");
-    ptBtn.textContent = "SIP_plaintext <";
+    ptBtn.textContent = "SIP_plaintext < ";
     ptBtn.style.cursor = "pointer";
     ptBtn.style.textAlign = "left";
     const SIPplaintext = document.createElement("pre");
@@ -42,7 +39,7 @@ export function SIPfeeds(getDc, createChannel) {
 
     // SIP_fields (scrollable)
     const flBtn = document.createElement("button");
-    flBtn.textContent = "SIP_fields <";
+    flBtn.textContent = "SIP_fields < ";
     flBtn.style.cursor = "pointer";
     flBtn.style.textAlign = "left";
     const SIPfields = document.createElement("pre");
@@ -54,22 +51,30 @@ export function SIPfeeds(getDc, createChannel) {
     more.onclick = () => {
       const show = SIPcontent.style.display === "none";
       SIPcontent.style.display = show ? "" : "none";
-      more.textContent = show ? ">" : "<";
     };
     rawBtn.onclick = () => {
       const show = SIPraw.style.display === "none";
       SIPraw.style.display = show ? "" : "none";
-      rawBtn.textContent = "SIP_raw " + (show ? ">" : "<");
+      rawBtn.textContent = "SIP_raw "
+        + (show ? " > " : " < ");
     };
     ptBtn.onclick = () => {
       const show = SIPplaintext.style.display === "none";
       SIPplaintext.style.display = show ? "" : "none";
-      ptBtn.textContent = "SIP_plaintext " + (show ? ">" : "<");
+      ptBtn.textContent = "SIP_plaintext "
+        + (show ? " > " : " < ");
     };
     flBtn.onclick = () => {
       const show = SIPfields.style.display === "none";
       SIPfields.style.display = show ? "" : "none";
-      flBtn.textContent = "SIP_fields " + (show ? ">" : "<");
+      flBtn.textContent = "SIP_fields "
+        + (show ? " > " : " < ");
+    };
+    SIPid.onclick = () => {
+      const show = SIPcontent.style.display === "none";
+      SIPcontent.style.display = show ? "" : "none";
+      SIPid.textContent = label 
+        + (show ? " > " : " < ");
     };
     close.onclick = () => {
       onClose();
@@ -78,10 +83,7 @@ export function SIPfeeds(getDc, createChannel) {
     
     // assemble
     SFdiv.appendChild(SIPid);
-    SFdiv.appendChild(s1);
     SFdiv.appendChild(close);
-    SFdiv.appendChild(s2);
-    SFdiv.appendChild(more);
     SFdiv.appendChild(SIPcontent);
     SIPcontent.appendChild(rawBtn);
     SIPcontent.appendChild(SIPraw);
