@@ -39,6 +39,8 @@ pre {
 trying to fix field scrolling */
 /* trying to fix field scrolling */
 #SIPme, #world {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
 }
