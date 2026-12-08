@@ -18,16 +18,16 @@ body {
   flex: 1;
   min-height: 0;
 }
-#SIPme > div > div {
+#SIPcontent {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
 }
-#SIPme > div > div > pre {
+#SIPcontent > pre {
   flex-shrink: 0;
 }
-#SIPme > div > div > pre:last-child {
+#SIPcontent > pre:last-child {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
