@@ -21,18 +21,21 @@ export function SIPfeeds(getDc, createChannel) {
     rawBtn.textContent     = "raw <";
     rawBtn.style.textAlign = "left";
     const SIPraw = document.createElement("pre");
+    SIPraw.id = "SIPraw";
     SIPraw.style.display = "none";
     // SIP_plaintext
     const ptBtn = document.createElement("button");
     ptBtn.textContent     = "plaintext <";
     ptBtn.style.textAlign = "left";
     const SIPplaintext = document.createElement("pre");
+    SIPplaintext.id = "SIPplaintext";
     SIPplaintext.style.display = "none";
     // SIP_fields (scrollable)
     const flBtn = document.createElement("button");
     flBtn.textContent     = "fields <";
     flBtn.style.textAlign = "left";
     const SIPfields = document.createElement("pre");
+    SIPfields.id = "SIPfields";
     SIPfields.style.display   = "none";
     SIPfields.style.overflowY = "auto";
     // wire up toggles
