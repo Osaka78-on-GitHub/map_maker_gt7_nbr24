@@ -32,7 +32,7 @@ pre {
 }
 /* trying to fix field scrolling */
 #SIPme > div > div > pre:last-child {
-  max-height: 55em;
+  max-height: 117em; /* positions in SIP is 117 */
   overflow-y: auto;
   scrollbar-width: none;
 }
