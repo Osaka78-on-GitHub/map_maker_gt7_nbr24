@@ -5,9 +5,7 @@ body {
 * {
   gap: 0 1ch;
 }
-#SIPme > div > span {
-  font-size: 1em;
-}
+
 #SIPme > div {
   display: flex;
   flex-wrap: wrap;
@@ -17,13 +15,7 @@ body {
   font-family: inherit;
   margin: 0;
 }
-#SIPme button {
-  background: none;
-  border: none;
-  font: inherit;
-  cursor: pointer;
-  padding: 0;
-}
+
 #SIPme > div > div {
   flex-basis: 100%;
   display: flex;
@@ -32,9 +24,11 @@ body {
 #SIPme > div > div > pre {
   flex-basis: 100%;
 }
+/* 
 #SIPxxd > div > span {
   font-size: 1em;
 }
+*/
 #header {
   display: flex;
 }
