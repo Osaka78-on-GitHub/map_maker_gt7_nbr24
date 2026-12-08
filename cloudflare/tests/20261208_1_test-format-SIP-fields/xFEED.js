@@ -80,7 +80,9 @@ export function SIPfeeds(getDc, createChannel) {
     SIPcontent.appendChild(topRow);
     SIPcontent.appendChild(SIPraw);
     SIPcontent.appendChild(SIPplaintext);
-    SIPcontent.appendChild(SIPfields);   
+    SIPcontent.appendChild(SIPfields);
+    
+    parent.appendChild(SFdiv);
     
     return { SFdiv, SIPraw, SIPplaintext, SIPfields };
   }
