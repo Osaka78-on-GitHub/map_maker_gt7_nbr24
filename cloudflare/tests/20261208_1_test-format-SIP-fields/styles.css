@@ -2,36 +2,18 @@ body {
   flex-direction: column;
   overflow: hidden;
 }
-* {
-  gap: 0 1ch;
-}
-#SIPme {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+#SIPme > div > span {
+  font-size: 1em;
 }
 #SIPme > div {
   display: flex;
-  align-items: baseline;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-#SIPme > div > div {
-  align-self: stretch;
-  flex-basis: 100%;
-  display: flex;
   flex-wrap: wrap;
-  flex: 1;
-  min-height: 0;
-}
-#SIPme > div > span {
-  font-size: 1em;
+  align-items: baseline;
 }
 #SIPme pre {
   font-family: inherit;
   margin: 0;
+  white-space: pre;
 }
 #SIPme button {
   background: none;
@@ -40,13 +22,8 @@ body {
   cursor: pointer;
   padding: 0;
 }
-#SIPme > div > div > pre {
-  flex-basis: 100%;
-}
-#SIPme > div > div > pre:last-child {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+#SIPme > div > div {
+  width: 100%;
 }
 #SIPxxd > div > span {
   font-size: 1em;
@@ -60,5 +37,4 @@ pre {
   margin: 0;
   font-size: 1em;
   tab-size: 21;
-  white-space: pre;
 }
