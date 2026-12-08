@@ -116,9 +116,9 @@ export function SIPfeeds(getDc, createChannel) {
         file.name.indexOf("-") + 1);   
       const SIPsize = [296, 316, 344, 368];
       if (!SIPsize.includes(file.size)) continue;
-      if (SIPye.has(file.name)) continue;
-      const chs = createChannel(file.name);
-      SIPshow(file.name, new Uint8Array(
+      if (SIPye.has(label)) continue;
+      const chs = createChannel(label);
+      SIPshow(label, new Uint8Array(
         await file.arrayBuffer()), SIPme);
       const x = SIPye.get(file.name);
       x.chs = chs;
@@ -129,7 +129,7 @@ export function SIPfeeds(getDc, createChannel) {
           clearInterval(x.SFdiv._id);
           if (x.chs) for (
             const ch of x.chs) ch.close();
-          SIPye.delete(file.name);
+          SIPye.delete(label);
           x.SFdiv.remove();
           return;
         }
@@ -137,7 +137,7 @@ export function SIPfeeds(getDc, createChannel) {
         try { SIP_raw = new Uint8Array(
           await f.arrayBuffer()); }
         catch { return; }
-        SIPshow(file.name, SIP_raw, SIPme);
+        SIPshow(label, SIP_raw, SIPme);
         if (chs) for (const ch of chs) {
           if (ch.readyState === "open")
             ch.send(SIP_raw.buffer);
