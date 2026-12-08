@@ -5,6 +5,7 @@ body {
 * {
   gap: 0 1ch;
 }
+/* test shutdown SIPme css
 #SIPme > div {
   display: flex;
   flex-wrap: wrap;
@@ -22,6 +23,7 @@ body {
 #SIPme > div > div > pre {
   flex-basis: 100%;
 }
+// test shutdown SIPme css end */
 #SIPcontent {
   flex-basis: 100%;
   flex-wrap: wrap;
@@ -33,6 +35,7 @@ body {
   flex-basis: 100%;
   min-height: 0;
   max-height: 100%;
+/*  align-self: stretch; */
   overflow-y: auto;
 }
 #header {
