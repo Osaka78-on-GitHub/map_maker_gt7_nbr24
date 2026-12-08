@@ -30,7 +30,7 @@ body {
   flex: 1;          /*added this didnt fix weird thing*/
   flex-basis: 100%; /*added this didnt fix weird thing*/
   flex-wrap: wrap;
-/*  align-items: baseline; // test remove */
+/*  align-items: baseline; // test remove got wide btns*/
   gap: 0 1ch;
 }
 #SIPfields {
@@ -41,6 +41,7 @@ body {
   scrollbar-width: none;
   align-self: stretch;/*added*/
   overflow-y: auto;
+  overflow: visible; /*added*/
 }
 #header {
   display: flex;
