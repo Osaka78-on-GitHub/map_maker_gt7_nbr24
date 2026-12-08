@@ -10,7 +10,6 @@ export function SIPfeeds(getDc, createChannel) {
     const close  = document.createElement("button");
     
     SIPid.textContent  = label + " " + "<";
-    // omit "SIP_raw-" from start of label
     
     SIPid.style.cursor  = "pointer";
     SIPid.style.textAlign = "left";
@@ -20,6 +19,11 @@ export function SIPfeeds(getDc, createChannel) {
     // layout
     const SIPcontent = document.createElement("div");
     SIPcontent.style.display = "none";
+    SIPcontent.style.flexBasis = "100%";
+    SIPcontent.style.display = "flex";
+    SIPcontent.style.flexWrap = "wrap";
+    SIPcontent.style.alignItems = "baseline";
+    SIPcontent.style.gap = "0 1ch";
 
     // SIP_raw
     const rawBtn = document.createElement("button");
