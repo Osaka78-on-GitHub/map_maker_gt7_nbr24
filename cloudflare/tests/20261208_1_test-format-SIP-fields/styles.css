@@ -5,13 +5,28 @@ body {
 * {
   gap: 0 1ch;
 }
-#SIPme > div > span {
-  font-size: 1em;
+#SIPme {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 #SIPme > div {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#SIPme > div > div {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  min-height: 0;
+}
+#SIPme > div > span {
+  font-size: 1em;
 }
 #SIPme pre {
   font-family: inherit;
@@ -24,13 +39,13 @@ body {
   cursor: pointer;
   padding: 0;
 }
-#SIPme > div > div {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-}
 #SIPme > div > div > pre {
   flex-basis: 100%;
+}
+#SIPme > div > div > pre:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 #SIPxxd > div > span {
   font-size: 1em;
