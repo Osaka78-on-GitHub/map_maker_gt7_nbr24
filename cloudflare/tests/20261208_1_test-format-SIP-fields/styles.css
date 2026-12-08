@@ -30,10 +30,16 @@ pre {
   margin: 0;
   tab-size: 21;
 }
-/* trying to fix field scrolling */
+/* trying to fix field scrolling 
 #SIPme > div > div > pre:last-child {
-  max-height: 117em; /* positions in SIP is 117 */
+  max-height: 117em; 
   overflow-y: auto;
   scrollbar-width: none;
+}
+trying to fix field scrolling */
+/* trying to fix field scrolling */
+#SIPme, #world {
+  flex: 1;
+  min-height: 0;
 }
 /* trying to fix field scrolling */
