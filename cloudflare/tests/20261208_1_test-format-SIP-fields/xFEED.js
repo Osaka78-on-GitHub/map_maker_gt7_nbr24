@@ -13,6 +13,7 @@ export function SIPfeeds(getDc, createChannel) {
     close.textContent     = "x";
     // layout
     const SIPcontent = document.createElement("div");
+    SIPcontent.id = "SIPcontent";
     SIPcontent.style.display    = "none";
     
     // SIP_raw
