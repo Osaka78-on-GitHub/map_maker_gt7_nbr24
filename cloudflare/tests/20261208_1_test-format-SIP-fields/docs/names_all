@@ -6,39 +6,47 @@ const arr = SIPchannels.get(label);
 const ascii = Array
 const ch of x.chs) ch.close();
 const ch = pc.createDataChannel(label);
-const chs = createChannel(file.name);
-const close= document.createElement("button");
+const chs = createChannel(label);
+const close = document.createElement("button");
 const data_in = SIPfeeds(
 const dv = new DataView(
 const f = await handle.getFile();
 const file = await handle.getFile();
 const flagBits = [
+const flBtn = document.createElement("button");
 const handles = await showOpenFilePicker(
 const iv1 = new DataView(x.buffer, x.byteOffset)
 const iv2 = iv1 ^ mask;
 const key = new TextEncoder().encode(
-const more = document.createElement("button");
+const label = file.name.slice(
 const msg = JSON.parse(e.data);
 const nonce = new Uint8Array(8);
 const pc = new RTCPeerConnection(
 const peers = new Map();
+const ptBtn = document.createElement("button");
 const raw = Array
+const rawBtn = document.createElement("button");
 const result = [];
 const ROOM = 'world';
-const s1 = document.createElement("span");
-const s2 = document.createElement("span");
+const SFdiv = document.createElement("div");
+const show = SIPcontent.style.display === "none";
+const show = SIPfields.style.display === "none";
+const show = SIPplaintext.style.display === "none";
+const show = SIPraw.style.display === "none";
 const SIP_A_LUT = [
 const SIP_B_LUT = [
 const SIPchannels = new Map();
 const SIP_C_LUT = [
-const SIPdiv = document.createElement("div");
-const SIPid= document.createElement("span");
+const SIPcontent = document.createElement("div");
+const SIPfields = document.createElement("pre");
+const SIPid = document.createElement("button");
 const SIP_LUT = [...SIP_A_LUT];
 const SIPme = document.getElementById("SIPme");
 const SIPopenBt = document.getElementById("SIPopen");
+const SIPplaintext = document.createElement("pre");
 const SIP_plaintext = salsa20(key, nonce, x);
 const SIP_plaintext = SIPdecrypt(SIP_raw);
-const SIPpre = document.createElement("pre");
+const SIPraw = document.createElement("pre");
 const SIPsize = [296, 316, 344, 368];
 const SIP_T_LUT = [
 const SIPye = new Map();
@@ -53,7 +61,7 @@ const world = document.getElementById("world");
 const x = peers.get(msg.from);
 const x = peers.get(msg.peerID);
 const x = SIP_plaintext
-const x = SIPye.get(file.name);
+const x = SIPye.get(label);
 const y = new DataView(nonce.buffer);
 const z = new DataView(
 dc.onmessage = (ev) => onMessage(
@@ -72,6 +80,7 @@ file main.js
 file SIPx.js
 file xFEED.js
 file xWRTC.js
+flBtn.onclick = () => {
 for (const { dc } of peers.values()) {
 for (const f of SIP_LUT) {
 for (const handle of handles) {
@@ -82,14 +91,15 @@ for (const p of msg.peers) {
 for (let i = 0; i < bytes.length; i += 16) {
 function connectTo(targetUUID) {
 function data_in(e, label) {
-function makeFeed(label, parent, onClose) {
+function makeSIPfeed(label, parent, onClose) {
 function SIPshow(label, SIP_raw, parent) {
+function toggleBtn(label, show) {
 if (chs) for (const ch of chs) {
 if (x.chs) for (const ch of x.chs) ch.close();
 import { loadStunUrls, get_WebRTC } from './xWRTC.js';
 import { parse as toml_parse } from 'https://esm.sh/smol-toml';
 import { salsa20 } from 'https://esm.sh/@noble/ciphers/salsa';
-import { SIPdecrypt, SIPdecode } from 'SIPx.js';
+import { SIPdecrypt, SIPdecode } from './SIPx.js';
 import { SIPfeeds } from './xFEED.js';
 (label) => webrtc?.createChannel(label)
 let dc = null;
@@ -108,7 +118,6 @@ let x = SIPye.get(label);
 <link rel="stylesheet" href="./styles.css">
 .map(b => b >= 0x20 && b < 0x7f ? String
 .map(b => b.toString(16)
-more.onclick = () => {
 offer => pc.setLocalDescription(
 offer)).then(() => {
 pc.onconnectionstatechange = () => {
@@ -117,13 +126,15 @@ pc.onicecandidate = (e) => {
 peers.delete(msg.peerID);
 peers.delete(targetUUID);
 {pos: 0x74, type: "u16", name: "completedLaps"},
+ptBtn.onclick = () => {
+rawBtn.onclick = () => {
 <script type="module" src="./main.js">
+SIPid.onclick = () => {
 SIPopenBt.onclick = async () => {
-SIPye.delete(file.name);
 SIPye.delete(label);
 su => /^stun:[\w.-]+:\d+$/.test(su));
 <title>test-format-SIP-fields</title>
 () => webrtc?.getAllDc(),
 w.onmessage = async (e) => {
-x = makeFeed(label, parent, () => {
-x.SIPdiv._id = setInterval(async () => {
+x = makeSIPfeed(label, parent, () => {
+x.SFdiv._id = setInterval(async () => {
