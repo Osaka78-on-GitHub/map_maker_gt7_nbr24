@@ -32,6 +32,7 @@ body {
 
 
 #SIPfields {
+  column-count: 2;
   flex: 1;
   flex-basis: 100%;
   min-height: 0;
