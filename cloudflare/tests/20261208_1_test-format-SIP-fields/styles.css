@@ -34,5 +34,6 @@ pre {
 #SIPme > div > div > pre:last-child {
   max-height: 55em;
   overflow-y: auto;
+  scrollbar-width: none;
 }
 /* trying to fix field scrolling */
