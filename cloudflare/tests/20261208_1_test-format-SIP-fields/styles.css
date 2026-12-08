@@ -5,7 +5,6 @@ body {
 * {
   gap: 0 1ch;
 }
-
 #SIPme > div {
   display: flex;
   flex-wrap: wrap;
@@ -15,7 +14,6 @@ body {
   font-family: inherit;
   margin: 0;
 }
-
 #SIPme > div > div {
   flex-basis: 100%;
   display: flex;
@@ -31,5 +29,10 @@ pre {
   overflow: hidden;
   margin: 0;
   tab-size: 21;
-/*  white-space: pre; */
-}   
+}
+/* trying to fix field scrolling */
+#SIPme > div > div > pre:last-child {
+  max-height: 10em;
+  overflow-y: auto;
+}
+/* trying to fix field scrolling */
