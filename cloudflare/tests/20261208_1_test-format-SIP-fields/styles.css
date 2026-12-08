@@ -20,17 +20,26 @@ pre {
   scrollbar-width: none;
   overflow-y: auto;
 }
-#SIPcontent > div {
+#SIPcontent {
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+}
+#SIPcontent > div {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+#SIPcontent > div > div {
+  flex-basis: 100%;
 }
 #SIPcontent pre {
   font-family: inherit;
   margin: 0;
 }
-#SIPcontent > div > div {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
+#SIPfields {
+  max-height: 100dvh;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
