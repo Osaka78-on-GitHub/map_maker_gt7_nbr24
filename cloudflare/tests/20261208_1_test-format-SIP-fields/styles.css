@@ -25,7 +25,7 @@ body {
   padding: 0;
 }
 #SIPme > div > div {
-  width: 100%;
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
 }
