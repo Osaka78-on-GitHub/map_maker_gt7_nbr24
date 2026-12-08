@@ -17,13 +17,11 @@ pre {
   display: flex;
   flex-direction: column;
   gap: 0 1ch;
-}   
-#SIPfields {
-  flex-basis: 100%;
-  min-height: 0;
-  max-height: 100dvh;
-  scrollbar-width: none;
-  overflow-y: auto;
+}
+#SIPid {
+  display: flex;
+  flex-direction: column;
+  gap: 0 1ch;
 }
 #SIPcontent {
   flex-basis: 100%;
@@ -33,4 +31,11 @@ pre {
 }
 #SIPcontent > pre {
   flex-basis: 100%;
+}
+#SIPfields {
+  flex-basis: 100%;
+  min-height: 0;
+  max-height: 100dvh;
+  scrollbar-width: none;
+  overflow-y: auto;
 }
