@@ -30,12 +30,11 @@ body {
   flex-direction: column;  /*added*/
   flex-wrap: wrap;
   align-items: baseline;    /*added*/
-  
+  gap: 0 1ch;
 }
 
 
 #SIPfields {
-  column-count: 2;
   flex: 1;
   flex-basis: 100%;
   min-height: 0;
