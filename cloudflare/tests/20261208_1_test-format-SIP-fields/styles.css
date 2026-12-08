@@ -29,7 +29,7 @@ body {
   display: flex;           /*added*/
   flex-direction: column;  /*added*/
   flex-wrap: wrap;
-  align-items: baseine;    /*added*/
+  align-items: baseline;    /*added*/
   
 }
 
