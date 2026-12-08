@@ -63,18 +63,14 @@ export function SIPfeeds(getDc, createChannel) {
       SFdiv.remove();
     };
     // assemble
-    SFdiv.appendChild(close);
-    SFdiv.appendChild(SIPid);
+    const headRow = document.createElement("div");
+    headRow.style.display = "flex";
+    headRow.style.gap = "0 1ch";
+    headRow.appendChild(close);
+    headRow.appendChild(SIPid);
+    SFdiv.appendChild(headRow);
     SFdiv.appendChild(SIPcontent);
-    /* old
-    SIPcontent.appendChild(rawBtn);
-    SIPcontent.appendChild(SIPraw);
-    SIPcontent.appendChild(ptBtn);
-    SIPcontent.appendChild(SIPplaintext);
-    SIPcontent.appendChild(flBtn);
-    SIPcontent.appendChild(SIPfields);
-    */
-    // new
+
     const topRow = document.createElement("div");
     topRow.style.display = "flex";
     topRow.style.gap = "0 1ch";
@@ -85,8 +81,7 @@ export function SIPfeeds(getDc, createChannel) {
     SIPcontent.appendChild(SIPraw);
     SIPcontent.appendChild(SIPplaintext);
     SIPcontent.appendChild(SIPfields);   
-    // new
-    parent.appendChild(SFdiv);
+    
     return { SFdiv, SIPraw, SIPplaintext, SIPfields };
   }
   function SIPshow(label, SIP_raw, parent) {
