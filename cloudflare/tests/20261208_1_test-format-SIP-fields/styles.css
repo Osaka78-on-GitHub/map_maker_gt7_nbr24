@@ -1,6 +1,6 @@
 body {
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
 }
 * {
   gap: 0 1ch;
