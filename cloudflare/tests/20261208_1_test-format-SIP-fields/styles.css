@@ -24,6 +24,10 @@ body {
   flex-basis: 100%;
 }
 // test shutdown SIPme css end */
+#SFdiv {
+  display: flex;           /*added*/
+  flex-direction: column;  /*added*/
+}
 #SIPcontent {
   display: flex; 
   flex-direction: column; /*added made buttons stack one                             per line */
