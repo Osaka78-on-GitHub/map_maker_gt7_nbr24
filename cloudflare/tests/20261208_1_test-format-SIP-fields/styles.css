@@ -39,7 +39,7 @@ body {
   flex: 1;
   flex-basis: 100%;
   min-height: 0;
-  max-height: 100vh;
+  max-height: 100dvh; /*try dvh*/
   scrollbar-width: none;
   align-self: stretch;/*added*/
   overflow-y: auto;
