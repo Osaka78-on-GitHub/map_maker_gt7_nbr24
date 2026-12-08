@@ -9,7 +9,7 @@ export function SIPfeeds(getDc, createChannel) {
     const SIPid  = document.createElement("button");
     const close  = document.createElement("button");
     
-    SIPid.textContent  = label + " < ";
+    SIPid.textContent  = label + " " + "<" + " ";
     // omit "SIP_raw-" from start of label
     
     SIPid.style.cursor  = "pointer";
@@ -23,7 +23,7 @@ export function SIPfeeds(getDc, createChannel) {
 
     // SIP_raw
     const rawBtn = document.createElement("button");
-    rawBtn.textContent = "SIP_raw < ";
+    rawBtn.textContent = "raw <";
     rawBtn.style.cursor = "pointer";
     rawBtn.style.textAlign = "left";
     const SIPraw = document.createElement("pre");
@@ -31,7 +31,7 @@ export function SIPfeeds(getDc, createChannel) {
 
     // SIP_plaintext
     const ptBtn = document.createElement("button");
-    ptBtn.textContent = "SIP_plaintext < ";
+    ptBtn.textContent = "plaintext <";
     ptBtn.style.cursor = "pointer";
     ptBtn.style.textAlign = "left";
     const SIPplaintext = document.createElement("pre");
@@ -39,7 +39,7 @@ export function SIPfeeds(getDc, createChannel) {
 
     // SIP_fields (scrollable)
     const flBtn = document.createElement("button");
-    flBtn.textContent = "SIP_fields < ";
+    flBtn.textContent = "fields <";
     flBtn.style.cursor = "pointer";
     flBtn.style.textAlign = "left";
     const SIPfields = document.createElement("pre");
@@ -48,30 +48,29 @@ export function SIPfeeds(getDc, createChannel) {
     
     
     // wire up toggles
-    
+    function toggleBtn(label, show) {
+      return label + " " + (show ? ">" : "<") + " ";
+    }
     rawBtn.onclick = () => {
       const show = SIPraw.style.display === "none";
       SIPraw.style.display = show ? "" : "none";
-      rawBtn.textContent = "SIP_raw "
-        + (show ? " > " : " < ");
+      rawBtn.textContent = toggleBtn("raw", show);
     };
     ptBtn.onclick = () => {
       const show = SIPplaintext.style.display === "none";
       SIPplaintext.style.display = show ? "" : "none";
-      ptBtn.textContent = "SIP_plaintext "
-        + (show ? " > " : " < ");
+      ptBtn.textContent = toggleBtn("plaintext", show);
     };
     flBtn.onclick = () => {
       const show = SIPfields.style.display === "none";
       SIPfields.style.display = show ? "" : "none";
-      flBtn.textContent = "SIP_fields "
-        + (show ? " > " : " < ");
+      flBtn.textContent = toggleBtn("fields", show);
     };
     SIPid.onclick = () => {
       const show = SIPcontent.style.display === "none";
       SIPcontent.style.display = show ? "" : "none";
       SIPid.textContent = label 
-        + (show ? " > " : " < ");
+        + (show ? ">" : "<");
     };
     close.onclick = () => {
       onClose();
