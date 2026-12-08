@@ -26,7 +26,7 @@ body {
 // test shutdown SIPme css end */
 #SIPcontent {
   display: flex; 
-  flex-direction: column; /*added*/
+  flex-direction: column; /*added made buttons stack one                             per line */
   flex: 1;          /*added this didnt fix weird thing*/
   flex-basis: 100%; /*added this didnt fix weird thing*/
   flex-wrap: wrap;
@@ -38,6 +38,7 @@ body {
   flex-basis: 100%;
   min-height: 0;
   max-height: 100vh;
+  scrollbar-width: none; /*added*/
 /*  align-self: stretch; */
   overflow-y: auto;
 }
