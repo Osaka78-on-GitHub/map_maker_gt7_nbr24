@@ -44,10 +44,13 @@ trying to fix field scrolling */
   flex: 1;
   min-height: 0;
 }
-
 #SIPme > div {
   flex: 1;
   min-height: 0;
   flex-direction: column;
+}
+#SIPme > div > div {
+  flex: 1;
+  min-height: 0;
 }
 /* trying to fix field scrolling */
