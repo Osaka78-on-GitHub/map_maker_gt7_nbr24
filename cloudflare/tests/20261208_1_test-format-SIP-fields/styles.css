@@ -1,6 +1,7 @@
 body {
   flex-direction: column;
   overflow-y: auto;
+  scrollbar-width: none;
 }
 * {
   gap: 0 1ch;
@@ -24,14 +25,7 @@ body {
   flex-basis: 100%;
 }
 // test shutdown SIPme css end */
-#SFdiv {
-  flex-basis: 100%;        /*added*/
-  display: flex;           /*added*/
-  flex-direction: column;  /*added*/
-  flex-wrap: wrap;
-  align-items: baseline;    /*added*/
-  gap: 0 1ch;
-}
+
 
 
 #SIPfields {
