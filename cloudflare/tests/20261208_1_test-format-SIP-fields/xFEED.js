@@ -69,8 +69,7 @@ export function SIPfeeds(getDc, createChannel) {
     SIPid.onclick = () => {
       const show = SIPcontent.style.display === "none";
       SIPcontent.style.display = show ? "" : "none";
-      SIPid.textContent = label 
-        + (show ? ">" : "<");
+      SIPid.textContent = toggleBtn(label, show);
     };
     close.onclick = () => {
       onClose();
