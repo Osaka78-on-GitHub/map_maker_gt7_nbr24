@@ -40,13 +40,13 @@ body {
   cursor: pointer;
   padding: 0;
 }
-#SIPme > div > div > pre {
-  flex-basis: 100%;
-}
 #SIPme > div > div > pre:last-child {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+}
+#SIPme > div > div > pre {
+  flex-basis: 100%;
 }
 #SIPxxd > div > span {
   font-size: 1em;
