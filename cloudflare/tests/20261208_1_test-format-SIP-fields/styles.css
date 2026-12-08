@@ -24,19 +24,15 @@ body {
   flex: 1;
   min-height: 0;
 }
-#SIPcontent > pre {
-  flex-shrink: 0;
+#SIPraw, #SIPplaintext {
+  max-height: 10em;
+  overflow-y: auto;
 }
-#SIPcontent > pre:last-child {
+#SIPfields {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
 }
-#SIPcontent > pre:not(:last-child) {
-  flex-shrink: 0;
-  max-height: 10em;
-  overflow-y: auto;
-}   
 #SIPme pre {
   font-family: inherit;
   margin: 0;
