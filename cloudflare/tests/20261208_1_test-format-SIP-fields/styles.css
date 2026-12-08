@@ -29,6 +29,9 @@ body {
   display: flex;
   flex-wrap: wrap;
 }
+#SIPme > div > div > pre {
+  flex-basis: 100%;
+}
 #SIPxxd > div > span {
   font-size: 1em;
 }
