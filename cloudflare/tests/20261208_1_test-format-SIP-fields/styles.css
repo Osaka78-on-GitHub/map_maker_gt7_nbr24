@@ -22,12 +22,17 @@ body {
 #SIPme > div > div > pre {
   flex-basis: 100%;
 }
+#SIPcontent {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1ch;
+}
 #header {
   display: flex;
 }
 pre {
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   margin: 0;
   tab-size: 21;
 }
