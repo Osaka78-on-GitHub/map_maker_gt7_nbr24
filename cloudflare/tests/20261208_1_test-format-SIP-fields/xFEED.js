@@ -83,6 +83,7 @@ export function SIPfeeds(getDc, createChannel) {
     SFdiv.appendChild(close);
     SFdiv.appendChild(s2);
     SFdiv.appendChild(more);
+    SFdiv.appendChild(SIPcontent);
     SIPcontent.appendChild(rawBtn);
     SIPcontent.appendChild(SIPraw);
     SIPcontent.appendChild(ptBtn);
