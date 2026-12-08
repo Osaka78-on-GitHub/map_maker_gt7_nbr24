@@ -13,12 +13,7 @@ pre {
   margin: 0;
   tab-size: 21;
 }
-#SFdiv {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-#SIPid {
+div:has(> #SIPcontent) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
