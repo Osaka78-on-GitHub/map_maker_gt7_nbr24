@@ -77,8 +77,8 @@ export function SIPfeeds(getDc, createChannel) {
     };
     
     // assemble
-    SFdiv.appendChild(SIPid);
     SFdiv.appendChild(close);
+    SFdiv.appendChild(SIPid);
     SFdiv.appendChild(SIPcontent);
     SIPcontent.appendChild(rawBtn);
     SIPcontent.appendChild(SIPraw);
