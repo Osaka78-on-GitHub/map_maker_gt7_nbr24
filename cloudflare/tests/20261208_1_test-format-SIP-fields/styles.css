@@ -28,6 +28,10 @@ body {
   align-items: baseline;
   gap: 0 1ch;
 }
+#SIPfields {
+  flex-basis: 100%;
+  overflow-y: auto;
+}
 #header {
   display: flex;
 }
