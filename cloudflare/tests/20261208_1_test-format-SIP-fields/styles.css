@@ -13,6 +13,11 @@ pre {
   margin: 0;
   tab-size: 21;
 }
+#SFdiv {
+  display: flex;
+  flex-direction: column;
+  gap: 0 1ch;
+}   
 #SIPfields {
   flex-basis: 100%;
   min-height: 0;
@@ -26,14 +31,6 @@ pre {
   flex-wrap: wrap;
   align-items: baseline;
 }
-
-
-
 #SIPcontent > pre {
   flex-basis: 100%;
-}
-#SIPfields {
-  max-height: 100dvh;
-  overflow-y: auto;
-  scrollbar-width: none;
 }
