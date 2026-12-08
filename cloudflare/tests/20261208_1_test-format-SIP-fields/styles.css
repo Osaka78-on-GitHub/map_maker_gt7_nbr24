@@ -1,32 +1,36 @@
 body {
   flex-direction: column;
-  overflow: hidden;
-}
-* {
-  gap: 0 1ch;
-}
-#SIPme > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-#SIPme pre {
-  font-family: inherit;
-  margin: 0;
-}
-#SIPme > div > div {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-}
-#SIPme > div > div > pre {
-  flex-basis: 100%;
+  overflow-y: auto;
 }
 #header {
   display: flex;
+}
+* {
+  gap: 0 1ch;
 }
 pre {
   overflow: hidden;
   margin: 0;
   tab-size: 21;
+}
+#SIPfields {
+  flex-basis: 100%;
+  min-height: 0;
+  max-height: 100dvh;
+  scrollbar-width: none;
+  overflow-y: auto;
+}
+#SIPcontent > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+#SIPcontent pre {
+  font-family: inherit;
+  margin: 0;
+}
+#SIPcontent > div > div {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
 }
