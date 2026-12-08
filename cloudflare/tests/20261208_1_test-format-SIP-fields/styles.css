@@ -5,22 +5,39 @@ body {
 * {
   gap: 0 1ch;
 }
+#SIPme, #world {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
 #SIPme > div {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#SIPme > div > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#SIPme > div > div > pre:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 #SIPme pre {
   font-family: inherit;
   margin: 0;
 }
-#SIPme > div > div {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-}
-#SIPme > div > div > pre {
-  flex-basis: 100%;
+#SIPme button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
 }
 #header {
   display: flex;
@@ -29,33 +46,4 @@ pre {
   overflow: hidden;
   margin: 0;
   tab-size: 21;
-}
-/* trying to fix field scrolling 
-#SIPme > div > div > pre:last-child {
-  max-height: 117em; 
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-trying to fix field scrolling */
-/* trying to fix field scrolling */
-#SIPme, #world {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-#SIPme > div {
-  flex: 1;
-  min-height: 0;
-  flex-direction: column;
-}
-#SIPme > div > div {
-  flex: 1;
-  min-height: 0;
-}
-#SIPme > div > div > pre:last-child {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
 }   
-/* trying to fix field scrolling */
