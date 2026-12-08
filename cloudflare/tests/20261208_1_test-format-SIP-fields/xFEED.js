@@ -13,11 +13,8 @@ export function SIPfeeds(getDc, createChannel) {
     close.textContent     = "x";
     // layout
     const SIPcontent = document.createElement("div");
+    SIPcontent.id = "SIPcontent";
     SIPcontent.style.display    = "none";
-    SIPcontent.style.flexBasis  = "100%";
-    SIPcontent.style.flexWrap   = "wrap";
-    SIPcontent.style.alignItems = "baseline";
-    SIPcontent.style.gap        = "0 1ch";
     // SIP_raw
     const rawBtn = document.createElement("button");
     rawBtn.textContent     = "raw <";
