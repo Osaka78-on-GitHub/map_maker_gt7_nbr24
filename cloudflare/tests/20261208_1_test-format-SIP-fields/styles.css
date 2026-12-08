@@ -5,14 +5,17 @@ body {
 * {
   gap: 0 1ch;
 }
-
+button {
+  display: block;
+  width: fit-content;
+}   
 
 
 
 #SIPfields {
  
   min-height: 0;
-  max-height: 100dvh; /*try dvh*/
+  max-height: 100vh; /*try dvh*/
   scrollbar-width: none;
   overflow-y: auto;
 
