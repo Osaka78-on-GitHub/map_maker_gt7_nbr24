@@ -8,14 +8,9 @@ export function SIPfeeds(getDc, createChannel) {
     const SFdiv = document.createElement("div");
     const SIPid = document.createElement("button");
     const close = document.createElement("button");
-    
     SIPid.textContent = label + " " + "<";
-    
-    SIPid.style.cursor    = "pointer";
     SIPid.style.textAlign = "left";
     close.textContent     = "x";
-    close.style.cursor    = "pointer";
-    
     // layout
     const SIPcontent = document.createElement("div");
     SIPcontent.style.display    = "none";
@@ -23,33 +18,25 @@ export function SIPfeeds(getDc, createChannel) {
     SIPcontent.style.flexWrap   = "wrap";
     SIPcontent.style.alignItems = "baseline";
     SIPcontent.style.gap        = "0 1ch";
-
     // SIP_raw
     const rawBtn = document.createElement("button");
     rawBtn.textContent     = "raw <";
-    rawBtn.style.cursor    = "pointer";
     rawBtn.style.textAlign = "left";
     const SIPraw = document.createElement("pre");
     SIPraw.style.display = "none";
-
     // SIP_plaintext
     const ptBtn = document.createElement("button");
     ptBtn.textContent     = "plaintext <";
-    ptBtn.style.cursor    = "pointer";
     ptBtn.style.textAlign = "left";
     const SIPplaintext = document.createElement("pre");
     SIPplaintext.style.display = "none";
-
     // SIP_fields (scrollable)
     const flBtn = document.createElement("button");
     flBtn.textContent     = "fields <";
-    flBtn.style.cursor    = "pointer";
     flBtn.style.textAlign = "left";
     const SIPfields = document.createElement("pre");
     SIPfields.style.display   = "none";
     SIPfields.style.overflowY = "auto";
-    
-    
     // wire up toggles
     function toggleBtn(label, show) {
       return label + " " + (show ? ">" : "<");
@@ -78,7 +65,6 @@ export function SIPfeeds(getDc, createChannel) {
       onClose();
       SFdiv.remove();
     };
-    
     // assemble
     SFdiv.appendChild(close);
     SFdiv.appendChild(SIPid);
