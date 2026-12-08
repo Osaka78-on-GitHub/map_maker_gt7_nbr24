@@ -15,13 +15,13 @@ pre {
 }
 #SFdiv {
   display: flex;
-  flex-direction: column;
-  gap: 0 1ch;
+  flex-wrap: wrap;
+  align-items: baseline;
 }
 #SIPid {
   display: flex;
-  flex-direction: column;
-  gap: 0 1ch;
+  flex-wrap: wrap;
+  align-items: baseline;
 }
 #SIPcontent {
   flex-basis: 100%;
