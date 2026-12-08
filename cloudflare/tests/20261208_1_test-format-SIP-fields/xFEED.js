@@ -69,12 +69,26 @@ export function SIPfeeds(getDc, createChannel) {
     SFdiv.appendChild(close);
     SFdiv.appendChild(SIPid);
     SFdiv.appendChild(SIPcontent);
+    /* old
     SIPcontent.appendChild(rawBtn);
     SIPcontent.appendChild(SIPraw);
     SIPcontent.appendChild(ptBtn);
     SIPcontent.appendChild(SIPplaintext);
     SIPcontent.appendChild(flBtn);
     SIPcontent.appendChild(SIPfields);
+    */
+    // new
+    const topRow = document.createElement("div");
+    topRow.style.display = "flex";
+    topRow.style.gap = "0 1ch";
+    topRow.appendChild(rawBtn);
+    topRow.appendChild(ptBtn);
+    topRow.appendChild(flBtn);
+    SIPcontent.appendChild(topRow);
+    SIPcontent.appendChild(SIPraw);
+    SIPcontent.appendChild(SIPplaintext);
+    SIPcontent.appendChild(SIPfields);   
+    // new
     parent.appendChild(SFdiv);
     return { SFdiv, SIPraw, SIPplaintext, SIPfields };
   }
