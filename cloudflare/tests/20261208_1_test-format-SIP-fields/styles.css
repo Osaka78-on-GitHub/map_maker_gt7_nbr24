@@ -19,6 +19,7 @@ body {
   min-height: 0;
 }
 #SIPme > div > div {
+  align-self: stretch;
   flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
