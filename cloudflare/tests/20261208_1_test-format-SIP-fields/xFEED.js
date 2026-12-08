@@ -5,49 +5,48 @@ export function SIPfeeds(getDc, createChannel) {
   const world     = document.getElementById("world");
   const SIPye     = new Map();
   function makeSIPfeed(label, parent, onClose) {
-    const SFdiv  = document.createElement("div");
-    const SIPid  = document.createElement("button");
-    const close  = document.createElement("button");
+    const SFdiv = document.createElement("div");
+    const SIPid = document.createElement("button");
+    const close = document.createElement("button");
     
-    SIPid.textContent  = label + " " + "<";
+    SIPid.textContent = label + " " + "<";
     
-    SIPid.style.cursor  = "pointer";
+    SIPid.style.cursor    = "pointer";
     SIPid.style.textAlign = "left";
-    close.textContent  = "x";
-    close.style.cursor = "pointer";
+    close.textContent     = "x";
+    close.style.cursor    = "pointer";
     
     // layout
     const SIPcontent = document.createElement("div");
-    SIPcontent.style.display = "none";
-    SIPcontent.style.flexBasis = "100%";
-    SIPcontent.style.display = "flex";
-    SIPcontent.style.flexWrap = "wrap";
+    SIPcontent.style.display    = "none";
+    SIPcontent.style.flexBasis  = "100%";
+    SIPcontent.style.flexWrap   = "wrap";
     SIPcontent.style.alignItems = "baseline";
-    SIPcontent.style.gap = "0 1ch";
+    SIPcontent.style.gap        = "0 1ch";
 
     // SIP_raw
     const rawBtn = document.createElement("button");
-    rawBtn.textContent = "raw <";
-    rawBtn.style.cursor = "pointer";
+    rawBtn.textContent     = "raw <";
+    rawBtn.style.cursor    = "pointer";
     rawBtn.style.textAlign = "left";
     const SIPraw = document.createElement("pre");
     SIPraw.style.display = "none";
 
     // SIP_plaintext
     const ptBtn = document.createElement("button");
-    ptBtn.textContent = "plaintext <";
-    ptBtn.style.cursor = "pointer";
+    ptBtn.textContent     = "plaintext <";
+    ptBtn.style.cursor    = "pointer";
     ptBtn.style.textAlign = "left";
     const SIPplaintext = document.createElement("pre");
     SIPplaintext.style.display = "none";
 
     // SIP_fields (scrollable)
     const flBtn = document.createElement("button");
-    flBtn.textContent = "fields <";
-    flBtn.style.cursor = "pointer";
+    flBtn.textContent     = "fields <";
+    flBtn.style.cursor    = "pointer";
     flBtn.style.textAlign = "left";
     const SIPfields = document.createElement("pre");
-    SIPfields.style.display = "none";
+    SIPfields.style.display   = "none";
     SIPfields.style.overflowY = "auto";
     
     
@@ -72,7 +71,7 @@ export function SIPfeeds(getDc, createChannel) {
     };
     SIPid.onclick = () => {
       const show = SIPcontent.style.display === "none";
-      SIPcontent.style.display = show ? "" : "none";
+      SIPcontent.style.display = show ? "flex" : "none";
       SIPid.textContent = toggleBtn(label, show);
     };
     close.onclick = () => {
