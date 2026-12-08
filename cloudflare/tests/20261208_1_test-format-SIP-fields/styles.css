@@ -1,42 +1,21 @@
 body {
-  flex-direction: column;
   overflow-y: auto;
   scrollbar-width: none;
 }
 * {
   gap: 0 1ch;
 }
-/* test shutdown SIPme css
-#SIPme > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-#SIPme pre {
-  font-family: inherit;
-  margin: 0;
-}
-#SIPme > div > div {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-}
-#SIPme > div > div > pre {
-  flex-basis: 100%;
-}
-// test shutdown SIPme css end */
+
 
 
 
 #SIPfields {
-  flex: 1;
-  flex-basis: 100%;
+ 
   min-height: 0;
   max-height: 100dvh; /*try dvh*/
   scrollbar-width: none;
-  align-self: stretch;/*added*/
   overflow-y: auto;
-  overflow: visible; /*added didnt fix missing end of scroll, missing whatever distance is above the fields off the bottom*/
+
 }
 #header {
   display: flex;
@@ -46,22 +25,3 @@ pre {
   margin: 0;
   tab-size: 21;
 }
-/* weird thing 
-button > x
-         x
-         x
-         x
-         x
-         x
-         x
-
-correct thing
-button >
-x
-x
-x
-x
-x
-x
-x
-         
