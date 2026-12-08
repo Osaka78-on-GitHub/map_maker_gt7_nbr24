@@ -30,7 +30,7 @@ body {
   flex: 1;          /*added this didnt fix weird thing*/
   flex-basis: 100%; /*added this didnt fix weird thing*/
   flex-wrap: wrap;
-  align-items: baseline;
+/*  align-items: baseline; // test remove */
   gap: 0 1ch;
 }
 #SIPfields {
@@ -38,8 +38,8 @@ body {
   flex-basis: 100%;
   min-height: 0;
   max-height: 100vh;
-  scrollbar-width: none; /*added*/
-/*  align-self: stretch; */
+  scrollbar-width: none;
+  align-self: stretch;/*added*/
   overflow-y: auto;
 }
 #header {
