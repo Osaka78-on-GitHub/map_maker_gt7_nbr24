@@ -9,7 +9,7 @@ export function SIPfeeds(getDc, createChannel) {
     const SIPid  = document.createElement("button");
     const close  = document.createElement("button");
     
-    SIPid.textContent  = label = " < ";
+    SIPid.textContent  = label + " < ";
     // omit "SIP_raw-" from start of label
     
     SIPid.style.cursor  = "pointer";
@@ -48,10 +48,7 @@ export function SIPfeeds(getDc, createChannel) {
     
     
     // wire up toggles
-    more.onclick = () => {
-      const show = SIPcontent.style.display === "none";
-      SIPcontent.style.display = show ? "" : "none";
-    };
+    
     rawBtn.onclick = () => {
       const show = SIPraw.style.display === "none";
       SIPraw.style.display = show ? "" : "none";
