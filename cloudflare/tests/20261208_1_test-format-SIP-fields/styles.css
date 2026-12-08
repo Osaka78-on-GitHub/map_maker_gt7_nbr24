@@ -26,20 +26,11 @@ pre {
   flex-wrap: wrap;
   align-items: baseline;
 }
-#SIPcontent > div {
+
+
+
+#SIPcontent > pre {
   flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-}
-#SIPcontent > div > div {
-  flex-basis: 100%;
-}
-#SIPcontent > div > div > pre {
-  flex-basis: 100%;
-}
-#SIPcontent pre {
-  font-family: inherit;
-  margin: 0;
 }
 #SIPfields {
   max-height: 100dvh;
