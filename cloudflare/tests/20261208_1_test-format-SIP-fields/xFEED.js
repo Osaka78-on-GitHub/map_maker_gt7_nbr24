@@ -112,6 +112,8 @@ export function SIPfeeds(getDc, createChannel) {
       { multiple: true });
     for (const handle of handles) {
       const file = await handle.getFile();
+      const label = file.name.slice(
+        file.name.indexOf("-") + 1);   
       const SIPsize = [296, 316, 344, 368];
       if (!SIPsize.includes(file.size)) continue;
       if (SIPye.has(file.name)) continue;
