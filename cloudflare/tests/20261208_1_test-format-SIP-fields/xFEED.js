@@ -45,9 +45,8 @@ export function SIPfeeds(getDc, createChannel) {
     flBtn.textContent = "SIP_fields <";
     flBtn.style.cursor = "pointer";
     flBtn.style.textAlign = "left";
-    const SIPfields = document.createElement("div");
+    const SIPfields = document.createElement("pre");
     SIPfields.style.display = "none";
-    SIPfields.style.maxHeight = "200px";
     SIPfields.style.overflowY = "auto";
     
     
@@ -74,7 +73,7 @@ export function SIPfeeds(getDc, createChannel) {
     };
     close.onclick = () => {
       onClose();
-      SIPdiv.remove();
+      SFdiv.remove();
     };
     
     // assemble
