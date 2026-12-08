@@ -26,6 +26,8 @@ body {
 }
 #SIPme > div > div {
   width: 100%;
+  display: flex;
+  flex-wrap: wrap;
 }
 #SIPxxd > div > span {
   font-size: 1em;
