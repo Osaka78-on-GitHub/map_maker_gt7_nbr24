@@ -50,6 +50,7 @@ export function SIPfeeds(getDc, createChannel) {
     };
     flBtn.onclick = () => {
       const show = SIPfields.style.display === "none";
+      SIPfields.id = "SIPfields";
       SIPfields.style.display = show ? "" : "none";
       flBtn.textContent = toggleBtn("fields", show);
     };
