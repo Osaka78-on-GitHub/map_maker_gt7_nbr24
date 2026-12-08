@@ -21,6 +21,7 @@ body {
   font: inherit;
   cursor: pointer;
   padding: 0;
+  white-space: pre;
 }
 #SIPme > div > div {
   width: 100%;
