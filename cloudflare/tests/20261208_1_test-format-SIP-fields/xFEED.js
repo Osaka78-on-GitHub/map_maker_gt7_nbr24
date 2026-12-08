@@ -120,7 +120,7 @@ export function SIPfeeds(getDc, createChannel) {
       const chs = createChannel(label);
       SIPshow(label, new Uint8Array(
         await file.arrayBuffer()), SIPme);
-      const x = SIPye.get(file.name);
+      const x = SIPye.get(label);
       x.chs = chs;
       x.SFdiv._id = setInterval(async () => {
         const f = await handle.getFile();
