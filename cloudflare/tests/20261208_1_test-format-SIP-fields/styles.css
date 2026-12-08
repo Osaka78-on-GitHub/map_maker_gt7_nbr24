@@ -25,10 +25,11 @@ body {
 }
 // test shutdown SIPme css end */
 #SFdiv {
-  flex-basis: 100%;
+  flex-basis: 100%;        /*added*/
   display: flex;           /*added*/
   flex-direction: column;  /*added*/
   flex-wrap: wrap;
+  align-items: baseine;    /*added*/
   
 }
 
