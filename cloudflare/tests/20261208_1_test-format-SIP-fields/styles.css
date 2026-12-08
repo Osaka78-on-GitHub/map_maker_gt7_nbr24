@@ -5,37 +5,10 @@ body {
 * {
   gap: 0 1ch;
 }
-/* test shutdown SIPme css
-#SIPme > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-#SIPme pre {
-  font-family: inherit;
-  margin: 0;
-}
-#SIPme > div > div {
-  flex-basis: 100%;
-  display: flex;
-  flex-wrap: wrap;
-}
-#SIPme > div > div > pre {
-  flex-basis: 100%;
-}
-// test shutdown SIPme css end */
+
 #SFdiv {
   display: flex;           /*added*/
   flex-direction: column;  /*added*/
-}
-#SIPcontent {
-  display: flex; 
-  flex-direction: column; /*added made buttons stack one                             per line */
-  flex: 1;          /*added this didnt fix weird thing*/
-  flex-basis: 100%; /*added this didnt fix weird thing*/
-  flex-wrap: wrap;
-/*  align-items: baseline; // test remove got wide btns*/
-  gap: 0 1ch;
 }
 #SIPfields {
   flex: 1;
@@ -45,7 +18,7 @@ body {
   scrollbar-width: none;
   align-self: stretch;/*added*/
   overflow-y: auto;
-  overflow: visible; /*added*/
+  overflow: visible; /*added didnt fix missing end of scroll, missing whatever distance is above the fields off the bottom*/
 }
 #header {
   display: flex;
