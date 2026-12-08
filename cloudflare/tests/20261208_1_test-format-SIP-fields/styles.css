@@ -5,11 +5,32 @@ body {
 * {
   gap: 0 1ch;
 }
-
+/* test shutdown SIPme css
+#SIPme > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+#SIPme pre {
+  font-family: inherit;
+  margin: 0;
+}
+#SIPme > div > div {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+#SIPme > div > div > pre {
+  flex-basis: 100%;
+}
+// test shutdown SIPme css end */
 #SFdiv {
   display: flex;           /*added*/
   flex-direction: column;  /*added*/
+  flex-wrap: wrap;
 }
+
+
 #SIPfields {
   flex: 1;
   flex-basis: 100%;
