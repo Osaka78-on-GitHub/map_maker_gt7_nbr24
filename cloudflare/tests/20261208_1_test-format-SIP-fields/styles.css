@@ -13,7 +13,6 @@ body {
 #SIPme pre {
   font-family: inherit;
   margin: 0;
-  tab-size: 13;
   white-space: pre;
 }
 #SIPme button {
