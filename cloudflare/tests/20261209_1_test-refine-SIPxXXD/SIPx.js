@@ -130,12 +130,12 @@ export function SIPdecode(SIP_plaintext) {
   {pos: 0x154, type: "f32", name: "torque"},
   ];
   const SIP_C_LUT = [
-  {pos: 0x158, type: "str", name: "terrain"},
+  {pos: 0x158, type: "str", name: "terrain", len: 4},
   {pos: 0x15C, type: "u32", name: "lapTimeCurrent"},
   {pos: 0x160, type: "f32", name: "steeredAngleFL"},
   {pos: 0x164, type: "f32", name: "steeredAngleFR"},
   {pos: 0x168, type: "f32", name: "wheelBase"},
-  {pos: 0x16C, type: "str", name: "carClass"},
+  {pos: 0x16C, type: "str", name: "carClass", len: 4},
   ];
   const flagBits = [
     [ 0x1,    "onTrack"   ],
@@ -190,4 +190,3 @@ export function SIPdecode(SIP_plaintext) {
   }
   return output;
 }
-
