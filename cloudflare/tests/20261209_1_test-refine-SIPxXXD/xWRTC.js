@@ -25,8 +25,10 @@ export function get_WebRTC(stun_urls, onMessage) {
   + WORKER + '/' + ROOM);
   function connectTo(targetUUID) {
     if (peers.has(targetUUID)) return;
-    const pc = new RTCPeerConnection(
-    { iceServers: [{ urls: stun_urls }] });
+    const pc = new RTCPeerConnection({
+      iceServers: [{ urls: stun_urls }]
+      voiceActivityDetection: false
+    });
     let dc = null;
     peers.set(targetUUID, {pc, get dc() {return dc;}});
     pc.onicecandidate = (e) => {
@@ -64,8 +66,8 @@ export function get_WebRTC(stun_urls, onMessage) {
       }
     };
     if (myUUID < targetUUID) {
-      dc = pc.createDataChannel("xx");
-      dc.onmessage = (ev) => onMessage(ev, "xx");
+      dc = pc.createDataChannel("x");
+      dc.onmessage = (ev) => onMessage(ev, "x");
       pc.createOffer().then(
       offer => pc.setLocalDescription(
       offer)).then(() => {
