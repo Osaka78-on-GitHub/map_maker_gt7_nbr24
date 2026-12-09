@@ -23,3 +23,15 @@ That's 12 f32s. The remaining 4 (0xD4–0xDF or spread around) could be:
 
 You'll confirm by driving: floor the brakes and watch which of the 0xD4–0xF3 values spike. Hit a crest and watch which one dips. Turn the steering wheel and see which one tracks it. Same "drive and correlate" approach as the position axes.
 
+
+## 65535
+
+i think this number shows up heavily in the SIP
+
+> The number of streams negotiated during SCTP association setup SHOULD be 65535, which is the maximum number of streams that can be negotiated during the association setup.
+
+https://datatracker.ietf.org/doc/html/rfc8831#name-sctp-association-management
+
+-------
+
+
