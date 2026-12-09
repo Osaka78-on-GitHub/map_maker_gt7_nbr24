@@ -64,8 +64,8 @@ export function get_WebRTC(stun_urls, onMessage) {
       }
     };
     if (myUUID < targetUUID) {
-      dc = pc.createDataChannel("x");
-      dc.onmessage = (ev) => onMessage(ev, "x");
+      dc = pc.createDataChannel("xx");
+      dc.onmessage = (ev) => onMessage(ev, "xx");
       pc.createOffer().then(
       offer => pc.setLocalDescription(
       offer)).then(() => {
