@@ -8,7 +8,6 @@ export function SIPfeeds(getDc, createChannel) {
     const SFdiv = document.createElement("div");
     SFdiv.id = "SFdiv";
     const SIPid = document.createElement("button");
-    SIPid = "SIPid";
     const xBttn = document.createElement("button");
     SIPid.textContent = label + " " + "<";
     SIPid.style.textAlign = "left";
