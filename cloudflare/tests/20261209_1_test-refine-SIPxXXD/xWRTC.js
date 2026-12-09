@@ -25,10 +25,8 @@ export function get_WebRTC(stun_urls, onMessage) {
   + WORKER + '/' + ROOM);
   function connectTo(targetUUID) {
     if (peers.has(targetUUID)) return;
-    const pc = new RTCPeerConnection({
-      iceServers: [{ urls: stun_urls }]
-      voiceActivityDetection: false
-    });
+    const pc = new RTCPeerConnection(
+    { iceServers: [{ urls: stun_urls }] });
     let dc = null;
     peers.set(targetUUID, {pc, get dc() {return dc;}});
     pc.onicecandidate = (e) => {
