@@ -1,0 +1,36 @@
+## Abbreviations
+
+| Name | Meaning                                |
+| ---- | -------------------------------------- |
+| arr  | array                                  |
+| b    | byte                                   |
+| Bn   | button                                 |
+| Bttn | button                                 |
+| ch   | channel                                |
+| chs  | channels                               |
+| dc   | data channel                           |
+| dv   | data view                              |
+| e    | event                                  |
+| ev   | event                                  |
+| fld  | field                                  |
+| i    | integer                                |
+| f    | file                                   |
+| raw  | raw bytes                              |
+| msg  | message                                |
+| p    | peer                                   |
+| pc   | peer connection                        |
+| ptx  | plaintext                              |
+| s    | string                                 |
+| su   | STUN url                               |
+| SIP  | Simulator Interface Packet GT7 ver 0.0 |
+| SF   | SIP feeds                              |
+| stun | Session Traversal Utilities for NAT    |
+| UUID | universally unique identifier          |
+| w    | websocket                              |
+| WRTC | WebRTC                                 |
+| x    | close                                  |
+| x    | throwaway variable name                |
+| y    | throwaway variable name                |
+| ye   | you or not me                          |
+| z    | throwaway variable name                |
+| xxd  | hexdump                                |

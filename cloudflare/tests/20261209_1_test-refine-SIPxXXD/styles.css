@@ -1,0 +1,36 @@
+body {
+  flex-direction: column;
+  overflow-y: auto;
+}
+#header {
+  display: flex;
+}
+* {
+  gap: 0 1ch;
+}
+pre {
+  overflow: hidden;
+  margin: 0;
+  tab-size: 21;
+}
+div:has(> #SFxyz) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+#SFxyz {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+#SFxyz > pre {
+  flex-basis: 100%;
+}
+#SIPfields {
+  flex-basis: 100%;
+  min-height: 0;
+  max-height: 100dvh;
+  scrollbar-width: none;
+  overflow-y: auto;
+}
