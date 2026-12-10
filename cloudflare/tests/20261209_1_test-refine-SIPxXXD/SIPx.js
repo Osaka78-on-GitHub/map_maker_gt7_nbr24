@@ -174,17 +174,13 @@ export function SIPdecode(SIP_plaintext) {
         .decode(SIP_plaintext.subarray(
         f.pos, f.pos + f.len)); break;
       case "u16": x = dv.getUint16(f.pos, true);
-        if (f.name === "flags") { // u16 case no good?
+        if (f.name === "flags") {
           for (const [mask, name] of flagBits) {
             output += name 
               + "\t" + ((x & mask) !== 0) + "\n";
-            }
-          } 
-        else { // apparently the logic is overwriting
-          output += f.name + "\t" + x + "\n";
-        }
+          }
+        } 
       break;
-      default: continue;
     }
     output += f.name + "\t" + x + "\n"; 
   }
