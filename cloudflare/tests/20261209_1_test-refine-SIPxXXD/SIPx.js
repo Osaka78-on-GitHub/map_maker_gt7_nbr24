@@ -166,16 +166,16 @@ export function SIPdecode(SIP_plaintext) {
   for (const f of SIP_LUT) {
     let x;
     switch (f.type) {
-      case "f32": x = dv.getFloat32(f.pos,true); break;
+      case "i8":  x = dv.getInt8(   f.pos); break;
+      case "u8":  x = dv.getUint8(  f.pos); break;
+      case "i16": x = dv.getInt16(  f.pos,true); break;
       case "i32": x = dv.getInt32(  f.pos,true); break;
       case "u32": x = dv.getUint32( f.pos,true); break;
-      case "i16": x = dv.getInt16(  f.pos,true); break;
-      case "i8":  x = dv.getInt8( f.pos); break;
-      case "u8":  x = dv.getUint8(f.pos); break;
+      case "f32": x = dv.getFloat32(f.pos,true); break;
       case "str": x = new TextDecoder()
         .decode(SIP_plaintext.subarray(
         f.pos, f.pos + f.len)); break;
-      case "u16": x = dv.getUint16(f.pos, true);
+      case "u16": x = dv.getUint16( f.pos,true);
         if (f.name === "flags") {
           for (const [mask, name] of flagBits) {
             output += name 
