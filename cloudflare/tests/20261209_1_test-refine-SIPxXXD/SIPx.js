@@ -157,21 +157,12 @@ export function SIPdecode(SIP_plaintext) {
   ];
   let output = "";
   const x = SIP_plaintext
-  /* old working
-  const SIP_LUT = [...SIP_A_LUT];
-  if (x.length === 316) SIP_LUT.push(...SIP_B_LUT);
-  if (x.length === 344) SIP_LUT.push(...SIP_T_LUT);
-  if (x.length === 368) SIP_LUT.push(...SIP_C_LUT);
-  old working */ 
-
-  // new testing
   let SIP_LUT;
   [296, 316, 344, 368].includes(x.length)
   && (SIP_LUT = [...SIP_A_LUT]);
   if (x.length === 316) SIP_LUT.push(...SIP_B_LUT);
   if (x.length === 344) SIP_LUT.push(...SIP_T_LUT);
   if (x.length === 368) SIP_LUT.push(...SIP_C_LUT);
-  // new testing
   for (const f of SIP_LUT) {
     let x;
     switch (f.type) {
