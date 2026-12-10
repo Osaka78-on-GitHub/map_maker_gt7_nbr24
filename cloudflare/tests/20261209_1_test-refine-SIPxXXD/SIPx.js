@@ -62,7 +62,7 @@ export function SIPdecode(SIP_plaintext) {
   {pos: 0x76, type: "u16", name: "completedLaps"},
   {pos: 0x78, type: "u32", name: "lapTimeBest"},
   {pos: 0x7C, type: "u32", name: "lapTimePrevious"},
-  {pos: 0x80, type: "u32", name: "timeOfDay"},
+  {pos: 0x80, type: "u32", name: "timeOfTheDay"},
   {pos: 0x84, type: "u16", name: "position"},
   {pos: 0x86, type: "u16", name: "numCars"},
   {pos: 0x88, type: "u16", name: "engineRPS"},
