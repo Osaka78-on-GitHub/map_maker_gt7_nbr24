@@ -40,9 +40,9 @@ export function SIPdecode(SIP_plaintext) {
   {pos: 0x20, type: "f32", name: "carOriY"},
   {pos: 0x24, type: "f32", name: "carOriR"},
   {pos: 0x28, type: "f32", name: "carOriN"},
-  {pos: 0x2C, type: "f32", name: "carOriX"},
-  {pos: 0x30, type: "f32", name: "carOriY"},
-  {pos: 0x34, type: "f32", name: "carOriZ"},
+  {pos: 0x2C, type: "f32", name: "carOriAVX"},
+  {pos: 0x30, type: "f32", name: "carOriAVY"},
+  {pos: 0x34, type: "f32", name: "carOriAVZ"},
   {pos: 0x38, type: "f32", name: "bodyHeight"},
   {pos: 0x3C, type: "f32", name: "engineRPM"},
   {pos: 0x40, type: "u32", name: "iv1"},
@@ -157,10 +157,21 @@ export function SIPdecode(SIP_plaintext) {
   ];
   let output = "";
   const x = SIP_plaintext
+  /* old working
   const SIP_LUT = [...SIP_A_LUT];
   if (x.length === 316) SIP_LUT.push(...SIP_B_LUT);
   if (x.length === 344) SIP_LUT.push(...SIP_T_LUT);
   if (x.length === 368) SIP_LUT.push(...SIP_C_LUT);
+  old working */ 
+
+  // new testing
+  let SIP_LUT;
+  [296, 316, 344, 368].includes(x.length)
+  && (SIP_LUT = [...SIP_A_LUT]);
+  if (x.length === 316) SIP_LUT.push(...SIP_B_LUT);
+  if (x.length === 344) SIP_LUT.push(...SIP_T_LUT);
+  if (x.length === 368) SIP_LUT.push(...SIP_C_LUT);
+  // new testing
   for (const f of SIP_LUT) {
     let x;
     switch (f.type) {
