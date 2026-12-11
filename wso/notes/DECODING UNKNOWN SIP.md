@@ -1,5 +1,8 @@
 # DECODING UNKNOWN SIP FIELDS
 
+## Guesses
+Yellow flag blue flag, available on Fanatec ITM
+
 ## OSAKA78 says
 with these what type would you bet they are??
 ## ASK BRAVE SAYS
