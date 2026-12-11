@@ -44,6 +44,45 @@ https://sites.lafayette.edu/ece492-sp16/files/2016/12/2017-2018-Formula-SAE-Elec
 EV2.4 Brake System Encoder - BSE
 
 https://sites.lafayette.edu/ece492-sp16/files/2016/12/2017-2018-Formula-SAE-Electric-Vehicle-Rules.pdf
--------
+
+## Osaka says
+
+based on that document 
+
+https://sites.lafayette.edu/ece492-sp16/files/2016/12/2017-2018-Formula-SAE-Electric-Vehicle-Rules.pdf
+
+what are your guesses for these fields
+
+const SIP_T_LUT = [
+  [ 0x13C, 1, "u08", "AcceleratorPPS"     ],
+  [ 0x13D, 1, "u08", "BrakeSystemEncoder" ],
+  [ 0x13E, 1, "u08", "WIP0x13E"           ],
+  [ 0x13F, 1, "u08", "WIP0x13F"           ],
+  [ 0x140, 4, "f32", "WIP0x140"           ],
+  [ 0x144, 4, "f32", "WIP0x144"           ],
+  [ 0x148, 4, "f32", "WIP0x148"           ],
+  [ 0x14C, 4, "f32", "WIP0x14C"           ],
+  [ 0x150, 4, "f32", "energyRecovery"     ],
+  [ 0x154, 4, "f32", "motorTorque"        ],
+];
+
+## Brave says
+
+Based on the SAE EV rules and what's already covered in SIP_A:
+
+| Offset | Type | Guess | Reasoning |
+|--------|------|-------|-----------|
+| `0x13E` | u08 | `APPS2` | EV2.3.4 requires **two separate APPS sensors** with different transfer functions. The second channel would be right next to the first. |
+| `0x13F` | u08 | `handbrake` or `parkBrake` | 0–255 range fits a switch/position. No other pedal-like input is left unaccounted for. |
+| `0x140` | f32 | `batteryVoltage` | Tractive system voltage (V). The SAE doc is obsessed with this (EV1.1, EV4.4, EV4.8). Pairs with current for power. |
+| `0x144` | f32 | `batteryCurrent` | Tractive system current (A). Voltage × current = power, which is how the energy meter works (EV4.9.4). |
+| `0x148` | f32 | `batterySOC` | State of charge (% or 0–1). The AMS (EV3.6) continuously monitors cell voltage — SOC is the driver-facing summary. |
+| `0x14C` | f32 | `motorTemp` or `batteryTemp` | Thermal management is critical for EVs (EV3.6.3 monitors cell temp). Could be either — you'd see which one spikes under sustained load vs. one lap of charging. |
+
+**What I'd check first to confirm:**
+
+- `0x13E`: Does it track `0x13C` (APPS) with a slight offset/different gradient? If yes → APPS2. If it's always 0 except when you pull the handbrake → parking brake.
+- `0x140` / `0x144`: Do they multiply to roughly match `energyRecovery` + `motorTorque` × motor speed? If `0x140 × 0x144 ≈ kW` → voltage × current confirmed.
+- `0x148`: Does it slowly decrease over a session and jump up after a pit stop? → SOC. Does it spike after hard braking? → temperature.
 
 
