@@ -27,9 +27,9 @@ export function SIPdecrypt(SIP_raw) {
 function SIP_LUT(SIPplaintext) {
   let x = SIPplaintext;
   let LUT = [...SIP_A_LUT];
-  if (x.length === 316) LUT.push(...SIP_B_LUT);
-  if (x.length === 344) LUT.push(...SIP_T_LUT);
-  if (x.length === 368) LUT.push(...SIP_C_LUT);
+  if (x.length >= 316) LUT.push(...SIP_B_LUT);
+  if (x.length >= 344) LUT.push(...SIP_T_LUT);
+  if (x.length >= 368) LUT.push(...SIP_C_LUT);
   return LUT;
 }
 export function SIPdecode(SIP_plaintext) {
