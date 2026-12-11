@@ -27,7 +27,7 @@ div:has(> #SFxyz) {
 #SFxyz > pre {
   flex-basis: 100%;
 }
-#SIPfields {
+.SIPfields {
   flex-basis: 100%;
   min-height: 0;
   max-height: 100dvh;
