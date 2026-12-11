@@ -51,7 +51,7 @@ export function SIPfeeds(getDc, createChannel) {
     };
     fldBn.onclick = () => {
       const show = SIPfields.style.display === "none";
-      SIPfields.id = "SIPfields";
+      SIPfields.className = "SIPfields";
       SIPfields.style.display = show ? "" : "none";
       fldBn.textContent = toggleBtn("fields", show);
     };
@@ -90,7 +90,8 @@ export function SIPfeeds(getDc, createChannel) {
     const SIP_plaintext = SIPdecrypt(SIP_raw);
     x.SIPraw.textContent = xxd(SIP_raw);
     x.SIPplaintext.textContent = xxd(SIP_plaintext);
-    x.SIPfields.textContent = SIPdecode(SIP_plaintext);
+    const SIP_decoded = SIPdecode(SIP_plaintext)
+    x.SIPfields.textContent = SIPtsv(SIP_decoded);
   }
   function data_in(e, label) {
     SIPshow(label, new Uint8Array(e.data), world);
@@ -134,6 +135,11 @@ export function SIPfeeds(getDc, createChannel) {
     }
   };
   return data_in;
+}
+export function SIPtsv(SIP_decoded) {
+  return Object.entries(SIP_decoded)
+    .map(([key, value]) => `${key}\t${value}`)
+    .join("\n");
 }
 export function xxd(bytes) {
   let s = "";
