@@ -151,8 +151,8 @@ const SIP_B_LUT = [
   [ 0x138, 4, "f32", "surge"              ],
 ];
 const SIP_T_LUT = [
-  [ 0x13C, 1, "u08", "AcceleratorPPS"     ],
-  [ 0x13D, 1, "u08", "BrakeSystemEncoder" ],
+  [ 0x13C, 1, "u08", "acceleratorPPS"     ],
+  [ 0x13D, 1, "u08", "brakeSystemEncoder" ],
   [ 0x13E, 1, "u08", "WIP0x13E"           ],
   [ 0x13F, 1, "u08", "WIP0x13F"           ],
   [ 0x140, 4, "f32", "WIP0x140"           ],
