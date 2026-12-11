@@ -151,8 +151,8 @@ const SIP_B_LUT = [
   [ 0x138, 4, "f32", "surge"              ],
 ];
 const SIP_T_LUT = [
-  [ 0x13C, 1, "u08", "trottleRaw"         ],
-  [ 0x13D, 1, "u08", "brakeRaw"           ],
+  [ 0x13C, 1, "u08", "AcceleratorPPS"     ],
+  [ 0x13D, 1, "u08", "BrakeSystemEncoder" ],
   [ 0x13E, 1, "u08", "WIP0x13E"           ],
   [ 0x13F, 1, "u08", "WIP0x13F"           ],
   [ 0x140, 4, "f32", "WIP0x140"           ],
@@ -160,7 +160,7 @@ const SIP_T_LUT = [
   [ 0x148, 4, "f32", "WIP0x148"           ],
   [ 0x14C, 4, "f32", "WIP0x14C"           ],
   [ 0x150, 4, "f32", "energyRecovery"     ],
-  [ 0x154, 4, "f32", "torque"             ],
+  [ 0x154, 4, "f32", "motorTorque"        ],
 ];
 const SIP_C_LUT = [
   [ 0x158, 4, "str", "terrain"            ],
@@ -173,15 +173,15 @@ const SIP_C_LUT = [
 const flagBits = [
   [ 0x0001, "onTrack"   ],
   [ 0x0002, "inMenu"    ],
-  [ 0x0004, "loading"   ],
+  [ 0x0004, "isLoading" ],
   [ 0x0008, "inGear"    ],
-  [ 0x0010, "turbo"     ],
-  [ 0x0020, "revLimit"  ],
+  [ 0x0010, "isTurbo"   ],
+  [ 0x0020, "rpmLimit"  ],
   [ 0x0040, "handbrake" ],
   [ 0x0080, "lights"    ],
-  [ 0x0100, "hiBeam"    ],
-  [ 0x0200, "loBeam"    ],
-  [ 0x0400, "ASM"       ],
+  [ 0x0100, "highBeam"  ],
+  [ 0x0200, "lowBeam"   ],
+  [ 0x0400, "ABS"       ],
   [ 0x0800, "TCS"       ],
   [ 0x1000, "WIP0x1000" ],
   [ 0x2000, "WIP0x2000" ],
