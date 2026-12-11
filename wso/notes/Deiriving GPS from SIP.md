@@ -39,4 +39,18 @@ pit lane
 ```
 *Diagram - g1: Garage 1, p1: Position 1*
 
-`p1` `p2` `p3` will all be the identical 'relative to north', regardless of lat lon or xyz, and I bet that is true for every track, and I bet it's unique for every track as well
+`p1` `p2` `p3` will all be the identical 'relative to north', regardless of lat lon or xyz, and I bet that is true for every track, and I bet it's unique for every track as well.
+
+If this ends up being true every time, then it will also be true for every pit exit, entry.
+
+Pit exit, entry are another example of locked positions in GT7.
+
+The same will be true for every starting grid postion, and pit box. They will be locked and identical every time.
+
+
+There will be more of these locked positions, they will reveal themselves naturally.
+
+
+I'm guessing there will also be times you need to ask for location. Like select what track, to actually know for sure, but even then the person could just pick the wrong track...
+
+END
