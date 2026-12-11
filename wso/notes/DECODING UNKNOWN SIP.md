@@ -35,6 +35,15 @@ i think this number shows up heavily in the SIP
 
 https://datatracker.ietf.org/doc/html/rfc8831#name-sctp-association-management
 
+## 0x13C APPS
+EV2.3 Accelerator Pedal Position Sensor - APPS
+
+https://sites.lafayette.edu/ece492-sp16/files/2016/12/2017-2018-Formula-SAE-Electric-Vehicle-Rules.pdf
+
+## 0x13D BSE
+EV2.4 Brake System Encoder - BSE
+
+https://sites.lafayette.edu/ece492-sp16/files/2016/12/2017-2018-Formula-SAE-Electric-Vehicle-Rules.pdf
 -------
 
 
