@@ -1,4 +1,7 @@
 import { SIPdecrypt, SIPdecode } from './SIPx.js';
+//test
+import { LOCKdga } from './xTEST.js';
+//test
 export function SIPfeeds(getDc, createChannel) {
   const SIPopen = document.getElementById("SIPopen");
   const SIPme   = document.getElementById("SIPme");
@@ -92,6 +95,9 @@ export function SIPfeeds(getDc, createChannel) {
     x.SIPplaintext.textContent = xxd(SIP_plaintext);
     const SIP_decoded = SIPdecode(SIP_plaintext)
     x.SIPfields.textContent = SIPtsv(SIP_decoded);
+    //test
+    LOCKdga(SIP_decoded);
+    //test
   }
   function data_in(e, label) {
     SIPshow(label, new Uint8Array(e.data), world);
