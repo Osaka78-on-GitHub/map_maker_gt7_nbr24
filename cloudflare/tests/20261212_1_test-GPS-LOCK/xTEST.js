@@ -1,7 +1,8 @@
-let _locked = new Map();
-export function LOCKdga(SIP_decoded) {
-  if (!SIP_decoded.onTrack) { _locked = false; return; }
-  if (_locked) return;
+const _locked = new Map();
+export function LOCKdga(SIP_decoded, label) {
+  if (!SIP_decoded.onTrack) {
+    _locked.set(label, false); return; }
+  if (_locked.get(label)) return;
   const LOCK = [
     [ 130, "nbr24"    ],
     [ 339, "suzuka"   ],
@@ -12,8 +13,5 @@ export function LOCKdga(SIP_decoded) {
   ];
   const k = Math.round(SIP_decoded.carOriN * 1000);
   const hit = LOCK.find(([key]) => key === k);
-  if (hit) {
-    console.log(label, hit[1]);
-    _locked.set(label, true);
-  }
-}
+  if (hit) { console.log(label, hit[1]); _locked.set(label, true); }
+}   
