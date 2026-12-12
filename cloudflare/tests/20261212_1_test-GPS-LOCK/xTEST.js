@@ -7,7 +7,7 @@ const LOCK = [
   [309, "daytona"],
   [609, "redBull"],
 ];
-
+console.log("test");
 const k = Math.round(SIP_decoded.carOriN * 1000);
 const hit = LOCK.find(([key]) => key === k);
 if (hit) console.log(hit[1]);
