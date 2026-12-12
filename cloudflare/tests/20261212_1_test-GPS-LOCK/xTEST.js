@@ -12,8 +12,6 @@ export function LOCKdga(SIP_decoded, label) {
     [ 309, "daytona"  ],
     [ 609, "redBull"  ],
   ];
-  const k = Math.round(SIP_decoded.carOriN * 1000);
-  console.log(label, SIP_decoded.onTrack, _locked.get(label), "k=" + k, "n=" + SIP_decoded.carOriN);   
-  const hit = LOCK.find(([key]) => key === k);
+  const hit = LOCK.find(([n]) => Math.abs(n - SIP_decoded.carOriN) < 0.001);   
   if (hit) { console.log(label, hit[1]); _locked.set(label, true); }
 }   
