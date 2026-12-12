@@ -1,5 +1,7 @@
 const _locked = new Map();
 export function LOCKdga(SIP_decoded, label) {
+  console.log(
+    label, SIP_decoded.onTrack, _locked.get(label));   
   if (!SIP_decoded.onTrack) {
     _locked.set(label, false); return; }
   if (_locked.get(label)) return;
