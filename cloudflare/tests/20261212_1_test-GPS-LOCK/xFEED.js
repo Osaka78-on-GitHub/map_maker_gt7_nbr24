@@ -18,7 +18,7 @@ export function SIPfeeds(getDc, createChannel) {
     // layout
     const SFxyz = document.createElement("div");
     SFxyz.id = "SFxyz";
-    SFxyz.style.display    = "none";
+    SFxyz.style.display = "none";
     // SIP_raw
     const rawBn = document.createElement("button");
     rawBn.textContent     = "raw <";
@@ -96,7 +96,7 @@ export function SIPfeeds(getDc, createChannel) {
     const SIP_decoded = SIPdecode(SIP_plaintext)
     x.SIPfields.textContent = SIPtsv(SIP_decoded);
     //test
-    LOCKdga(SIP_decoded);
+    LOCKdga(SIP_decoded, label);
     //test
   }
   function data_in(e, label) {
