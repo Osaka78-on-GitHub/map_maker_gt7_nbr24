@@ -199,10 +199,10 @@ function toggleOSM() {
   if (m1.style.display === 'none') {
     m1.style.display = 'block';
     m1.style.flex = '1';
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       map1.invalidateSize();
       map1.setView(map2.getCenter(), map2.getZoom(), { animate: false });
-    });
+    }, 50);
   } else {
     m1.style.display = 'none';
     map2.invalidateSize();
