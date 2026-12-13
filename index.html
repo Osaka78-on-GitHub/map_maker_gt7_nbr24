@@ -230,8 +230,15 @@ function save() {
   });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(features));
 }
-
+// TAGS START
 // --- Tag panel ---
+document.getElementById('tagList').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const i = parseInt(e.target.dataset.i);
+    if (!isNaN(i)) saveTags(i);
+  }
+});
+
 function togglePanel(forceShow) {
   const p = document.getElementById('panel');
   if (forceShow) {
@@ -260,13 +267,9 @@ function renderTags() {
     });
     let html = `<strong>${i + 1}. ${typeLabel}</strong> <button onclick="deleteFeature(${i})" style="float:right;">✕</button><br>`;
     Object.entries(props).forEach(([k, v]) => {
-      html += `<div style="display:flex;gap:1em;margin: 0;">
-        <input value="${k}" style="width:90px;" data-i="${i}" data-k="${k}">
-        <input value="${v}" style="flex:1;" data-i="${i}" data-v="${k}">
-      </div>`;
+      html += `<input value="${k}=${v}" style="width:100%;" data-i="${i}" data-tag="${k}">`;
     });
-    html += `<button onclick="addTagRow(${i})">+ add tag 'key=value'</button>`;
-    html += `<button onclick="saveTags(${i})">Save</button>`;
+    html += `<button onclick="addTagRow(${i})">+ add tag</button>`;
     div.innerHTML = html;
     list.appendChild(div);
   });
@@ -279,22 +282,22 @@ function addTagRow(i) {
   row.style.cssText = 'display:flex;gap:1em;margin:0;';
   row.innerHTML = `<input placeholder="key=value" style="width:100%;" data-i="${i}" data-tag="">`;
   div.insertBefore(row, div.querySelector('button[onclick*="addTagRow"]'));
-}   
+}
 
 function saveTags(i) {
   const features = vectorSource.getFeatures();
   const feature = features[i];
   const divs = document.getElementById('tagList').children;
   const div = divs[i];
-  // Clear existing string props
   Object.keys(feature.getProperties()).forEach(k => {
     if (k !== 'geometry' && typeof feature.get(k) === 'string') feature.unset(k);
   });
-  div.querySelectorAll('input[data-k]').forEach(inp => {
-    const k = inp.value.trim();
-    if (k) {
-      const valInput = div.querySelector(`input[data-v="${k}"]`);
-      feature.set(k, valInput ? valInput.value.trim() : '');
+  div.querySelectorAll('input[data-tag]').forEach(inp => {
+    const eq = inp.value.indexOf('=');
+    if (eq > 0) {
+      const k = inp.value.slice(0, eq).trim();
+      const v = inp.value.slice(eq + 1).trim();
+      if (k) feature.set(k, v);
     }
   });
   save();
@@ -308,8 +311,8 @@ function deleteFeature(i) {
     save();
     renderTags();
   }
-}
-
+}   
+// TAGS END
 // --- OSM toggle ---
 function toggleOSM() {
   const m1 = document.getElementById('mapOSM');
@@ -388,9 +391,6 @@ mapAERIAL.on('contextmenu', async (e) => {
 
   const sources = [
     { label: 'DEM90',    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
-    { label: 'EU-DEM25', url: `https://api.opentopodata.org/v1/eudem25m?locations=${lat},${lng}`,     parse: d => d.eudem25m[0].elevation },
-    { label: 'SRTM30',   url: `https://api.opentopodata.org/v1/srtm30m?locations=${lat},${lng}`,      parse: d => d.srtm30m[0].elevation },
-    { label: 'ASTER30',  url: `https://api.opentopodata.org/v1/aster30m?locations=${lat},${lng}`,     parse: d => d.aster30m[0].elevation },
   ];
 
   const results = await Promise.allSettled(
