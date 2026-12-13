@@ -335,8 +335,22 @@ function exportGeoJSON() {
   a.download = 'nbr_map.geojson';
   a.click();
 }
+// --- autohide tools
+let toolbarTimer;
+const toolbar = document.getElementById('toolbar');
 
+function showToolbar() {
+  toolbar.style.display = 'flex';
+  clearTimeout(toolbarTimer);
+  toolbarTimer = setTimeout(() => {
+    toolbar.style.display = 'none';
+  }, 3000);
+}
 
+document.addEventListener('mousemove', showToolbar);
+document.addEventListener('touchstart', showToolbar);
+showToolbar();   
+// --- context menu wip---
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
