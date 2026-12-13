@@ -262,7 +262,24 @@ try {
   };
 } catch (e) {
   console.log('No telemetry (bridge not running)');
-} 
+}
+// --- Elevation on click (Open-Meteo, 90 m Copernicus) ---
+map2.on('click', async (e) => {
+  const { lat, lng } = e.latlng;
+  try {
+    const res = await fetch(
+      `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`
+    );
+    const data = await res.json();
+    const elev = data.elevation[0];
+    L.popup()
+      .setLatLng([lat, lng])
+      .setContent(`⛰️ ${elev.toFixed(1)} m`)
+      .openOn(map2);
+  } catch (err) {
+    console.warn('Elevation fetch failed', err);
+  }
+});   
 </script>
 </body>
 </html>   
