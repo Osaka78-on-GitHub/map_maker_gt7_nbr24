@@ -19,7 +19,7 @@ body {
   background: var(--color_min);
  }
 #mapOSM .ol-attribution, #mapAerial .ol-attribution {
-  background-color: var(--color_max),
+  background-color: var(--color_max);
   font-size: calc(5/8*1em);
   opacity: calc(5/8);
   bottom: 0;
@@ -264,9 +264,10 @@ function togglePanel(forceShow) {
   if (forceShow) {
     p.style.display = 'flex';
   } else {
-    p.style.display = p.style.display === 'none' ? 'flex' : 'none';
+    const visible = getComputedStyle(p).display !== 'none';
+    p.style.display = visible ? 'none' : 'flex';
   }
-  if (p.style.display === 'flex') renderTags();
+  if (getComputedStyle(p).display !== 'none') renderTags();
 }
 
 function renderTags() {
@@ -342,7 +343,7 @@ function toggleOSM() {
     requestAnimationFrame(() => {
       mapOSM.updateSize();
       const v2 = mapAerial.getView();
-      mapOSM.getView().centerOn(v2.getCenter(), v2.getResolution());
+      mapOSM.getView().setCenter(v2.getCenter());
       mapOSM.getView().setZoom(v2.getZoom());
     });
   } else {
