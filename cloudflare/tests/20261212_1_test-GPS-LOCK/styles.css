@@ -5,7 +5,9 @@ body {
 #header {
   display: flex;
 }
-
+* {
+  gap: 0 1ch;
+}
 pre {
   overflow: hidden;
   margin: 0;
