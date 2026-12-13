@@ -30,7 +30,7 @@ button {
   padding: 0 calc(1/2*1ch);
 }
 button.active {
-  background: var(--color_1);
+  background: var(--color_2);
 }
 panel {
 	background: var(--color_min);
