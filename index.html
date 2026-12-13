@@ -156,11 +156,12 @@ let selectInteraction = null;
 let currentDrawType = null;
 
 function setDrawType(type) {
-  // Clear active buttons
   document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
+
+  // Remove any active draw/modify/select
   if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
-  if (modifyInteraction) { mapAerial.removeInteraction(modifyInteraction); modifyInteraction = null; document.getElementById('btnModify').classList.remove('active'); }
-  if (selectInteraction) { mapAerial.removeInteraction(selectInteraction); selectInteraction = null; document.getElementById('btnSelect').classList.remove('active'); }
+  if (modifyInteraction) { mapAerial.removeInteraction(modifyInteraction); modifyInteraction = null; }
+  if (selectInteraction) { mapAerial.removeInteraction(selectInteraction); selectInteraction = null; }
 
   if (type && type !== currentDrawType) {
     drawInteraction = new ol.interaction.Draw({
@@ -172,19 +173,22 @@ function setDrawType(type) {
         image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
       })
     });
-    drawInteraction.on('drawend', (e) => {
+    drawInteraction.on('drawend', () => {
       save();
       togglePanel(true);
       renderTags();
     });
     mapAerial.addInteraction(drawInteraction);
+    currentDrawType = type;
+  } else {
+    currentDrawType = null;
   }
-  currentDrawType = (type && type !== currentDrawType) ? type : null;
-  if (drawInteraction) document.getElementById('btn' + type[0].toUpperCase() + type.slice(1).replace('String','').replace('Point','Point').replace('Polygon','Poly')).classList.add('active');
-  // Simpler: just highlight the right button
+
   const btnMap = { Point: 'btnPoint', LineString: 'btnLine', Polygon: 'btnPoly' };
-  if (type && btnMap[type]) document.getElementById(btnMap[type]).classList.add('active');
-}
+  if (currentDrawType && btnMap[currentDrawType]) {
+    document.getElementById(btnMap[currentDrawType]).classList.add('active');
+  }
+}   
 
 function toggleModify() {
   if (modifyInteraction) {
