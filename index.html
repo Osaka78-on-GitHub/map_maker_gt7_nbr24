@@ -62,7 +62,11 @@ const map1 = new ol.Map({
   controls: ol.control.defaults.defaults({ zoom: false }),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
-    new ol.layer.Tile({ source: new ol.source.OSM({ maxZoom: 24 }) }),
+    new ol.layer.Tile({ source: new ol.source.OSM({ 
+      maxZoom: 24,
+      attribution: '© OSM'
+      }) 
+    }),
     vectorLayer
   ]
 });
@@ -79,7 +83,8 @@ const map2 = new ol.Map({
         params: { LAYERS: 'rp_dop20', FORMAT: 'image/jpeg' },
         serverType: 'geoserver',
         crossOrigin: 'anonymous',
-        maxZoom: 24
+        maxZoom: 24,
+        attribution: '© RLP DOP20, dl-de/by-2-0',
       })
     }),
     vectorLayer
@@ -331,46 +336,6 @@ function exportGeoJSON() {
   a.click();
 }
 
-// --- Live telemetry ---
-let ws = null;
-try {
-  const relay = params.get('relay');
-  ws = new WebSocket(relay || 'ws://localhost:8765');
-  const cars = {};
-  const colors = { ps5: '#ff0', ps4: '#0ff' };
-  const telemetrySource = new ol.source.Vector();
-  const telemetryLayer = new ol.layer.Vector({ source: telemetrySource, zIndex: 10 });
-  map2.addLayer(telemetryLayer);
-
-  ws.onmessage = (e) => {
-    const d = JSON.parse(e.data);
-    const id = d.console || 'ps5';
-    if (!cars[id]) {
-      const feat = new ol.Feature({
-        geometry: new ol.geom.Point(ol.proj.fromLonLat([0, 0])),
-        color: colors[id] || '#f0f'
-      });
-      const trailFeat = new ol.Feature({
-        geometry: new ol.geom.LineString([]),
-        color: colors[id] || '#f0f'
-      });
-      cars[id] = { feat, trailFeat, points: [] };
-      telemetrySource.addFeature(feat);
-      telemetrySource.addFeature(trailFeat);
-    }
-    const origin = { lat: 50.3356, lng: 6.9431 };
-    const lat = origin.lat + (-d.z) / 111320;
-    const lng = origin.lng + d.x / (111320 * Math.cos(origin.lat * Math.PI / 180));
-    cars[id].feat.setGeometry(new ol.geom.Point(ol.proj.fromLonLat([lng, lat])));
-    cars[id].points.push(ol.proj.fromLonLat([lng, lat]));
-    if (cars[id].points.length > 10000) cars[id].points.shift();
-    cars[id].trailFeat.setGeometry(new ol.geom.LineString(cars[id].points));
-  };
-
-  ws.onclose = () => console.log('Telemetry disconnected');
-} catch (e) {
-  console.log('No telemetry (bridge not running)');
-}
 
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
@@ -379,7 +344,7 @@ const elevationOverlay = new ol.Overlay({
 });
 map2.addOverlay(elevationOverlay);
 
-map2.on('rightclick', async (e) => {
+map2.on('contextmenu', async (e) => {
   const coord = e.coordinate;
   const [lng, lat] = ol.proj.toLonLat(coord);
   elevationOverlay.setPosition(coord);
