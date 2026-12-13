@@ -97,7 +97,7 @@ const vectorLayer = new ol.layer.Vector({
 
 // Map 1: OSM
 const attributionOSM = new ol.control.Attribution({
-  collapsible: false,
+  collapsible: true,
   attributions: '© OSM x.' //testing for if it says this or OSM contributors.
 });
 const mapOSM = new ol.Map({
@@ -115,7 +115,7 @@ const mapOSM = new ol.Map({
 
 // Map 2: WMS aerial
 const attributionNBR = new ol.control.Attribution({
-  collapsible: false,
+  collapsible: true,
   attributions: '© RLP DOP20, dl-de/by-2-0.'
 });
 const mapAerial = new ol.Map({
