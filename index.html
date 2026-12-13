@@ -39,8 +39,7 @@
 <script>
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
-const room_id = params.get('room_id');
-console.log('Room_ID:', room_id);
+
 
 const center = ol.proj.fromLonLat([6.94309, 50.33323]);
 const zoom = 15;
@@ -60,7 +59,7 @@ const vectorLayer = new ol.layer.Vector({
 // Map 1: OSM
 const map1 = new ol.Map({
   target: 'map1',
-  controls: ol.control.defaults({ zoomControls: false }),
+  controls: ol.control.defaults.defaults({ zoom: false }),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
     new ol.layer.Tile({ source: new ol.source.OSM({ maxZoom: 24 }) }),
@@ -71,22 +70,21 @@ const map1 = new ol.Map({
 // Map 2: WMS aerial
 const map2 = new ol.Map({
   target: 'map2',
-  controls: ol.control.defaults({ zoomControls: false }),
+  controls: ol.control.defaults.defaults({ zoom: false }),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
     new ol.layer.Tile({
-      source: new ol.source.ImageWMS({
+      source: new ol.source.TileWMS({
         url: 'https://geo4.service24.rlp.de/wms/rp_dop20.fcgi',
         params: { LAYERS: 'rp_dop20', FORMAT: 'image/jpeg' },
         serverType: 'geoserver',
-        crossOrigin: 'anonymous'
-      }),
-      maxZoom: 24
+        crossOrigin: 'anonymous',
+        maxZoom: 24
+      })
     }),
     vectorLayer
   ]
 });
-
 // --- Sync ---
 let syncing = false;
 function sync(from, to) {
