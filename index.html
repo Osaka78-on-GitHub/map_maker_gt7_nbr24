@@ -43,8 +43,8 @@ const center = [50.33323, 6.94309];
 const zoom = 15;
 const STORAGE_KEY = 'nbr_map_data';
 
-const map1 = L.map('map1').setView(center, zoom, { maxZoom: 24 });
-const map2 = L.map('map2').setView(center, zoom, { maxZoom: 24 });
+const map1 = L.map('map1', { zoomControl: false }).setView(center, zoom, { maxZoom: 24 });
+const map2 = L.map('map2', { zoomControl: false }).setView(center, zoom, { maxZoom: 24 });
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 24, attribution: '© OSM'
