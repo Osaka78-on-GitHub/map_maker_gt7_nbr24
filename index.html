@@ -92,7 +92,7 @@ const mapOSM = new ol.Map({
   layers: [
     new ol.layer.Tile({ source: new ol.source.OSM({ 
       maxZoom: 24,
-      attribution: '© OSM'
+      attributions: '© OSM'
       }) 
     }),
     vectorLayer
@@ -112,7 +112,7 @@ const mapAERIAL = new ol.Map({
         serverType: 'geoserver',
         crossOrigin: 'anonymous',
         maxZoom: 24,
-        attribution: '© RLP DOP20, dl-de/by-2-0',
+        attributions: '© RLP DOP20, dl-de/by-2-0',
       })
     }),
     vectorLayer
