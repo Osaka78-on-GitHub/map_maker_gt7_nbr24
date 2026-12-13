@@ -139,10 +139,10 @@ function sync(from, to) {
   if (to.getTargetElement().style.display === 'none') return;
   syncing = true;
   const view = from.getView();
-  to.getView().centerOn(view.getCenter(), to.getView().getResolution());
+  to.getView().setCenter(view.getCenter());
   to.getView().setZoom(view.getZoom());
   syncing = false;
-}
+}   
 mapOSM.on('moveend', () => sync(mapOSM, mapAerial));
 mapAerial.on('moveend', () => sync(mapAerial, mapOSM));
 
