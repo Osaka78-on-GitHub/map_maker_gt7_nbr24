@@ -1,7 +1,8 @@
 :root {
     font-family: "Ubuntu Mono", monospace;
-    font-size: clamp(13px, 3vh 34px);
-    line-height: 1;
+/*    font-size: clamp(13px, 3vh 34px);  */
+    font-size: clamp(13px, 5vh 34px);
+	line-height: 1;
 	--color_f34: rgb(34,34,34);
 	--color_f55: rgb(55,55,55);
 	--color_f89: rgb(89,89,89);
