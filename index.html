@@ -58,8 +58,7 @@ body {
 
 <div id="panel">
   <div id="tagList"></div>
-</div>
-<div id="triggerZone" style="position:fixed; bottom:0; left:0; right:0; height:60px; z-index:999; cursor:default;"></div>   
+
 
 <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
 <script>
@@ -234,7 +233,7 @@ function save() {
 
 // --- Tag panel ---
 function togglePanel(forceShow) {
-  const p = document.getElementById('tagPanel');
+  const p = document.getElementById('panel');
   if (forceShow) {
     p.style.display = 'flex';
   } else {
@@ -363,23 +362,16 @@ function exportGeoJSON() {
 // --- autohide tools
 let toolbarTimer;
 const toolbar = document.getElementById('toolbar');
-const zone = document.getElementById('triggerZone');
 
-zone.addEventListener('mousemove', () => {
-  toolbar.style.display = 'flex';
-  clearTimeout(toolbarTimer);
-  toolbarTimer = setTimeout(() => {
-    toolbar.style.display = 'none';
-  }, 3000);
-});
-
-zone.addEventListener('touchstart', () => {
-  toolbar.style.display = 'flex';
-  clearTimeout(toolbarTimer);
-  toolbarTimer = setTimeout(() => {
-    toolbar.style.display = 'none';
-  }, 3000);
-});   
+document.addEventListener('mousemove', (e) => {
+  if (e.clientY > window.innerHeight - 60) {
+    toolbar.style.display = 'flex';
+    clearTimeout(toolbarTimer);
+    toolbarTimer = setTimeout(() => {
+      toolbar.style.display = 'none';
+    }, 8000);
+  }
+});      
 // --- context menu wip---
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
