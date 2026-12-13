@@ -9,11 +9,14 @@
 body {
   margin: 0;
   height: 100vh;
-
+  display: flex;
 }
 
-#map1, #map2 { flex: 1; }
-#map1 { display: none; }
+#mapOSM, #mapAERIAL { 
+  flex: 1;
+  background: var(--color_min);
+ }
+#mapOSM { display: none; }
 
 #toolbar {
   position: fixed;
@@ -53,8 +56,8 @@ body {
   </style>
 </head>
 <body>
-<div id="map1"></div>
-<div id="map2"></div>
+<div id="mapOSM"></div>
+<div id="mapAERIAL"></div>
 <div id="toolbar">
   <button id="btnPoint" onclick="setDrawType('Point')">Point</button>
   <button id="btnLine" onclick="setDrawType('LineString')">Line</button>
@@ -81,7 +84,7 @@ const center = ol.proj.fromLonLat([6.94309, 50.33323]);
 const zoom = 15;
 const STORAGE_KEY = 'nbr_map_data';
 
-// Shared vector source (features drawn on map2)
+// Shared vector source (features drawn on mapAERIAL)
 const vectorSource = new ol.source.Vector();
 const vectorLayer = new ol.layer.Vector({
   source: vectorSource,
@@ -93,8 +96,8 @@ const vectorLayer = new ol.layer.Vector({
 });
 
 // Map 1: OSM
-const map1 = new ol.Map({
-  target: 'map1',
+const mapOSM = new ol.Map({
+  target: 'mapOSM',
   controls: ol.control.defaults.defaults({ zoom: false }),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
@@ -108,8 +111,8 @@ const map1 = new ol.Map({
 });
 
 // Map 2: WMS aerial
-const map2 = new ol.Map({
-  target: 'map2',
+const mapAERIAL = new ol.Map({
+  target: 'mapAERIAL',
   controls: ol.control.defaults.defaults({ zoom: false }),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
@@ -137,8 +140,8 @@ function sync(from, to) {
   to.getView().setZoom(view.getZoom());
   syncing = false;
 }
-map1.on('moveend', () => sync(map1, map2));
-map2.on('moveend', () => sync(map2, map1));
+mapOSM.on('moveend', () => sync(mapOSM, mapAERIAL));
+mapAERIAL.on('moveend', () => sync(mapAERIAL, mapOSM));
 
 // --- Draw / Modify / Select interactions ---
 let drawInteraction = null;
@@ -149,9 +152,9 @@ let currentDrawType = null;
 function setDrawType(type) {
   // Clear active buttons
   document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
-  if (drawInteraction) { map2.removeInteraction(drawInteraction); drawInteraction = null; }
-  if (modifyInteraction) { map2.removeInteraction(modifyInteraction); modifyInteraction = null; document.getElementById('btnModify').classList.remove('active'); }
-  if (selectInteraction) { map2.removeInteraction(selectInteraction); selectInteraction = null; document.getElementById('btnSelect').classList.remove('active'); }
+  if (drawInteraction) { mapAERIAL.removeInteraction(drawInteraction); drawInteraction = null; }
+  if (modifyInteraction) { mapAERIAL.removeInteraction(modifyInteraction); modifyInteraction = null; document.getElementById('btnModify').classList.remove('active'); }
+  if (selectInteraction) { mapAERIAL.removeInteraction(selectInteraction); selectInteraction = null; document.getElementById('btnSelect').classList.remove('active'); }
 
   if (type && type !== currentDrawType) {
     drawInteraction = new ol.interaction.Draw({
@@ -168,7 +171,7 @@ function setDrawType(type) {
       togglePanel(true);
       renderTags();
     });
-    map2.addInteraction(drawInteraction);
+    mapAERIAL.addInteraction(drawInteraction);
   }
   currentDrawType = (type && type !== currentDrawType) ? type : null;
   if (drawInteraction) document.getElementById('btn' + type[0].toUpperCase() + type.slice(1).replace('String','').replace('Point','Point').replace('Polygon','Poly')).classList.add('active');
@@ -179,21 +182,21 @@ function setDrawType(type) {
 
 function toggleModify() {
   if (modifyInteraction) {
-    map2.removeInteraction(modifyInteraction);
+    mapAERIAL.removeInteraction(modifyInteraction);
     modifyInteraction = null;
     document.getElementById('btnModify').classList.remove('active');
   } else {
-    if (drawInteraction) { map2.removeInteraction(drawInteraction); drawInteraction = null; }
+    if (drawInteraction) { mapAERIAL.removeInteraction(drawInteraction); drawInteraction = null; }
     modifyInteraction = new ol.interaction.Modify({ features: new ol.Collection(vectorSource.getFeatures()) });
     modifyInteraction.on('modifyend', () => { save(); });
-    map2.addInteraction(modifyInteraction);
+    mapAERIAL.addInteraction(modifyInteraction);
     document.getElementById('btnModify').classList.add('active');
   }
 }
 
 function toggleSelect() {
   if (selectInteraction) {
-    map2.removeInteraction(selectInteraction);
+    mapAERIAL.removeInteraction(selectInteraction);
     selectInteraction = null;
     document.getElementById('btnSelect').classList.remove('active');
   } else {
@@ -204,7 +207,7 @@ function toggleSelect() {
         image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
       })
     });
-    map2.addInteraction(selectInteraction);
+    mapAERIAL.addInteraction(selectInteraction);
     document.getElementById('btnSelect').classList.add('active');
   }
 }
@@ -324,21 +327,21 @@ function deleteFeature(i) {
 
 // --- OSM toggle ---
 function toggleOSM() {
-  const m1 = document.getElementById('map1');
+  const m1 = document.getElementById('mapOSM');
   if (m1.style.display === 'none') {
     m1.style.display = 'block';
     m1.style.flex = '1';
     const ro = new ResizeObserver(() => {
       ro.disconnect();
-      map1.updateSize();
-      const v2 = map2.getView();
-      map1.getView().centerOn(v2.getCenter(), v2.getResolution());
-      map1.getView().setZoom(v2.getZoom());
+      mapOSM.updateSize();
+      const v2 = mapAERIAL.getView();
+      mapOSM.getView().centerOn(v2.getCenter(), v2.getResolution());
+      mapOSM.getView().setZoom(v2.getZoom());
     });
     ro.observe(m1);
   } else {
     m1.style.display = 'none';
-    map2.updateSize();
+    mapAERIAL.updateSize();
   }
 }
 
@@ -397,9 +400,9 @@ const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
   autoPan: true
 });
-map2.addOverlay(elevationOverlay);
+mapAERIAL.addOverlay(elevationOverlay);
 
-map2.on('contextmenu', async (e) => {
+mapAERIAL.on('contextmenu', async (e) => {
   const coord = e.coordinate;
   const [lng, lat] = ol.proj.toLonLat(coord);
   elevationOverlay.setPosition(coord);
