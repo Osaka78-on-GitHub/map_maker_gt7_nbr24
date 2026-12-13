@@ -87,12 +87,16 @@ const vectorLayer = new ol.layer.Vector({
 // Map 1: OSM
 const mapOSM = new ol.Map({
   target: 'mapOSM',
-  controls: ol.control.defaults.defaults({ zoom: false }),
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([
+    new ol.control.Attribution({
+      collapsible: false,
+      attributions: '© OSM contributors'
+    })
+  ]),   
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
     new ol.layer.Tile({ source: new ol.source.OSM({ 
       maxZoom: 24,
-      attributions: '© OSM'
       }) 
     }),
     vectorLayer
@@ -102,7 +106,12 @@ const mapOSM = new ol.Map({
 // Map 2: WMS aerial
 const mapAERIAL = new ol.Map({
   target: 'mapAERIAL',
-  controls: ol.control.defaults.defaults({ zoom: false }),
+    controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([
+    new ol.control.Attribution({
+      collapsible: false,
+      attributions: '© RLP DOP20, dl-de/by-2-0'
+    })
+  ]),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
     new ol.layer.Tile({
@@ -112,7 +121,6 @@ const mapAERIAL = new ol.Map({
         serverType: 'geoserver',
         crossOrigin: 'anonymous',
         maxZoom: 24,
-        attributions: '© RLP DOP20, dl-de/by-2-0',
       })
     }),
     vectorLayer
