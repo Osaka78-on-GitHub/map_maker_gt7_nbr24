@@ -59,6 +59,7 @@ L.tileLayer.wms('https://geo4.service24.rlp.de/wms/rp_dop20.fcgi', {
 let syncing = false;
 function sync(from, to) {
   if (syncing) return;
+  if (to.getContainer().style.display === 'none') return; // skip hidden
   syncing = true;
   to.setView(from.getCenter(), from.getZoom(), { animate: false });
   syncing = false;
@@ -197,6 +198,10 @@ function toggleOSM() {
   if (m1.style.display === 'none') {
     m1.style.display = 'block';
     m1.style.flex = '1';
+    setTimeout(() => {
+      map1.invalidateSize();
+      map1.setView(map2.getCenter(), map2.getZoom(), { animate: false });
+    }, 0);
   } else {
     m1.style.display = 'none';
     map2.invalidateSize();
@@ -264,22 +269,29 @@ try {
 } catch (e) {
   console.log('No telemetry (bridge not running)');
 }
-// --- Elevation on click (Open-Meteo, 90 m Copernicus) ---
+// --- Elevation on contextmenu (various sources) ---
 map2.on('contextmenu', async (e) => {
   const { lat, lng } = e.latlng;
-  try {
-    const res = await fetch(
-      `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`
-    );
-    const data = await res.json();
-    const elev = data.elevation[0];
-    L.popup()
-      .setLatLng([lat, lng])
-      .setContent(`⛰️ ${elev.toFixed(1)} m`)
-      .openOn(map2);
-  } catch (err) {
-    console.warn('Elevation fetch failed', err);
-  }
+  const popup = L.popup().setLatLng([lat, lng]).setContent('…').openOn(map2);
+
+  const sources = [
+    { label: 'DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
+    { label: 'EU-DEM25',     url: `https://api.opentopodata.org/v1/eudem25m?locations=${lat},${lng}`,     parse: d => d.eudem25m[0].elevation },
+    { label: 'SRTM30',       url: `https://api.opentopodata.org/v1/srtm30m?locations=${lat},${lng}`,      parse: d => d.srtm30m[0].elevation },
+    { label: 'ASTER30',      url: `https://api.opentopodata.org/v1/aster30m?locations=${lat},${lng}`,     parse: d => d.aster30m[0].elevation },
+  ];
+
+  const results = await Promise.allSettled(
+    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
+  );
+
+  const lines = results.map((r, i) =>
+    r.status === 'fulfilled'
+      ? `⛰️ ${r.value.toFixed(1)} m — ${sources[i].label}`
+      : `✕ ${sources[i].label}`
+  ).join('<br>');
+
+  popup.setContent(lines);
 });   
 </script>
 </body>
