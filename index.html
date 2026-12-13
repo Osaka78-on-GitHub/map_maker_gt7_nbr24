@@ -294,13 +294,16 @@ map2.on('contextmenu', async (e) => {
 
   popup.setContent(lines);
 });
+// -- Geoman --
+let geomanVisible = false;
 function toggleGeoman() {
-  if (map2.pm._controls) {
+  if (geomanVisible) {
     map2.pm.removeControls();
   } else {
     map2.pm.addControls({ position: 'topleft' });
   }
-}   
+  geomanVisible = !geomanVisible;
+}
 </script>
 </body>
 </html>   
