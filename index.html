@@ -275,7 +275,7 @@ map2.on('contextmenu', async (e) => {
   const popup = L.popup().setLatLng([lat, lng]).setContent('…').openOn(map2);
 
   const sources = [
-    { label: 'DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
+    { label: 'DEM90',        url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
     { label: 'EU-DEM25',     url: `https://api.opentopodata.org/v1/eudem25m?locations=${lat},${lng}`,     parse: d => d.eudem25m[0].elevation },
     { label: 'SRTM30',       url: `https://api.opentopodata.org/v1/srtm30m?locations=${lat},${lng}`,      parse: d => d.srtm30m[0].elevation },
     { label: 'ASTER30',      url: `https://api.opentopodata.org/v1/aster30m?locations=${lat},${lng}`,     parse: d => d.aster30m[0].elevation },
