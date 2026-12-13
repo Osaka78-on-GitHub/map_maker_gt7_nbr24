@@ -337,7 +337,8 @@ function deleteFeature(i) {
 // --- OSM toggle ---
 function toggleOSM() {
   const m1 = document.getElementById('mapOSM');
-  if (m1.style.display === 'none') {
+  const visible = getComputedStyle(m1).display !== 'none';
+  if (!visible) {
     m1.style.display = 'block';
     m1.style.flex = '1';
     requestAnimationFrame(() => {
