@@ -87,7 +87,7 @@ const vectorLayer = new ol.layer.Vector({
 // Map 1: OSM
 const mapOSM = new ol.Map({
   target: 'mapOSM',
-  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: true }).extend([
     new ol.control.Attribution({
       collapsible: false,
       attributions: '© OSM contributors'
@@ -106,7 +106,7 @@ const mapOSM = new ol.Map({
 // Map 2: WMS aerial
 const mapAERIAL = new ol.Map({
   target: 'mapAERIAL',
-    controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([
+    controls: ol.control.defaults.defaults({ zoom: false, attribution: true }).extend([
     new ol.control.Attribution({
       collapsible: false,
       attributions: '© RLP DOP20, dl-de/by-2-0'
