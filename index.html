@@ -93,7 +93,7 @@ const vectorLayer = new ol.layer.Vector({
 // Map Tools Open Layers
 
 // Map 1: OSM
-const attributionOSM = new Attribution({
+const attributionOSM = new ol.control.Attribution({
   collapsible: false,
   attributions: '© OSM contributors.'
 });
@@ -111,7 +111,7 @@ const mapOSM = new ol.Map({
 });
 
 // Map 2: WMS aerial
-const attributionNBR = new Attribution({
+const attributionNBR = new ol.control.Attribution({
   collapsible: false,
   attributions: '© RLP DOP20, dl-de/by-2-0.'
 });
