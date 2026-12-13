@@ -322,19 +322,17 @@ function toggleOSM() {
   if (m1.style.display === 'none') {
     m1.style.display = 'block';
     m1.style.flex = '1';
-    const ro = new ResizeObserver(() => {
-      ro.disconnect();
+    requestAnimationFrame(() => {
       mapOSM.updateSize();
       const v2 = mapAERIAL.getView();
       mapOSM.getView().centerOn(v2.getCenter(), v2.getResolution());
       mapOSM.getView().setZoom(v2.getZoom());
     });
-    ro.observe(m1);
   } else {
     m1.style.display = 'none';
     mapAERIAL.updateSize();
   }
-}
+}   
 
 // --- Export ---
 function exportGeoJSON() {
