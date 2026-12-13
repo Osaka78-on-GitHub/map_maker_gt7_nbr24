@@ -29,7 +29,7 @@ button {
   padding: calc(1/2*1ch);
 }
 * {
-  gap: 1ch;
+  gap: 0 1ch;
 }
 button.active {
   background: var(--color_1);
