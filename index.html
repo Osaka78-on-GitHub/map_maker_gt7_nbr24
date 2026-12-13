@@ -4,17 +4,52 @@
   <title>Map Maker GT7 NBR24</title>
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
+  <link rel="icon" href="/map_maker_gt7_nbr24/favicon.ico">
   <style>
-    body { margin: 0; display: flex; height: 100vh; }
-    #map1, #map2 { flex: 1; }
-    #map1 { display: none; }
-    #toolbar {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      z-index: 1000; background: #fff; padding: 6px 12px; border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.3); display: flex; gap: 8px;
-    }
-    #toolbar button { padding: 6px 14px; cursor: pointer; }
-    #toolbar button.active { background: #4a90d9; color: #fff; }
+body {
+  margin: 0;
+  height: 100vh;
+
+}
+
+#map1, #map2 { flex: 1; }
+#map1 { display: none; }
+
+#toolbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--color_2);
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  padding: 0.25em;
+}
+
+#toolbar button {
+  padding: 0 0.5em;
+  cursor: pointer;
+}
+
+#toolbar button.active {
+  background: var(--color_max);
+  color: var(--color_min);
+}
+
+#tagPanel {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 13em;
+  max-height: 100vh;
+  overflow-y: auto;
+  background: var(--color_2);
+  z-index: 1001;
+  padding: 0.5em;
+}   
   </style>
 </head>
 <body>
