@@ -22,6 +22,7 @@
 <div id="map2"></div>
 <div id="toolbar">
   <button onclick="toggleOSM()">OSM</button>
+  <button onclick="toggleGeoman()">Draw</button>   
   <button onclick="exportGeoJSON()">Export</button>
   <button onclick="togglePanel()">Tags</button>
 </div>
@@ -68,7 +69,7 @@ map1.on('move', () => sync(map1, map2));
 map2.on('move', () => sync(map2, map1));
 
 // --- Geoman ---
-map2.pm.addControls({ position: 'topleft' });
+// map2.pm.addControls({ position: 'topleft' });
 
 // --- Load saved data ---
 const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -292,7 +293,14 @@ map2.on('contextmenu', async (e) => {
   ).join('<br>');
 
   popup.setContent(lines);
-});   
+});
+function toggleGeoman() {
+  if (map2.pm._controls) {
+    map2.pm.removeControls();
+  } else {
+    map2.pm.addControls({ position: 'topleft' });
+  }
+}   
 </script>
 </body>
 </html>   
