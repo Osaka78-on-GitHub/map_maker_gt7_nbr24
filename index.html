@@ -264,7 +264,7 @@ try {
   console.log('No telemetry (bridge not running)');
 }
 // --- Elevation on click (Open-Meteo, 90 m Copernicus) ---
-map2.on('click', async (e) => {
+map2.on('contextmenu', async (e) => {
   const { lat, lng } = e.latlng;
   try {
     const res = await fetch(
