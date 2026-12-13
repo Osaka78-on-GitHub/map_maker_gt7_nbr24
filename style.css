@@ -33,7 +33,7 @@ button.active {
   background: var(--color_1);
 }
 panel {
-	background: var(--color_2);
+	background: var(--color_min);
 	display: flex;
 	flex-direction: column;
 	min-width: 13em;
