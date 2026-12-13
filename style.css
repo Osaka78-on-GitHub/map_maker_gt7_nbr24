@@ -36,12 +36,8 @@ panel {
 	background: var(--color_min);
 	display: flex;
 	flex-direction: column;
-	min-width: 13em;
+	min-width: 21ch;
 	width: calc(13/55*100%);
-}
-#chat {
-	flex:1;
-	min-height: 2em;
 }
 input {
 	background: var(--color_1);
@@ -52,7 +48,7 @@ input {
 	outline: none;
 	width: 100%;
 }
-#chat_log {
+log {
 	display: flex;
 	flex: 1;
 	flex-direction: column-reverse;
