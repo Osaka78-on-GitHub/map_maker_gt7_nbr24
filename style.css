@@ -28,9 +28,6 @@ button {
   outline: none;
   padding: 0 calc(1/2*1ch);
 }
-* {
-  gap: 0 1ch;
-}
 button.active {
   background: var(--color_1);
 }
