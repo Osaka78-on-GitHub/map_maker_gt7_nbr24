@@ -107,7 +107,7 @@ const mapOSM = new ol.Map({
     }),
     vectorLayer
   ],
-  controls: ol.control.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
 
 // Map 2: WMS aerial
@@ -130,7 +130,7 @@ const mapAerial = new ol.Map({
     }),
     vectorLayer
   ],
-  controls: ol.control.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
 // --- Sync ---
 let syncing = false;
