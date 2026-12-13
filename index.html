@@ -90,15 +90,17 @@ const vectorLayer = new ol.layer.Vector({
   })
 });
 
+// Map Tools Open Layers
+import {defaults as defaultControls} from 'ol/control.js';
+import Attribution from 'ol/control/Attribution.js';
+
 // Map 1: OSM
+const attributionOSM = new Attribution({
+  collapsible: false,
+  attributions: '© OSM contributors.'
+});
 const mapOSM = new ol.Map({
   target: 'mapOSM',
-  controls: ol.control.defaults.defaults({ zoom: false, attribution: true }).extend([
-    new ol.control.Attribution({
-      collapsible: false,
-      attributions: '© OSM contributors'
-    })
-  ]),   
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
     new ol.layer.Tile({ source: new ol.source.OSM({ 
@@ -107,17 +109,16 @@ const mapOSM = new ol.Map({
     }),
     vectorLayer
   ]
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
 
 // Map 2: WMS aerial
+const attributionNBR = new Attribution({
+  collapsible: false,
+  attributions: '© RLP DOP20, dl-de/by-2-0.'
+});
 const mapAerial = new ol.Map({
   target: 'mapAerial',
-    controls: ol.control.defaults.defaults({ zoom: false, attribution: true }).extend([
-    new ol.control.Attribution({
-      collapsible: false,
-      attributions: '© RLP DOP20, dl-de/by-2-0'
-    })
-  ]),
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
     new ol.layer.Tile({
@@ -131,6 +132,7 @@ const mapAerial = new ol.Map({
     }),
     vectorLayer
   ]
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
 // --- Sync ---
 let syncing = false;
