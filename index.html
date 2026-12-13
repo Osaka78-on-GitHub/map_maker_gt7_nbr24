@@ -13,7 +13,7 @@ body {
   display: flex;
 }
 
-#mapOSM, #mapAERIAL { 
+#mapOSM, #mapAerial { 
   flex: 1;
   background: var(--color_min);
  }
@@ -47,7 +47,7 @@ body {
 </head>
 <body>
 <div id="mapOSM"></div>
-<div id="mapAERIAL"></div>
+<div id="mapAerial"></div>
 <div id="toolbar">
   <button id="btnPoint" onclick="setDrawType('Point')">Point</button>
   <button id="btnLine" onclick="setDrawType('LineString')">Line</button>
@@ -73,7 +73,7 @@ const center = ol.proj.fromLonLat([6.94309, 50.33323]);
 const zoom = 15;
 const STORAGE_KEY = 'nbr_map_data';
 
-// Shared vector source (features drawn on mapAERIAL)
+// Shared vector source (features drawn on mapAerial)
 const vectorSource = new ol.source.Vector();
 const vectorLayer = new ol.layer.Vector({
   source: vectorSource,
@@ -104,8 +104,8 @@ const mapOSM = new ol.Map({
 });
 
 // Map 2: WMS aerial
-const mapAERIAL = new ol.Map({
-  target: 'mapAERIAL',
+const mapAerial = new ol.Map({
+  target: 'mapAerial',
     controls: ol.control.defaults.defaults({ zoom: false, attribution: true }).extend([
     new ol.control.Attribution({
       collapsible: false,
@@ -137,8 +137,8 @@ function sync(from, to) {
   to.getView().setZoom(view.getZoom());
   syncing = false;
 }
-mapOSM.on('moveend', () => sync(mapOSM, mapAERIAL));
-mapAERIAL.on('moveend', () => sync(mapAERIAL, mapOSM));
+mapOSM.on('moveend', () => sync(mapOSM, mapAerial));
+mapAerial.on('moveend', () => sync(mapAerial, mapOSM));
 
 // --- Draw / Modify / Select interactions ---
 let drawInteraction = null;
@@ -149,9 +149,9 @@ let currentDrawType = null;
 function setDrawType(type) {
   // Clear active buttons
   document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
-  if (drawInteraction) { mapAERIAL.removeInteraction(drawInteraction); drawInteraction = null; }
-  if (modifyInteraction) { mapAERIAL.removeInteraction(modifyInteraction); modifyInteraction = null; document.getElementById('btnModify').classList.remove('active'); }
-  if (selectInteraction) { mapAERIAL.removeInteraction(selectInteraction); selectInteraction = null; document.getElementById('btnSelect').classList.remove('active'); }
+  if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
+  if (modifyInteraction) { mapAerial.removeInteraction(modifyInteraction); modifyInteraction = null; document.getElementById('btnModify').classList.remove('active'); }
+  if (selectInteraction) { mapAerial.removeInteraction(selectInteraction); selectInteraction = null; document.getElementById('btnSelect').classList.remove('active'); }
 
   if (type && type !== currentDrawType) {
     drawInteraction = new ol.interaction.Draw({
@@ -168,7 +168,7 @@ function setDrawType(type) {
       togglePanel(true);
       renderTags();
     });
-    mapAERIAL.addInteraction(drawInteraction);
+    mapAerial.addInteraction(drawInteraction);
   }
   currentDrawType = (type && type !== currentDrawType) ? type : null;
   if (drawInteraction) document.getElementById('btn' + type[0].toUpperCase() + type.slice(1).replace('String','').replace('Point','Point').replace('Polygon','Poly')).classList.add('active');
@@ -179,21 +179,21 @@ function setDrawType(type) {
 
 function toggleModify() {
   if (modifyInteraction) {
-    mapAERIAL.removeInteraction(modifyInteraction);
+    mapAerial.removeInteraction(modifyInteraction);
     modifyInteraction = null;
     document.getElementById('btnModify').classList.remove('active');
   } else {
-    if (drawInteraction) { mapAERIAL.removeInteraction(drawInteraction); drawInteraction = null; }
+    if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
     modifyInteraction = new ol.interaction.Modify({ features: new ol.Collection(vectorSource.getFeatures()) });
     modifyInteraction.on('modifyend', () => { save(); });
-    mapAERIAL.addInteraction(modifyInteraction);
+    mapAerial.addInteraction(modifyInteraction);
     document.getElementById('btnModify').classList.add('active');
   }
 }
 
 function toggleSelect() {
   if (selectInteraction) {
-    mapAERIAL.removeInteraction(selectInteraction);
+    mapAerial.removeInteraction(selectInteraction);
     selectInteraction = null;
     document.getElementById('btnSelect').classList.remove('active');
   } else {
@@ -204,7 +204,7 @@ function toggleSelect() {
         image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
       })
     });
-    mapAERIAL.addInteraction(selectInteraction);
+    mapAerial.addInteraction(selectInteraction);
     document.getElementById('btnSelect').classList.add('active');
   }
 }
@@ -332,13 +332,13 @@ function toggleOSM() {
     m1.style.flex = '1';
     requestAnimationFrame(() => {
       mapOSM.updateSize();
-      const v2 = mapAERIAL.getView();
+      const v2 = mapAerial.getView();
       mapOSM.getView().centerOn(v2.getCenter(), v2.getResolution());
       mapOSM.getView().setZoom(v2.getZoom());
     });
   } else {
     m1.style.display = 'none';
-    mapAERIAL.updateSize();
+    mapAerial.updateSize();
   }
 }   
 
@@ -390,9 +390,9 @@ const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
   autoPan: true
 });
-mapAERIAL.addOverlay(elevationOverlay);
+mapAerial.addOverlay(elevationOverlay);
 
-mapAERIAL.on('contextmenu', async (e) => {
+mapAerial.on('contextmenu', async (e) => {
   const coord = e.coordinate;
   const [lng, lat] = ol.proj.toLonLat(coord);
   elevationOverlay.setPosition(coord);
