@@ -392,7 +392,7 @@ mapAerial.on('contextmenu', async (e) => {
   elevationOverlay.getElement().innerHTML = '<div>Loading…</div>';
 
   const sources = [
-    { label: 'DEM90',    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
+    { label: 'Open-Meteo: DEM90',    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
   ];
 
   const results = await Promise.allSettled(
@@ -410,5 +410,14 @@ mapAerial.on('contextmenu', async (e) => {
   setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
 });
 </script>
+<script>
+// diagnostic tool to find dppx|screen.width|innerWidth|outerWidth
+const d = document.createElement('div');
+d.style.cssText = 'position:fixed;bottom:0;left:0;z-index:999999;';
+const update = () => d.textContent = `devicePixelRatio: ${devicePixelRatio} | screen.width: ${screen.width} | innerWidth: ${innerWidth} | outerWidth: ${outerWidth}`;
+update();
+addEventListener('resize', update);
+document.body.appendChild(d);
+</script>   
 </body>
 </html>   
