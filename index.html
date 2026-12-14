@@ -135,18 +135,18 @@ const mapAerial = new ol.Map({
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
 // --- Sync ---
-let syncing = false;
-function sync(from, to) {
-  if (syncing) return;
+let mapLOCK = false;
+function mapSYNC(from, to) {
+  if (mapLOCK) return;
   if (to.getTargetElement().style.display === 'none') return;
-  syncing = true;
+  mapLOCK = true;
   const view = from.getView();
   to.getView().setCenter(view.getCenter());
   to.getView().setZoom(view.getZoom());
-  syncing = false;
+  mapLOCK = false;
 }   
-mapOSM.on('moveend', () => sync(mapOSM, mapAerial));
-mapAerial.on('moveend', () => sync(mapAerial, mapOSM));
+mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
+mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
 
 // --- Draw / Modify / Select interactions ---
 let drawInteraction = null;
@@ -173,7 +173,7 @@ function setDrawType(type) {
       })
     });
     drawInteraction.on('drawend', () => {
-      save();
+      saveEdit();
       togglePanel(true);
       renderTags();
     });
@@ -197,7 +197,7 @@ function toggleModify() {
   } else {
     if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
     modifyInteraction = new ol.interaction.Modify({ features: new ol.Collection(vectorSource.getFeatures()) });
-    modifyInteraction.on('modifyend', () => { save(); });
+    modifyInteraction.on('modifyend', () => { saveEdit(); });
     mapAerial.addInteraction(modifyInteraction);
     document.getElementById('btnModify').classList.add('active');
   }
@@ -221,29 +221,29 @@ function toggleSelect() {
   }
 }
 
-// --- Load saved data ---
-const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+// --- Load Saved Edits ---
+const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 const geojsonFormat = new ol.format.GeoJSON();
-if (saved.length > 0) {
-  const features = geojsonFormat.readFeatures({ type: 'FeatureCollection', features: saved });
+if (savedEdits.length > 0) {
+  const features = geojsonFormat.readFeatures({ type: 'FeatureCollection', features: savedEdits });
   vectorSource.addFeatures(features);
 }
 
 // --- Save ---
-function save() {
+function saveEdit() {
   const features = vectorSource.getFeatures().map(f => {
     const geom = f.getGeometry();
     const type = geom.getType();
     let geometry;
     if (type === 'Point') {
-      const coords = geom.getCoordinates();
-      geometry = { type: 'Point', coordinates: [coords[0], coords[1]] };
+      const olCoords = geom.getCoordinates();
+      geometry = { type: 'Point', coordinates: [olCoords[0], olCoords[1]] };
     } else if (type === 'LineString') {
-      const coords = geom.getCoordinates();
-      geometry = { type: 'LineString', coordinates: coords.map(c => [c[0], c[1]]) };
+      const olCoords = geom.getCoordinates();
+      geometry = { type: 'LineString', coordinates: olCoords.map(c => [c[0], c[1]]) };
     } else if (type === 'Polygon') {
-      const coords = geom.getCoordinates();
-      geometry = { type: 'Polygon', coordinates: [coords[0].map(c => [c[0], c[1]])] };
+      const olCoords = geom.getCoordinates();
+      geometry = { type: 'Polygon', coordinates: [olCoords[0].map(c => [c[0], c[1]])] };
     }
     const props = {};
     Object.keys(f.getProperties()).forEach(k => {
@@ -322,7 +322,7 @@ function saveTags(i) {
       if (k) feature.set(k, v);
     }
   });
-  save();
+  saveEdit();
   renderTags();
 }   
 
@@ -330,34 +330,34 @@ function deleteFeature(i) {
   const features = vectorSource.getFeatures();
   if (features[i]) {
     vectorSource.removeFeature(features[i]);
-    save();
+    saveEdit();
     renderTags();
   }
 }   
 // TAGS END
 // --- OSM toggle ---
 function toggleOSM() {
-  const m1 = document.getElementById('mapOSM');
-  const visible = getComputedStyle(m1).display !== 'none';
+  const mOSM = document.getElementById('mapOSM');
+  const visible = getComputedStyle(mOSM).display !== 'none';
   if (!visible) {
-    m1.style.display = 'block';
-    m1.style.flex = '1';
+    mOSM.style.display = 'block';
+    mOSM.style.flex = '1';
     requestAnimationFrame(() => {
       mapOSM.updateSize();
-      const v2 = mapAerial.getView();
-      mapOSM.getView().setCenter(v2.getCenter());
-      mapOSM.getView().setZoom(v2.getZoom());
+      const mAER = mapAerial.getView();
+      mapOSM.getView().setCenter(mAER.getCenter());
+      mapOSM.getView().setZoom(mAER.getZoom());
     });
   } else {
-    m1.style.display = 'none';
+    mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
 }   
 
 // --- Export ---
 function exportGeoJSON() {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  const geojson = { type: 'FeatureCollection', features: saved };
+  const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const geojson = { type: 'FeatureCollection', features: savedEdits };
   const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: 'application/geo+json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -365,14 +365,14 @@ function exportGeoJSON() {
   a.click();
 }   
 // --- autohide toolbar
-let toolbarTimer;
+let toolbarAutohide;
 const toolbar = document.getElementById('toolbar');
 
 document.addEventListener('mousemove', (e) => {
   if (e.clientY > window.innerHeight - 60) {
     toolbar.style.display = 'flex';
-    clearTimeout(toolbarTimer);
-    toolbarTimer = setTimeout(() => {
+    clearTimeout(toolbarAutohide);
+    toolbarAutohide = setTimeout(() => {
       toolbar.style.display = 'none';
     }, 8000);
   }
@@ -386,9 +386,9 @@ const elevationOverlay = new ol.Overlay({
 mapAerial.addOverlay(elevationOverlay);
 
 mapAerial.on('contextmenu', async (e) => {
-  const coord = e.coordinate;
-  const [lng, lat] = ol.proj.toLonLat(coord);
-  elevationOverlay.setPosition(coord);
+  const eCoord = e.coordinate;
+  const [lng, lat] = ol.proj.toLonLat(eCoord);
+  elevationOverlay.setPosition(eCoord);
   elevationOverlay.getElement().innerHTML = '<div>Loading…</div>';
 
   const sources = [
