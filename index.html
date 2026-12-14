@@ -411,17 +411,17 @@ mapAerial.on('contextmenu', async (e) => {
 });
 </script>
 <script>
-// diagnostic tool to find dppx|screen.width|innerWidth|outerWidth
+// diagnostic tool to find dppx|screen/viewport dimensions
 const d = document.createElement('div');
 d.style.cssText = 'position:fixed;top:0;left:0;z-index:999999;';
 const update = () => d.innerHTML = `
   devicePixelRatio: ${devicePixelRatio}<br>
-  screen.width: ${screen.width}<br>
-  screen.height: ${screen.height}<br>
-  innerWidth: ${innerWidth}<br>
-  innerHeight: ${innerHeight}<br>
-  outerWidth: ${outerWidth}<br>
-  outerHeight: ${outerHeight}<br>
+  screen.width:     ${screen.width}<br>
+  screen.height:    ${screen.height}<br>
+  innerWidth:       ${innerWidth}<br>
+  innerHeight:      ${innerHeight}<br>
+  outerWidth:       ${outerWidth}<br>
+  outerHeight:      ${outerHeight}<br>
   `;
 update();
 addEventListener('resize', update);
