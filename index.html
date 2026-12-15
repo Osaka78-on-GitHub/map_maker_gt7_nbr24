@@ -170,22 +170,6 @@ function toggleOSM() {
     mapAerial.updateSize();
   }
 }   
-// OSM Search
-const searchInput = document.createElement('input');
-searchInput.placeholder = 'search…';
-document.getElementById('mapOSM').appendChild(searchInput);
-
-searchInput.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' || !searchInput.value.trim()) return;
-
-  fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchInput.value.trim())}`)
-    .then(r => r.json())
-    .then(results => {
-      if (!results.length) return;
-      const { lat, lon } = results[0];
-      mapOSM.getView().setCenter(ol.proj.fromLonLat([lon, lat]));   
-    });
-});   
 
 // --- autohide toolbar
 let toolbarAutohide;
