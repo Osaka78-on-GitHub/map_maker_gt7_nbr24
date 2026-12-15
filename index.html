@@ -61,7 +61,7 @@ body {
   <button id="btnPoly" onclick="setDrawType('Polygon')">Polygon</button>
   <button id="btnModify" onclick="toggleModify()">Modify</button>
   <button id="btnSelect" onclick="toggleSelect()">Select</button>
-  <button id="btnSplit" onclick="toggleSplit()">Split</button>
+
 
   <button onclick="toggleOSM()">OSM</button>
   <button onclick="exportGeoJSON()">Export GeoJSON</button>
@@ -358,13 +358,6 @@ function toggleSelect() {
     document.getElementById('btnSelect').classList.add('active');
   }
 }
-// --- Case 2: Split ---
-
-const nodeId1 = addNode(point);  // end of first half
-const nodeId2 = addNode(point);  // start of second half (different node, same coordinate)
-
-graph.edges[id1] = { nodes: [edge.nodes[0], nodeId1], featureId: 'edge_' + id1 };
-graph.edges[id2] = { nodes: [nodeId2, edge.nodes[1]], featureId: 'edge_' + id2 };   
 
 // --- Load Saved Edits ---
 const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
