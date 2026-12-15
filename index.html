@@ -59,8 +59,7 @@ body {
   <button id="btnPoint" onclick="setDrawType('Point')">Point</button>
   <button id="btnLine" onclick="setDrawType('LineString')">Line</button>
   <button id="btnPoly" onclick="setDrawType('Polygon')">Polygon</button>
-  <button id="btnModify" onclick="toggleModify()">Modify</button>
-  <button id="btnSelect" onclick="toggleSelect()">Select</button>
+ 
 
 
   <button onclick="toggleOSM()">OSM</button>
@@ -252,25 +251,39 @@ function mapSYNC(from, to) {
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
 
-// --- Draw / Modify / Select interactions ---
-let drawInteraction = null;
-let modifyInteraction = null;
-let selectInteraction = null;
-let currentDrawType = null;
+// --- Edit mode: Modify is always active unless drawing ---
+const modifyFeatures = new ol.Collection();
+const modifyInteraction = new ol.interaction.Modify({
+  features: modifyFeatures,
+});
+modifyInteraction.on('modifyend', (e) => {
+  const feature = e.features.item(0);
+  const nodeId = parseInt(feature.getId().replace('node_', ''));
+  moveNode(nodeId, feature.getGeometry().getCoordinates());
+  saveEdit();
+});
+mapAerial.addInteraction(modifyInteraction);
+
+// Auto-add new nodes to the modify collection
+vectorSource.on('addfeature', (e) => {
+  if (e.feature.get('type') === 'node') {
+    modifyFeatures.push(e.feature);
+  }
+});   
 
 function setDrawType(type) {
   document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
 
-  // Remove any active draw/modify/select
   if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
-  if (modifyInteraction) { mapAerial.removeInteraction(modifyInteraction); modifyInteraction = null; }
-  if (selectInteraction) { mapAerial.removeInteraction(selectInteraction); selectInteraction = null; }
 
   if (type && type !== currentDrawType) {
+    // Disable modify while drawing
+    mapAerial.removeInteraction(modifyInteraction);
+
     drawInteraction = new ol.interaction.Draw({
       type: type,
       style: styles.draw
-    })
+    });
     drawInteraction.on('drawend', (e) => {
       const type = e.feature.getGeometry().getType();
 
@@ -278,39 +291,33 @@ function setDrawType(type) {
         const coords = e.feature.getGeometry().getCoordinates();
         const startId = findNodeAt(coords[0]) || addNode(coords[0]);
         const endId = findNodeAt(coords[coords.length - 1]) || addNode(coords[coords.length - 1]);
-        // Remove the draw feature, add as edge
-        vectorSource.removeFeature(e.feature);
         addEdge(startId, endId, coords);
       } else if (type === 'Point') {
         const coord = e.feature.getGeometry().getCoordinates();
         const existing = findNodeAt(coord);
-        if (existing) {
-          // Already a node here, remove the duplicate
-          vectorSource.removeFeature(e.feature);
-        } else {
-          vectorSource.removeFeature(e.feature);
-          addNode(coord);
-        }
+        if (!existing) addNode(coord);
       } else if (type === 'Polygon') {
-          const ring = e.feature.getGeometry().getCoordinates()[0];
-          const nodeIds = [];
-          for (let i = 0; i < ring.length; i++) {
-            nodeIds.push(findNodeAt(ring[i]) || addNode(ring[i]));
-        }
-  vectorSource.removeFeature(e.feature);
-  const f = new ol.Feature({ geometry: new ol.geom.Polygon([ring]), type: 'polygon', nodeIds });
-  f.setId('poly_' + (graph.nextEdgeId++));
-  vectorSource.addFeature(f);
-}   
+        const ring = e.feature.getGeometry().getCoordinates()[0];
+        const nodeIds = [];
+        for (let i = 0; i < ring.length; i++) {
+          nodeIds.push(findNodeAt(ring[i]) || addNode(ring[i]));
+      }
+      const f = new ol.Feature({ geometry: new ol.geom.Polygon([ring]), type: 'polygon', nodeIds });
+      f.setId('poly_' + (graph.nextEdgeId++));
+      vectorSource.addFeature(f);
+    }
 
-      saveEdit();
-      togglePanel(true);
-      renderTags();
-    });   
+    mapAerial.addInteraction(modifyInteraction);
+    saveEdit();
+    togglePanel(true);
+    renderTags();
+  });   
     mapAerial.addInteraction(drawInteraction);
     currentDrawType = type;
   } else {
     currentDrawType = null;
+    // Re-enable modify when no draw type active
+    mapAerial.addInteraction(modifyInteraction);
   }
 
   const btnMap = { Point: 'btnPoint', LineString: 'btnLine', Polygon: 'btnPoly' };
@@ -319,44 +326,6 @@ function setDrawType(type) {
   }
 }   
 
-function toggleModify() {
-  if (modifyInteraction) {
-    mapAerial.removeInteraction(modifyInteraction);
-    modifyInteraction = null;
-    document.getElementById('btnModify').classList.remove('active');
-  } else {
-    if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
-
-    // Only allow modifying node points, not edge vertices directly
-    const nodeFeatures = vectorSource.getFeatures().filter(f => f.get('type') === 'node');
-    modifyInteraction = new ol.interaction.Modify({
-      features: new ol.Collection(nodeFeatures),
-    });
-    modifyInteraction.on('modifyend', (e) => {
-      // Find which node was moved
-      const feature = e.features.item(0);
-      const nodeId = parseInt(feature.getId().replace('node_', ''));
-      moveNode(nodeId, feature.getGeometry().getCoordinates());
-      saveEdit();
-    });
-    mapAerial.addInteraction(modifyInteraction);
-    document.getElementById('btnModify').classList.add('active');
-  }
-}   
-
-function toggleSelect() {
-  if (selectInteraction) {
-    mapAerial.removeInteraction(selectInteraction);
-    selectInteraction = null;
-    document.getElementById('btnSelect').classList.remove('active');
-  } else {
-    selectInteraction = new ol.interaction.Select({
-      style: styles.selected
-    });   
-    mapAerial.addInteraction(selectInteraction);
-    document.getElementById('btnSelect').classList.add('active');
-  }
-}
 
 // --- Load Saved Edits ---
 const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
