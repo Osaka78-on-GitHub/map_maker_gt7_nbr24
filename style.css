@@ -55,7 +55,8 @@ input {
               calc(5/8*100%), transparent);
 }
 .contextmenu li:hover {
-  background: var(--color_3);
+  background: color-mix(in srgb, var(--color_3)
+              calc(5/8*100%), transparent);
 }
 .contextmenu ul {
   margin: 0;
