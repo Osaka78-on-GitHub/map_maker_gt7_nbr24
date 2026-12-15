@@ -105,6 +105,9 @@ const styles = {
   default: new ol.style.Style({
     stroke: new ol.style.Stroke({ color: '#000', width: 2 })
   }),
+  targeted: new ol.style.Style({
+    image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#ffff00' }), stroke: new ol.style.Stroke({ color: '#000', width: 1 }) })
+  }),   
 };   
    
 // Shared vector source (features drawn on mapAerial)
@@ -124,16 +127,7 @@ const graph = {
 };
 const SNAP_DIST = 10; // pixels
 
-function findNodeAt(coord) {
-  const pixel = mapAerial.getPixelFromCoordinate(coord);
-  for (const id in graph.nodes) {
-    const nPixel = mapAerial.getPixelFromCoordinate(graph.nodes[id]);
-    const dx = pixel[0] - nPixel[0];
-    const dy = pixel[1] - nPixel[1];
-    if (Math.sqrt(dx*dx + dy*dy) < SNAP_DIST) return parseInt(id);
-  }
-  return null;
-}
+
 function pointToSegmentDist(p, a, b) {
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const len2 = dx*dx + dy*dy;
@@ -268,6 +262,38 @@ modifyInteraction.on('modifyend', (e) => {
 });   
 mapAerial.addInteraction(modifyInteraction);
 
+
+// target node to snap to node
+
+let targetedNode = null;
+let targetedFeature = null;
+let targetedNodeAtStart = null;   
+
+mapAerial.on('pointermove', (e) => {
+  // Reset previous target
+  if (targetedFeature) {
+    targetedFeature.setStyle(styles.node);
+    targetedFeature = null;
+    targetedNode = null;
+  }
+
+  // Check if cursor is over any node (within its rendered radius)
+  const pixel = [e.pixel[0], e.pixel[1]];
+  for (const id in graph.nodes) {
+    const nPixel = mapAerial.getPixelFromCoordinate(graph.nodes[id]);
+    const dx = pixel[0] - nPixel[0];
+    const dy = pixel[1] - nPixel[1];
+    if (Math.sqrt(dx*dx + dy*dy) < 6) { // 6px = the node's rendered radius
+      const f = vectorSource.getFeatureById('node_' + id);
+      if (f) {
+        f.setStyle(styles.targeted);
+        targetedFeature = f;
+        targetedNode = parseInt(id);
+      }
+      break;
+    }
+  }
+});   
 // Auto-add new nodes to the modify collection
 vectorSource.on('addfeature', (e) => {
   if (e.feature.get('type') === 'node' || e.feature.get('type') === 'edge') {
@@ -289,28 +315,31 @@ function setDrawType(type) {
       type: type,
       style: styles.draw
     });
+    drawInteraction.on('drawstart', (e) => {
+      targetedNodeAtStart = targetedNode;
+    });   
     drawInteraction.on('drawend', (e) => {
       const type = e.feature.getGeometry().getType();
 
       if (type === 'LineString') {
         const coords = e.feature.getGeometry().getCoordinates();
-        const startId = findNodeAt(coords[0]) || addNode(coords[0]);
-        const endId = findNodeAt(coords[coords.length - 1]) || addNode(coords[coords.length - 1]);
+        const startId = targetedNodeAtStart || addNode(coords[0]);
+        const endId = targetedNode || addNode(coords[coords.length - 1]);
         addEdge(startId, endId, coords);
       } else if (type === 'Point') {
         const coord = e.feature.getGeometry().getCoordinates();
-        const existing = findNodeAt(coord);
-        if (!existing) addNode(coord);
+        if (!targetedNode) addNode(coord);
       } else if (type === 'Polygon') {
         const ring = e.feature.getGeometry().getCoordinates()[0];
         const nodeIds = [];
         for (let i = 0; i < ring.length; i++) {
-          nodeIds.push(findNodeAt(ring[i]) || addNode(ring[i]));
-      }
-      const f = new ol.Feature({ geometry: new ol.geom.Polygon([ring]), type: 'polygon', nodeIds });
-      f.setId('poly_' + (graph.nextEdgeId++));
-      vectorSource.addFeature(f);
-    }
+        // No snapping for polygon vertices — just create nodes
+          nodeIds.push(addNode(ring[i]));
+        }
+  const f = new ol.Feature({ geometry: new ol.geom.Polygon([ring]), type: 'polygon', nodeIds });
+  f.setId('poly_' + (graph.nextEdgeId++));
+  vectorSource.addFeature(f);
+}   
 
     mapAerial.addInteraction(modifyInteraction);
     saveEdit();
