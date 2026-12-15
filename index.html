@@ -182,8 +182,8 @@ searchInput.addEventListener('keydown', (e) => {
     .then(r => r.json())
     .then(results => {
       if (!results.length) return;
-      const [lon, lat] = results[0].boundingbox[1].split(',').map(Number);
-      mapOSM.getView().setCenter(ol.proj.fromLonLat([lon, lat]));
+      const { lat, lon } = results[0];
+      mapOSM.getView().setCenter(ol.proj.fromLonLat([lon, lat]));   
     });
 });   
 
