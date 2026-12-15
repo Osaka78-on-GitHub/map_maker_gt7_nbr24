@@ -6,13 +6,27 @@ export function contextmenu(map) {
   map.addOverlay(overlay);
 
   let pendingCoord = null;
-
+  let dismissTimer = null;
+  
+  function scheduleDismiss(ms) {
+    clearTimeout(dismissTimer);
+    dismissTimer = setTimeout(() => {
+      overlay.setPosition(undefined);
+      pendingCoord = null;
+    }, ms);
+  }
+  
   overlay.getElement().addEventListener('mouseleave', () => {
-    setTimeout(() => { overlay.setPosition(undefined); }, 5000);
+    scheduleDismiss(5000);
   });
-
+  
+  overlay.getElement().addEventListener('mouseenter', () => {
+    clearTimeout(dismissTimer);
+  });
+  
   map.on('contextmenu', (e) => {
     e.preventDefault();
+    clearTimeout(dismissTimer);
     pendingCoord = e.coordinate;
     overlay.setPosition(e.coordinate);
     overlay.getElement().innerHTML = `
@@ -25,7 +39,8 @@ export function contextmenu(map) {
   overlay.getElement().addEventListener('click', async (e) => {
     const item = e.target.closest('[data-action]');
     if (!item || !pendingCoord) return;
-
+    clearTimeout(dismissTimer);
+    
     const [lng, lat] = ol.proj.toLonLat(pendingCoord);
 
     const sources = [
@@ -48,8 +63,7 @@ export function contextmenu(map) {
 
   map.on('click', () => {
     if (pendingCoord) {
-      pendingCoord = null;
-      overlay.setPosition(undefined);
+      if (pendingCoord) scheduleDismiss(3000); 
     }
   });
 }   
