@@ -51,7 +51,8 @@ input {
 .contextmenu {
   max-width: 21ch;
   overflow-wrap: break-word;
-  background: var(--color_2);
+  background: color-mix(in srgb, var(--color_2)
+              calc(33/55*100%), transparent);
 }
 .contextmenu li:hover {
   background: var(--color_3);
