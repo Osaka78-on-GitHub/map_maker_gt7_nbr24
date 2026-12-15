@@ -1,37 +1,25 @@
-export function contextmenu(map) {
-  const overlay = new ol.Overlay({ element: document.createElement('div') });
-  overlay.getElement().classList.add('ctx-menu');
-  map.addOverlay(overlay);
+overlay.getElement().addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || !pendingCoord) return;
 
-  let pendingCoord = null;
+  const [lng, lat] = ol.proj.toLonLat(pendingCoord);
 
-  map.on('contextmenu', (e) => {
-    e.preventDefault();
-    pendingCoord = e.coordinate;
-    overlay.setPosition(e.coordinate);
-    overlay.getElement().innerHTML = '<div><button data-action="elevation">Elevation</button></div>';
-  });
 
-  overlay.getElement().addEventListener('click', async (e) => {
-    const btn = e.target.closest('button');
-    if (!btn || !pendingCoord) return;
+  const sources = [
+    { label: 'Open-Meteo: DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
+  ];
 
-    const [lng, lat] = ol.proj.toLonLat(pendingCoord);
-    overlay.getElement().innerHTML = '<div>Loading…</div>';
+  const results = await Promise.allSettled(
+    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
+  );
 
-    const res = await fetch(
-      `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`
-    ).then(r => r.json());
+  const lines = results.map((r, i) =>
+    r.status === 'fulfilled'
+      ? `⛰️ ${r.value.toFixed(1)} m — ${sources[i].label}`
+      : `? ${sources[i].label}`
+  ).join('<br>');
 
-    overlay.getElement().innerHTML = `<div>⛰️ ${res.elevation[0].toFixed(1)} m</div>`;
-    pendingCoord = null;
-    setTimeout(() => { overlay.setPosition(undefined); }, 5000);
-  });
-
-  map.on('click', () => {
-    if (pendingCoord) {
-      pendingCoord = null;
-      overlay.setPosition(undefined);
-    }
-  });
-}   
+  overlay.getElement().innerHTML = `<div>${lines}</div>`;
+  pendingCoord = null;
+  setTimeout(() => { overlay.setPosition(undefined); }, 5000);
+});   
