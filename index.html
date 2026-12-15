@@ -157,7 +157,7 @@ document.addEventListener('pointerdown', (e) => {
       toolbar.style.display = 'none';
     }, 8000);
   }
-});      
+}, { capture: true });
 // --- context menu wip---
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
