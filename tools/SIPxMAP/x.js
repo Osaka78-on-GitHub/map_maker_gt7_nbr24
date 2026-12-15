@@ -1,5 +1,5 @@
 // --- context menu wip---
-export function setupContextMenu(map) {
+export function contextmenu(map) {
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
