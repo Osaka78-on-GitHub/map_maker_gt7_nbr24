@@ -87,7 +87,7 @@ const STORAGE_KEY = 'nbr_map_data';
 // Styles LUT
 const styles = {
   node: new ol.style.Style({
-    image: new ol.style.Circle({ radius: 4, fill: new ol.style.Fill({ color: '#ff0000' }), stroke: new ol.style.Stroke({ color: '#fff', width: 1 }) })
+    image: new ol.style.Circle({ radius: 5, fill: new ol.style.Fill({ color: '#ff0000' }), stroke: new ol.style.Stroke({ color: '#fff', width: 1 }) })
   }),
   edge: new ol.style.Style({
     stroke: new ol.style.Stroke({ color: '#0078d7', width: 3 })
@@ -95,18 +95,18 @@ const styles = {
   selected: new ol.style.Style({
     fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.1)' }),
     stroke: new ol.style.Stroke({ color: '#ff0000', width: 3 }),
-    image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
+    image: new ol.style.Circle({ radius: 13, fill: new ol.style.Fill({ color: '#ff0000' }) })
   }),
   draw: new ol.style.Style({
     fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
     stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
-    image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
+    image: new ol.style.Circle({ radius: 5, fill: new ol.style.Fill({ color: '#0078d7' }) })
   }),
   default: new ol.style.Style({
     stroke: new ol.style.Stroke({ color: '#000', width: 2 })
   }),
   targeted: new ol.style.Style({
-    image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#ffff00' }), stroke: new ol.style.Stroke({ color: '#000', width: 1 }) })
+    image: new ol.style.Circle({ radius: 5, fill: new ol.style.Fill({ color: '#ffff00' }), stroke: new ol.style.Stroke({ color: '#000', width: 1 }) })
   }),   
 };   
    
