@@ -270,7 +270,8 @@ vectorSource.on('addfeature', (e) => {
     modifyFeatures.push(e.feature);
   }
 });   
-
+let drawInteraction = null;
+let currentDrawType = null;   
 function setDrawType(type) {
   document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
 
