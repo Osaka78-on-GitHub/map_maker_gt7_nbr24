@@ -1,34 +1,30 @@
-// --- context menu wip---
 export function contextmenu(map) {
-// --- Elevation on right-click ---
-const elevationOverlay = new ol.Overlay({
-  element: document.createElement('div'),
-});
-map.addOverlay(elevationOverlay);
+  const elevationOverlay = new ol.Overlay({
+    element: document.createElement('div'),
+  });
+  elevationOverlay.getElement().classList.add('ctx-menu');
+  map.addOverlay(elevationOverlay);
 
-map.on('contextmenu', async (e) => {
-  e.preventDefault();
-  const eCoord = e.coordinate;
-  const [lng, lat] = ol.proj.toLonLat(eCoord);
-  elevationOverlay.setPosition(eCoord);
-  elevationOverlay.getElement().innerHTML = '<div>Loading…</div>';
+  let pendingCoord = null;
 
-  const sources = [
-    { label: 'Open-Meteo: DEM90',    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
-  ];
+  map.on('contextmenu', (e) => {
+    e.preventDefault();
+    pendingCoord = e.coordinate;
+    elevationOverlay.setPosition(e.coordinate);
+    elevationOverlay.getElement().innerHTML = '<div>Click to get elevation</div>';
+  });
 
-  const results = await Promise.allSettled(
-    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
-  );
+  map.on('singleclick', async (e) => {
+    if (!pendingCoord) return;
+    const [lng, lat] = ol.proj.toLonLat(pendingCoord);
+    elevationOverlay.getElement().innerHTML = '<div>Loading…</div>';
 
-  const lines = results.map((r, i) =>
-    r.status === 'fulfilled'
-      ? `⛰️ ${r.value.toFixed(1)} m — ${sources[i].label}`
-      : `? ${sources[i].label}`
-  ).join('<br>');
+    const res = await fetch(
+      `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`
+    ).then(r => r.json());
 
-  elevationOverlay.getElement().innerHTML = `<div>${lines}</div>`;
-
-  setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
-});
-}
+    elevationOverlay.getElement().innerHTML = `<div>⛰️ ${res.elevation[0].toFixed(1)} m</div>`;
+    pendingCoord = null;
+    setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
+  });
+}   
