@@ -1,6 +1,5 @@
 :root {
   font-family: "Ubuntu Mono", monospace;
-/*  font-size: clamp(13px, 3vh 34px);  */
   font-size: 21px;
   line-height: 1;
   --color_f34: rgb(34,34,34);
