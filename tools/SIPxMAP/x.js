@@ -7,7 +7,7 @@ const elevationOverlay = new ol.Overlay({
 map.addOverlay(elevationOverlay);
 
 map.on('contextmenu', async (e) => {
-  e.preventDefualt();
+  e.preventDefault();
   const eCoord = e.coordinate;
   const [lng, lat] = ol.proj.toLonLat(eCoord);
   elevationOverlay.setPosition(eCoord);
