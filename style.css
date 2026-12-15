@@ -49,8 +49,19 @@ input {
   width: 100%;
 }
 .contextmenu {
-  max-width: 200px;
+  max-width: 21ch;
   overflow-wrap: break-word;
+}
+.contextmenu li:hover {
+  background: var(--color_3)
+}
+.contextmenu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contextmenu li {
+  padding: 0;
 }
 log {
   display: flex;
