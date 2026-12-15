@@ -34,7 +34,7 @@ export function contextmenu(map) {
 
     const lines = results.map((r, i) =>
       r.status === 'fulfilled'
-        ? `⛰️ ${r.value.toFixed(1)} m — ${sources[i].label}`
+        ? `⛰️ ${r.value.toFixed(1)} m<br>${sources[i].label}`
         : `? ${sources[i].label}`
     ).join('<br>');
 
