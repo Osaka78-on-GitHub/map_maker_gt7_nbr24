@@ -3,7 +3,6 @@
 <head>
   <title>Map Maker GT7 NBR24</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.11.0/ol.css">
 
   <link rel="stylesheet" href="https://osaka78-on-github.github.io/map_maker_gt7_nbr24/style.css">
@@ -62,8 +61,11 @@ body {
   <button id="btnPoly" onclick="setDrawType('Polygon')">Polygon</button>
   <button id="btnModify" onclick="toggleModify()">Modify</button>
   <button id="btnSelect" onclick="toggleSelect()">Select</button>
+  <button id="btnSplit" onclick="toggleSplit()">Split</button>
+
   <button onclick="toggleOSM()">OSM</button>
-  <button onclick="exportGeoJSON()">Save Edits</button>
+  <button onclick="exportGeoJSON()">Export GeoJSON</button>
+  <button onclick="exportOSM()">Export OSM</button>   
   <button onclick="togglePanel()">Tags</button>
 </div>
 
@@ -83,17 +85,118 @@ const center = ol.proj.fromLonLat([6.94309, 50.33323]);
 const zoom = 15;
 const STORAGE_KEY = 'nbr_map_data';
 
+// Styles LUT
+const styles = {
+  node: new ol.style.Style({
+    image: new ol.style.Circle({ radius: 4, fill: new ol.style.Fill({ color: '#ff0000' }), stroke: new ol.style.Stroke({ color: '#fff', width: 1 }) })
+  }),
+  edge: new ol.style.Style({
+    stroke: new ol.style.Stroke({ color: '#0078d7', width: 3 })
+  }),
+  selected: new ol.style.Style({
+    fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.1)' }),
+    stroke: new ol.style.Stroke({ color: '#ff0000', width: 3 }),
+    image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
+  }),
+  draw: new ol.style.Style({
+    fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
+    stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
+    image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
+  }),
+  default: new ol.style.Style({
+    stroke: new ol.style.Stroke({ color: '#000', width: 2 })
+  }),
+};   
+   
 // Shared vector source (features drawn on mapAerial)
 const vectorSource = new ol.source.Vector();
 const vectorLayer = new ol.layer.Vector({
   source: vectorSource,
-  style: new ol.style.Style({
-    fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
-    stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
-    image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
-  })
-});
+  style: (feature) => styles[feature.get('type')] || styles.default
+});   
 
+// Graph System for shared vector source
+// --- Graph ---
+const graph = {
+  nodes: {},   // { id: [x, y] }
+  edges: {},   // { id: { nodes: [startId, endId], featureId } }
+  nextNodeId: 1,
+  nextEdgeId: 1,
+};
+const SNAP_DIST = 10; // pixels
+
+function findNodeAt(coord) {
+  const pixel = mapAerial.getPixelFromCoordinate(coord);
+  for (const id in graph.nodes) {
+    const nPixel = mapAerial.getPixelFromCoordinate(graph.nodes[id]);
+    const dx = pixel[0] - nPixel[0];
+    const dy = pixel[1] - nPixel[1];
+    if (Math.sqrt(dx*dx + dy*dy) < SNAP_DIST) return parseInt(id);
+  }
+  return null;
+}
+function pointToSegmentDist(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const len2 = dx*dx + dy*dy;
+  if (len2 === 0) return Math.hypot(p[0]-a[0], p[1]-a[1]);
+  let t = ((p[0]-a[0])*dx + (p[1]-a[1])*dy) / len2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p[0] - (a[0]+t*dx), p[1] - (a[1]+t*dy));
+}   
+function addNode(coord) {
+  const id = graph.nextNodeId++;
+  graph.nodes[id] = coord;
+  // Draw it as a small circle
+  const f = new ol.Feature({ geometry: new ol.geom.Point(coord), type: 'node' });
+  f.setId('node_' + id);
+  vectorSource.addFeature(f);
+  return id;
+}
+
+function addEdge(startId, endId, coords) {
+  const id = graph.nextEdgeId++;
+  graph.edges[id] = { nodes: [startId, endId], featureId: 'edge_' + id };
+  const f = new ol.Feature({ geometry: new ol.geom.LineString(coords), type: 'edge' });
+  f.setId('edge_' + id);
+  vectorSource.addFeature(f);
+  return id;
+}
+
+function moveNode(nodeId, newCoord) {
+  graph.nodes[nodeId] = newCoord;
+  const nodeFeature = vectorSource.getFeatureById('node_' + nodeId);
+  if (nodeFeature) nodeFeature.getGeometry().setCoordinates(newCoord);
+
+  // Update connected edges
+  for (const eid in graph.edges) {
+    const edge = graph.edges[eid];
+    if (edge.nodes.includes(nodeId)) {
+      const f = vectorSource.getFeatureById(edge.featureId);
+      if (f) {
+        const coords = f.getGeometry().getCoordinates();
+        const idx = edge.nodes.indexOf(nodeId);
+        coords[idx] = newCoord;
+        f.getGeometry().setCoordinates(coords);
+      }
+    }
+  }
+
+  // Update connected polygons
+  vectorSource.forEachFeature(f => {
+    if (f.get('type') === 'polygon') {
+      const nodeIds = f.get('nodeIds');
+      const ring = f.getGeometry().getCoordinates()[0];
+      let changed = false;
+      for (let i = 0; i < nodeIds.length; i++) {
+        if (nodeIds[i] === nodeId) {
+          ring[i] = newCoord;
+          changed = true;
+        }
+      }
+      if (changed) f.getGeometry().setCoordinates([ring]);
+    }
+  });
+}   
 // Map Tools Open Layers
 
 // Map 1: OSM
@@ -167,17 +270,44 @@ function setDrawType(type) {
     drawInteraction = new ol.interaction.Draw({
       source: vectorSource,
       type: type,
-      style: new ol.style.Style({
-        fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
-        stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
-        image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
-      })
-    });
-    drawInteraction.on('drawend', () => {
+      style: styles.draw
+    })
+    drawInteraction.on('drawend', (e) => {
+      const type = e.feature.getGeometry().getType();
+
+      if (type === 'LineString') {
+        const coords = e.feature.getGeometry().getCoordinates();
+        const startId = findNodeAt(coords[0]) || addNode(coords[0]);
+        const endId = findNodeAt(coords[coords.length - 1]) || addNode(coords[coords.length - 1]);
+        // Remove the draw feature, add as edge
+        vectorSource.removeFeature(e.feature);
+        addEdge(startId, endId, coords);
+      } else if (type === 'Point') {
+        const coord = e.feature.getGeometry().getCoordinates();
+        const existing = findNodeAt(coord);
+        if (existing) {
+          // Already a node here, remove the duplicate
+          vectorSource.removeFeature(e.feature);
+        } else {
+          vectorSource.removeFeature(e.feature);
+          addNode(coord);
+        }
+      } else if (type === 'Polygon') {
+          const ring = e.feature.getGeometry().getCoordinates()[0];
+          const nodeIds = [];
+          for (let i = 0; i < ring.length; i++) {
+            nodeIds.push(findNodeAt(ring[i]) || addNode(ring[i]));
+        }
+  vectorSource.removeFeature(e.feature);
+  const f = new ol.Feature({ geometry: new ol.geom.Polygon([ring]), type: 'polygon', nodeIds });
+  f.setId('poly_' + (graph.nextEdgeId++));
+  vectorSource.addFeature(f);
+}   
+
       saveEdit();
       togglePanel(true);
       renderTags();
-    });
+    });   
     mapAerial.addInteraction(drawInteraction);
     currentDrawType = type;
   } else {
@@ -197,12 +327,23 @@ function toggleModify() {
     document.getElementById('btnModify').classList.remove('active');
   } else {
     if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
-    modifyInteraction = new ol.interaction.Modify({ features: new ol.Collection(vectorSource.getFeatures()) });
-    modifyInteraction.on('modifyend', () => { saveEdit(); });
+
+    // Only allow modifying node points, not edge vertices directly
+    const nodeFeatures = vectorSource.getFeatures().filter(f => f.get('type') === 'node');
+    modifyInteraction = new ol.interaction.Modify({
+      features: new ol.Collection(nodeFeatures),
+    });
+    modifyInteraction.on('modifyend', (e) => {
+      // Find which node was moved
+      const feature = e.features.item(0);
+      const nodeId = parseInt(feature.getId().replace('node_', ''));
+      moveNode(nodeId, feature.getGeometry().getCoordinates());
+      saveEdit();
+    });
     mapAerial.addInteraction(modifyInteraction);
     document.getElementById('btnModify').classList.add('active');
   }
-}
+}   
 
 function toggleSelect() {
   if (selectInteraction) {
@@ -211,16 +352,19 @@ function toggleSelect() {
     document.getElementById('btnSelect').classList.remove('active');
   } else {
     selectInteraction = new ol.interaction.Select({
-      style: new ol.style.Style({
-        fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.1)' }),
-        stroke: new ol.style.Stroke({ color: '#ff0000', width: 3 }),
-        image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
-      })
-    });
+      style: styles.selected
+    });   
     mapAerial.addInteraction(selectInteraction);
     document.getElementById('btnSelect').classList.add('active');
   }
 }
+// --- Case 2: Split ---
+
+const nodeId1 = addNode(point);  // end of first half
+const nodeId2 = addNode(point);  // start of second half (different node, same coordinate)
+
+graph.edges[id1] = { nodes: [edge.nodes[0], nodeId1], featureId: 'edge_' + id1 };
+graph.edges[id2] = { nodes: [nodeId2, edge.nodes[1]], featureId: 'edge_' + id2 };   
 
 // --- Load Saved Edits ---
 const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -243,9 +387,9 @@ function saveEdit() {
       const olCoords = geom.getCoordinates();
       geometry = { type: 'LineString', coordinates: olCoords.map(c => [c[0], c[1]]) };
     } else if (type === 'Polygon') {
-      const olCoords = geom.getCoordinates();
-      geometry = { type: 'Polygon', coordinates: [olCoords[0].map(c => [c[0], c[1]])] };
-    }
+        const olCoords = geom.getCoordinates();
+        geometry = { type: 'Polygon', coordinates: [olCoords[0].map(c => [c[0], c[1]])] };
+      }   
     const props = {};
     Object.keys(f.getProperties()).forEach(k => {
       if (k !== 'geometry' && typeof f.get(k) === 'string') props[k] = f.get(k);
@@ -356,6 +500,51 @@ function toggleOSM() {
 }   
 
 // --- Export ---
+// Export OSM
+function exportOSM() {
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+  xml += '<osm version="0.6" generator="nbr_map_maker">\n';
+
+  // Nodes
+  for (const id in graph.nodes) {
+    const [x, y] = graph.nodes[id];
+    const [lon, lat] = ol.proj.toLonLat([x, y]);
+    xml += `  <node id="${id}" lat="${lat}" lon="${lon}"/>\n`;
+  }
+
+  // Edges (ways)
+  for (const eid in graph.edges) {
+    const edge = graph.edges[eid];
+    xml += `  <way id="${eid}">\n`;
+    xml += `    <nd ref="${edge.nodes[0]}"/>\n`;
+    xml += `    <nd ref="${edge.nodes[1]}"/>\n`;
+    xml += `  </way>\n`;
+  }
+
+  // Polygons (ways, closed rings)
+  vectorSource.forEachFeature(f => {
+    if (f.get('type') === 'polygon') {
+      const nodeIds = f.get('nodeIds');
+      const fid = f.getId().replace('poly_', '');
+      xml += `  <way id="${10000 + parseInt(fid)}">\n`;
+      for (const nid of nodeIds) {
+        xml += `    <nd ref="${nid}"/>\n`;
+      }
+      // Close the ring (first node again)
+      xml += `    <nd ref="${nodeIds[0]}"/>\n`;
+      xml += `  </way>\n`;
+    }
+  });
+
+  xml += '</osm>';
+
+  const blob = new Blob([xml], { type: 'application/xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nbr_map.osm';
+  a.click();
+}   
+// Export GeoJSON
 function exportGeoJSON() {
   const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
   const geojson = { type: 'FeatureCollection', features: savedEdits };
