@@ -148,7 +148,7 @@ function toggleOSM() {
 let toolbarAutohide;
 const toolbar = document.getElementById('toolbar');
 
-document.addEventListener('mousemove', (e) => {
+document.addEventListener('pointerdown', (e) => {
   if (e.clientY < 60) {
     toolbar.style.display = 'flex';
     clearTimeout(toolbarAutohide);
