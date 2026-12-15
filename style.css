@@ -50,6 +50,7 @@ input {
 }
 .contextmenu {
   max-width: 21ch;
+  padding: 0 calc(1/2*1ch);
   overflow-wrap: break-word;
   background: color-mix(in srgb, var(--color_2)
               calc(33/55*100%), transparent);
