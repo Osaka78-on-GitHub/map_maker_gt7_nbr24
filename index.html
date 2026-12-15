@@ -87,11 +87,9 @@ const mapOSM = new ol.Map({
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
 // OSM Search
-// in your <script type="module"> block
-
 const searchInput = document.createElement('input');
 searchInput.placeholder = 'search…';
-toolbar.appendChild(searchInput);
+document.getElementById('mapOSM').appendChild(searchInput);
 
 searchInput.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || !searchInput.value.trim()) return;
@@ -101,9 +99,7 @@ searchInput.addEventListener('keydown', (e) => {
     .then(results => {
       if (!results.length) return;
       const [lon, lat] = results[0].boundingbox[1].split(',').map(Number);
-      const center = ol.proj.fromLonLat([lon, lat]);
-      mapOSM.getView().setCenter(center);
-      mapOSM.getView().setZoom(15);
+      mapOSM.getView().setCenter(ol.proj.fromLonLat([lon, lat]));
     });
 });   
 // Map 2: WMS aerial
