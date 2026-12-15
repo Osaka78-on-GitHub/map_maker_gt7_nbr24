@@ -37,16 +37,6 @@ body {
   justify-content: center;
   gap: 0 1ch;
 }
-
-#panel {
-  display: none;
-  position: absolute;
-  top: 0;
-  right: 0;
-  max-height: 100vh;
-  overflow-y: auto;
-  z-index: 1001;
-}
 #toolbar button {
   padding: 0 calc(1/2*1ch);
 }
@@ -56,35 +46,23 @@ body {
 <div id="mapOSM"></div>
 <div id="mapAerial"></div>
 <div id="toolbar">
-<button onclick="toggleOSM()">OSM</button>
+  <button onclick="toggleOSM()">OSM</button>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/ol@v10.11.0/dist/ol.js"></script>
+
 <script>
-// --- Setup ---
 const params = new URLSearchParams(window.location.search);
-
-
 const center = ol.proj.fromLonLat([6.94309, 50.33323]);
 const zoom = 15;
-const STORAGE_KEY = 'nbr_map_data';
-
-
-
-// Base Map Open Layers
 
 // Map 1: OSM
-const attributionOSM = new ol.control.Attribution({
-  collapsible: false,
-});
+const attributionOSM = new ol.control.Attribution({ collapsible: false });
 const mapOSM = new ol.Map({
   target: 'mapOSM',
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
-    new ol.layer.Tile({ source: new ol.source.OSM({ 
-      maxZoom: 24,
-      }) 
-    }),
-    vectorLayer
+    new ol.layer.Tile({ source: new ol.source.OSM({ maxZoom: 24 }) })
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
@@ -106,11 +84,11 @@ const mapAerial = new ol.Map({
         crossOrigin: 'anonymous',
         maxZoom: 24,
       })
-    }),
-    vectorLayer
+    })
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
+
 // --- Sync ---
 let mapLOCK = false;
 function mapSYNC(from, to) {
@@ -121,11 +99,9 @@ function mapSYNC(from, to) {
   to.getView().setCenter(view.getCenter());
   to.getView().setZoom(view.getZoom());
   mapLOCK = false;
-}   
+}
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
-
-
 
 // --- OSM toggle ---
 function toggleOSM() {
@@ -144,23 +120,8 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}   
+}
 
-
-// --- autohide toolbar
-let toolbarAutohide;
-const toolbar = document.getElementById('toolbar');
-
-document.addEventListener('mousemove', (e) => {
-  if (e.clientY > window.innerHeight - 60) {
-    toolbar.style.display = 'flex';
-    clearTimeout(toolbarAutohide);
-    toolbarAutohide = setTimeout(() => {
-      toolbar.style.display = 'none';
-    }, 8000);
-  }
-});      
-// --- context menu wip---
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
@@ -175,7 +136,7 @@ mapAerial.on('contextmenu', async (e) => {
   elevationOverlay.getElement().innerHTML = '<div>Loading…</div>';
 
   const sources = [
-    { label: 'Open-Meteo: DEM90',    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
+    { label: 'Open-Meteo: DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
   ];
 
   const results = await Promise.allSettled(
@@ -189,8 +150,21 @@ mapAerial.on('contextmenu', async (e) => {
   ).join('<br>');
 
   elevationOverlay.getElement().innerHTML = `<div>${lines}</div>`;
-
   setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
+});
+
+// --- Autohide toolbar ---
+let toolbarAutohide;
+const toolbar = document.getElementById('toolbar');
+
+document.addEventListener('mousemove', (e) => {
+  if (e.clientY > window.innerHeight - 60) {
+    toolbar.style.display = 'flex';
+    clearTimeout(toolbarAutohide);
+    toolbarAutohide = setTimeout(() => {
+      toolbar.style.display = 'none';
+    }, 8000);
+  }
 });
 </script>
 
