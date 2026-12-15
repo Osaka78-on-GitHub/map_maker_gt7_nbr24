@@ -2,7 +2,7 @@ export function contextmenu(map) {
   const overlay = new ol.Overlay({
     element: document.createElement('div'),
   });
-  overlay.getElement().classList.add('ctx-menu');
+  overlay.getElement().classList.add('contextmenu');
   map.addOverlay(overlay);
 
   let pendingCoord = null;
