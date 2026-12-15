@@ -129,21 +129,7 @@ function mapSYNC(from, to) {
 }   
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
-// --- save map position ---
-const saveMapPos = JSON.parse(localStorage.getItem(STORAGE_KEY));
-if (saveMapPos) {
-  mapAerial.getView().setCenter(saveMapPos.center);
-  mapAerial.getView().setZoom(saveMapPos.zoom);
-}
 
-// save map position on every move:
-mapAerial.on('moveend', () => {
-  const v = mapAerial.getView();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    center: v.getCenter(),
-    zoom: v.getZoom(),
-  }));
-});   
 
 
 // --- OSM toggle ---
