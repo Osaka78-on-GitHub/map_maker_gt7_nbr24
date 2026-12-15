@@ -60,7 +60,7 @@ body {
 </div>
 <script src="https://cdn.jsdelivr.net/npm/ol@v10.11.0/dist/ol.js"></script>
 <script type="module">
-import { contextmenu } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/x.js';
+import 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/x.js';
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
 const center = ol.proj.fromLonLat([6.94309, 50.33323]);
@@ -108,6 +108,11 @@ const mapAerial = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
+
+//contextmenu
+window.mapAerial = mapAerial;
+
+
 // --- Sync ---
 let mapLOCK = false;
 function mapSYNC(from, to) {
@@ -158,7 +163,7 @@ document.addEventListener('pointerdown', (e) => {
   }
 }, { capture: true });
 
-contextmenu(mapAerial);
+
 
 </script>
 
