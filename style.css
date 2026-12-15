@@ -51,6 +51,7 @@ input {
 .contextmenu {
   max-width: 21ch;
   overflow-wrap: break-word;
+  background: var(--color_2);
 }
 .contextmenu li:hover {
   background: var(--color_3);
