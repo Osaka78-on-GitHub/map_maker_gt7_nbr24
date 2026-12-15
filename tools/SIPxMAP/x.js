@@ -3,7 +3,6 @@ export function contextmenu(map) {
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
-  autoPan: true
 });
 map.addOverlay(elevationOverlay);
 
