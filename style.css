@@ -53,7 +53,7 @@ input {
   overflow-wrap: break-word;
 }
 .contextmenu li:hover {
-  background: var(--color_3)
+  background: var(--color_3);
 }
 .contextmenu ul {
   margin: 0;
