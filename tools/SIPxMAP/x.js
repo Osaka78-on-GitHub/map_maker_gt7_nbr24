@@ -1,13 +1,13 @@
 // --- context menu wip---
-
+export function setupContextMenu(map) {
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
   autoPan: true
 });
-mapAerial.addOverlay(elevationOverlay);
+map.addOverlay(elevationOverlay);
 
-mapAerial.on('contextmenu', async (e) => {
+map.on('contextmenu', async (e) => {
   const eCoord = e.coordinate;
   const [lng, lat] = ol.proj.toLonLat(eCoord);
   elevationOverlay.setPosition(eCoord);
@@ -31,3 +31,4 @@ mapAerial.on('contextmenu', async (e) => {
 
   setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
 });
+}
