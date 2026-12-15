@@ -4,6 +4,7 @@
   <title>Map Maker GT7 NBR24</title>
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.11.0/ol.css">
+
   <link rel="stylesheet" href="https://osaka78-on-github.github.io/map_maker_gt7_nbr24/style.css">
   <link rel="icon" href="/map_maker_gt7_nbr24/favicon.ico">
   <style>
@@ -58,9 +59,10 @@ body {
   <button id="btnPoint" onclick="setDrawType('Point')">Point</button>
   <button id="btnLine" onclick="setDrawType('LineString')">Line</button>
   <button id="btnPoly" onclick="setDrawType('Polygon')">Polygon</button>
+  <button id="btnModify" onclick="toggleModify()">Modify</button>
+  <button id="btnSelect" onclick="toggleSelect()">Select</button>
   <button onclick="toggleOSM()">OSM</button>
-  <button onclick="exportGeoJSON()">Export GeoJSON</button>
-  <button onclick="exportOSM()">Export OSM</button>
+  <button onclick="exportGeoJSON()">Save Edits</button>
   <button onclick="togglePanel()">Tags</button>
 </div>
 
@@ -70,111 +72,47 @@ body {
 
 <script src="https://cdn.jsdelivr.net/npm/ol@v10.11.0/dist/ol.js"></script>
 
+
 <script>
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
+
+
 const center = ol.proj.fromLonLat([6.94309, 50.33323]);
 const zoom = 15;
 const STORAGE_KEY = 'nbr_map_data';
 
-// Styles LUT
-const styles = {
-  node: new ol.style.Style({
-    image: new ol.style.Circle({ radius: 5, fill: new ol.style.Fill({ color: '#ff0000' }), stroke: new ol.style.Stroke({ color: '#fff', width: 1 }) })
-  }),
-  edge: new ol.style.Style({
-    stroke: new ol.style.Stroke({ color: '#0078d7', width: 3 })
-  }),
-  selected: new ol.style.Style({
-    fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.1)' }),
-    stroke: new ol.style.Stroke({ color: '#ff0000', width: 3 }),
-    image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
-  }),
-  draw: new ol.style.Style({
-    fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
-    stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
-    image: new ol.style.Circle({ radius: 5, fill: new ol.style.Fill({ color: '#0078d7' }) })
-  }),
-  default: new ol.style.Style({
-    stroke: new ol.style.Stroke({ color: '#000', width: 2 })
-  }),
-  targeted: new ol.style.Style({
-    image: new ol.style.Circle({ radius: 13, fill: new ol.style.Fill({ color: '#ffff00' }), stroke: new ol.style.Stroke({ color: '#000', width: 1 }) })
-  }),
-};
-
-// Shared vector source
+// Shared vector source (features drawn on mapAerial)
 const vectorSource = new ol.source.Vector();
 const vectorLayer = new ol.layer.Vector({
   source: vectorSource,
-  style: (feature) => styles[feature.get('type')] || styles.default
+  style: new ol.style.Style({
+    fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
+    stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
+    image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
+  })
 });
 
-// Graph
-const graph = {
-  nodes: {},
-  edges: {},
-  nextNodeId: 1,
-  nextEdgeId: 1,
-};
+// Map Tools Open Layers
 
-function addNode(coord) {
-  const id = graph.nextNodeId++;
-  graph.nodes[id] = coord;
-  const f = new ol.Feature({ geometry: new ol.geom.Point(coord), type: 'node' });
-  f.setId('node_' + id);
-  vectorSource.addFeature(f);
-  return id;
-}
-
-function addEdge(nodeIds) {
-  const id = graph.nextEdgeId++;
-  graph.edges[id] = { nodes: nodeIds, featureId: 'edge_' + id };
-  const f = new ol.Feature({ geometry: deriveEdgeGeometry(nodeIds), type: 'edge' });
-  f.setId('edge_' + id);
-  vectorSource.addFeature(f);
-  return id;
-}
-
-function deriveEdgeGeometry(nodeIds) {
-  const coords = nodeIds.map(id => graph.nodes[id]);
-  return new ol.geom.LineString(coords);
-}
-
-function moveNode(nodeId, newCoord) {
-  graph.nodes[nodeId] = newCoord;
-  const nodeFeature = vectorSource.getFeatureById('node_' + nodeId);
-  if (nodeFeature) nodeFeature.getGeometry().setCoordinates(newCoord);
-
-  for (const eid in graph.edges) {
-    if (graph.edges[eid].nodes.includes(nodeId)) {
-      const f = vectorSource.getFeatureById(graph.edges[eid].featureId);
-      if (f) f.getGeometry().setCoordinates(deriveEdgeGeometry(graph.edges[eid].nodes));
-    }
-  }
-
-  vectorSource.forEachFeature(f => {
-    if (f.get('type') === 'polygon') {
-      const nodeIds = f.get('nodeIds');
-      if (nodeIds && nodeIds.includes(nodeId)) {
-        f.getGeometry().setCoordinates([deriveEdgeGeometry(nodeIds)]);
-      }
-    }
-  });
-}
-
-// Maps
-const attributionOSM = new ol.control.Attribution({ collapsible: false });
+// Map 1: OSM
+const attributionOSM = new ol.control.Attribution({
+  collapsible: false,
+});
 const mapOSM = new ol.Map({
   target: 'mapOSM',
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
-    new ol.layer.Tile({ source: new ol.source.OSM({ maxZoom: 24 }) }),
+    new ol.layer.Tile({ source: new ol.source.OSM({ 
+      maxZoom: 24,
+      }) 
+    }),
     vectorLayer
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
 
+// Map 2: WMS aerial
 const attributionNBR = new ol.control.Attribution({
   collapsible: false,
   attributions: '© RLP DOP20, dl-de/by-2-0.'
@@ -196,8 +134,7 @@ const mapAerial = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
-
-// Sync
+// --- Sync ---
 let mapLOCK = false;
 function mapSYNC(from, to) {
   if (mapLOCK) return;
@@ -207,134 +144,35 @@ function mapSYNC(from, to) {
   to.getView().setCenter(view.getCenter());
   to.getView().setZoom(view.getZoom());
   mapLOCK = false;
-}
+}   
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
 
-// --- Modify: always active unless drawing ---
-const modifyFeatures = new ol.Collection();
-const modifyInteraction = new ol.interaction.Modify({
-  features: modifyFeatures,
-});
-
-modifyInteraction.on('modifyend', (e) => {
-  const feature = e.features.item(0);
-  const id = feature.getId();
-
-  if (id.startsWith('node_')) {
-    const nodeId = parseInt(id.replace('node_', ''));
-    moveNode(nodeId, feature.getGeometry().getCoordinates());
-  } else if (id.startsWith('edge_')) {
-    const edgeId = parseInt(id.replace('edge_', ''));
-    const edge = graph.edges[edgeId];
-    if (edge) {
-      const coords = feature.getGeometry().getCoordinates();
-      // Each vertex in the edge geometry corresponds to a node in edge.nodes
-      // If a vertex moved, call moveNode to update the node and all connected edges
-      for (let i = 0; i < edge.nodes.length; i++) {
-        if (i >= coords.length) break;
-        const nodeId = edge.nodes[i];
-        const nodeCoord = graph.nodes[nodeId];
-        const vertexCoord = coords[i];
-        if (nodeCoord[0] !== vertexCoord[0] || nodeCoord[1] !== vertexCoord[1]) {
-          moveNode(nodeId, vertexCoord);
-        }
-      }
-    }
-  }
-
-  saveEdit();
-});
-
-mapAerial.addInteraction(modifyInteraction);
-
-// Add both nodes and edges to the modify collection
-vectorSource.on('addfeature', (e) => {
-  if (e.feature.get('type') === 'node' || e.feature.get('type') === 'edge') {
-    modifyFeatures.push(e.feature);
-  }
-});
-
-// Target node (hover highlight)
-let targetedNode = null;
-let targetedFeature = null;
-let targetedNodeAtStart = null;
-
-mapAerial.on('pointermove', (e) => {
-  if (targetedFeature) {
-    targetedFeature.setStyle(styles.node);
-    targetedFeature = null;
-    targetedNode = null;
-  }
-  const pixel = [e.pixel[0], e.pixel[1]];
-  for (const id in graph.nodes) {
-    const nPixel = mapAerial.getPixelFromCoordinate(graph.nodes[id]);
-    const dx = pixel[0] - nPixel[0];
-    const dy = pixel[1] - nPixel[1];
-    if (Math.sqrt(dx*dx + dy*dy) < 6) {
-      const f = vectorSource.getFeatureById('node_' + id);
-      if (f) {
-        f.setStyle(styles.targeted);
-        targetedFeature = f;
-        targetedNode = parseInt(id);
-      }
-      break;
-    }
-  }
-});
-
-// Draw
+// --- Draw / Modify / Select interactions ---
 let drawInteraction = null;
+let modifyInteraction = null;
+let selectInteraction = null;
 let currentDrawType = null;
 
 function setDrawType(type) {
   document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
+
+  // Remove any active draw/modify/select
   if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
+  if (modifyInteraction) { mapAerial.removeInteraction(modifyInteraction); modifyInteraction = null; }
+  if (selectInteraction) { mapAerial.removeInteraction(selectInteraction); selectInteraction = null; }
 
   if (type && type !== currentDrawType) {
-    mapAerial.removeInteraction(modifyInteraction);
-
     drawInteraction = new ol.interaction.Draw({
+      source: vectorSource,
       type: type,
-      style: styles.draw
+      style: new ol.style.Style({
+        fill: new ol.style.Fill({ color: 'rgba(0,120,215,0.2)' }),
+        stroke: new ol.style.Stroke({ color: '#0078d7', width: 2 }),
+        image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: '#0078d7' }) })
+      })
     });
-    drawInteraction.on('drawstart', () => {
-      targetedNodeAtStart = targetedNode;
-    });
-    drawInteraction.on('drawend', (e) => {
-      const geomType = e.feature.getGeometry().getType();
-
-      if (geomType === 'LineString') {
-        const coords = e.feature.getGeometry().getCoordinates();
-        const nodeIds = [];
-        for (let i = 0; i < coords.length; i++) {
-          let nid = null;
-          const pixel = mapAerial.getPixelFromCoordinate(coords[i]);
-          for (const id in graph.nodes) {
-            const nPixel = mapAerial.getPixelFromCoordinate(graph.nodes[id]);
-            const dx = pixel[0] - nPixel[0];
-            const dy = pixel[1] - nPixel[1];
-            if (Math.sqrt(dx*dx + dy*dy) < 6) { nid = parseInt(id); break; }
-          }
-          if (!nid) nid = addNode(coords[i]);
-          nodeIds.push(nid);
-        }
-        addEdge(nodeIds);
-      } else if (geomType === 'Point') {
-        const coord = e.feature.getGeometry().getCoordinates();
-        if (!targetedNode) addNode(coord);
-      } else if (geomType === 'Polygon') {
-        const ring = e.feature.getGeometry().getCoordinates()[0];
-        const nodeIds = [];
-        for (let i = 0; i < ring.length; i++) {
-          nodeIds.push(addNode(ring[i]));
-        }
-        const f = new ol.Feature({ geometry: new ol.geom.Polygon([ring]), type: 'polygon', nodeIds });
-        f.setId('poly_' + (graph.nextEdgeId++));
-        vectorSource.addFeature(f);
-      }
-
-      mapAerial.addInteraction(modifyInteraction);
+    drawInteraction.on('drawend', () => {
       saveEdit();
       togglePanel(true);
       renderTags();
@@ -343,16 +181,47 @@ function setDrawType(type) {
     currentDrawType = type;
   } else {
     currentDrawType = null;
-    mapAerial.addInteraction(modifyInteraction);
   }
 
   const btnMap = { Point: 'btnPoint', LineString: 'btnLine', Polygon: 'btnPoly' };
   if (currentDrawType && btnMap[currentDrawType]) {
     document.getElementById(btnMap[currentDrawType]).classList.add('active');
   }
+}   
+
+function toggleModify() {
+  if (modifyInteraction) {
+    mapAerial.removeInteraction(modifyInteraction);
+    modifyInteraction = null;
+    document.getElementById('btnModify').classList.remove('active');
+  } else {
+    if (drawInteraction) { mapAerial.removeInteraction(drawInteraction); drawInteraction = null; }
+    modifyInteraction = new ol.interaction.Modify({ features: new ol.Collection(vectorSource.getFeatures()) });
+    modifyInteraction.on('modifyend', () => { saveEdit(); });
+    mapAerial.addInteraction(modifyInteraction);
+    document.getElementById('btnModify').classList.add('active');
+  }
 }
 
-// Load
+function toggleSelect() {
+  if (selectInteraction) {
+    mapAerial.removeInteraction(selectInteraction);
+    selectInteraction = null;
+    document.getElementById('btnSelect').classList.remove('active');
+  } else {
+    selectInteraction = new ol.interaction.Select({
+      style: new ol.style.Style({
+        fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.1)' }),
+        stroke: new ol.style.Stroke({ color: '#ff0000', width: 3 }),
+        image: new ol.style.Circle({ radius: 8, fill: new ol.style.Fill({ color: '#ff0000' }) })
+      })
+    });
+    mapAerial.addInteraction(selectInteraction);
+    document.getElementById('btnSelect').classList.add('active');
+  }
+}
+
+// --- Load Saved Edits ---
 const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 const geojsonFormat = new ol.format.GeoJSON();
 if (savedEdits.length > 0) {
@@ -360,18 +229,21 @@ if (savedEdits.length > 0) {
   vectorSource.addFeatures(features);
 }
 
-// Save
+// --- Save ---
 function saveEdit() {
   const features = vectorSource.getFeatures().map(f => {
     const geom = f.getGeometry();
     const type = geom.getType();
     let geometry;
     if (type === 'Point') {
-      geometry = { type: 'Point', coordinates: [geom.getCoordinates()[0], geom.getCoordinates()[1]] };
+      const olCoords = geom.getCoordinates();
+      geometry = { type: 'Point', coordinates: [olCoords[0], olCoords[1]] };
     } else if (type === 'LineString') {
-      geometry = { type: 'LineString', coordinates: geom.getCoordinates().map(c => [c[0], c[1]]) };
+      const olCoords = geom.getCoordinates();
+      geometry = { type: 'LineString', coordinates: olCoords.map(c => [c[0], c[1]]) };
     } else if (type === 'Polygon') {
-      geometry = { type: 'Polygon', coordinates: [geom.getCoordinates()[0].map(c => [c[0], c[1]])] };
+      const olCoords = geom.getCoordinates();
+      geometry = { type: 'Polygon', coordinates: [olCoords[0].map(c => [c[0], c[1]])] };
     }
     const props = {};
     Object.keys(f.getProperties()).forEach(k => {
@@ -381,8 +253,8 @@ function saveEdit() {
   });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(features));
 }
-
-// Tags
+// TAGS START
+// --- Tag panel ---
 document.getElementById('tagList').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     const i = parseInt(e.target.dataset.i);
@@ -395,7 +267,8 @@ function togglePanel(forceShow) {
   if (forceShow) {
     p.style.display = 'flex';
   } else {
-    p.style.display = getComputedStyle(p).display !== 'none' ? 'none' : 'flex';
+    const visible = getComputedStyle(p).display !== 'none';
+    p.style.display = visible ? 'none' : 'flex';
   }
   if (getComputedStyle(p).display !== 'none') renderTags();
 }
@@ -404,15 +277,18 @@ function renderTags() {
   const features = vectorSource.getFeatures();
   const list = document.getElementById('tagList');
   list.innerHTML = '';
-  if (features.length === 0) { list.innerHTML = '<em>No edits yet.</em>'; return; }
+  if (features.length === 0) {
+    list.innerHTML = '<em>No edits yet.</em>';
+    return;
+  }
   features.forEach((feature, i) => {
     const geom = feature.getGeometry();
     const typeLabel = geom.getType();
     const div = document.createElement('div');
-    div.dataset.featureIndex = i;
+    div.dataset.featureIndex = i;  // ← key change
     const props = {};
     Object.keys(feature.getProperties()).forEach(k => {
-      if (k !== 'geometry' && typeof f_get(feature, k) === 'string') props[k] = feature.get(k);
+      if (k !== 'geometry' && typeof feature.get(k) === 'string') props[k] = feature.get(k);
     });
     let html = `<strong>${i + 1}. ${typeLabel}</strong> <button onclick="deleteFeature(${i})" style="float:right;">✕</button><br>`;
     Object.entries(props).forEach(([k, v]) => {
@@ -422,17 +298,14 @@ function renderTags() {
     div.innerHTML = html;
     list.appendChild(div);
   });
-}
-
-function f_get(feature, k) { return feature.get(k); }
-
+}   
 function addTagRow(i) {
   const div = document.querySelector(`#tagList > [data-feature-index="${i}"]`);
   const row = document.createElement('div');
   row.style.cssText = 'display:flex;gap:1em;margin:0;';
   row.innerHTML = `<input placeholder="key=value" style="width:100%;" data-i="${i}" data-tag="">`;
   div.insertBefore(row, div.querySelector('button[onclick*="addTagRow"]'));
-}
+}   
 
 function saveTags(i) {
   const features = vectorSource.getFeatures();
@@ -451,7 +324,7 @@ function saveTags(i) {
   });
   saveEdit();
   renderTags();
-}
+}   
 
 function deleteFeature(i) {
   const features = vectorSource.getFeatures();
@@ -460,9 +333,9 @@ function deleteFeature(i) {
     saveEdit();
     renderTags();
   }
-}
-
-// OSM toggle
+}   
+// TAGS END
+// --- OSM toggle ---
 function toggleOSM() {
   const mOSM = document.getElementById('mapOSM');
   const visible = getComputedStyle(mOSM).display !== 'none';
@@ -479,50 +352,9 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}
+}   
 
-// Export OSM
-function exportOSM() {
-  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-  xml += '<osm version="0.6" generator="nbr_map_maker">\n';
-
-  for (const id in graph.nodes) {
-    const [x, y] = graph.nodes[id];
-    const [lon, lat] = ol.proj.toLonLat([x, y]);
-    xml += `  <node id="${id}" lat="${lat}" lon="${lon}"/>\n`;
-  }
-
-  for (const eid in graph.edges) {
-    const edge = graph.edges[eid];
-    xml += `  <way id="${eid}">\n`;
-    for (const nid of edge.nodes) {
-      xml += `    <nd ref="${nid}"/>\n`;
-    }
-    xml += `  </way>\n`;
-  }
-
-  vectorSource.forEachFeature(f => {
-    if (f.get('type') === 'polygon') {
-      const nodeIds = f.get('nodeIds');
-      const fid = f.getId().replace('poly_', '');
-      xml += `  <way id="${10000 + parseInt(fid)}">\n`;
-      for (const nid of nodeIds) {
-        xml += `    <nd ref="${nid}"/>\n`;
-      }
-      xml += `    <nd ref="${nodeIds[0]}"/>\n`;
-      xml += `  </way>\n`;
-    }
-  });
-
-  xml += '</osm>';
-  const blob = new Blob([xml], { type: 'application/xml' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'nbr_map.osm';
-  a.click();
-}
-
-// Export GeoJSON
+// --- Export ---
 function exportGeoJSON() {
   const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
   const geojson = { type: 'FeatureCollection', features: savedEdits };
@@ -531,21 +363,26 @@ function exportGeoJSON() {
   a.href = URL.createObjectURL(blob);
   a.download = 'nbr_map.geojson';
   a.click();
-}
-
-// Autohide toolbar
+}   
+// --- autohide toolbar
 let toolbarAutohide;
 const toolbar = document.getElementById('toolbar');
+
 document.addEventListener('mousemove', (e) => {
   if (e.clientY > window.innerHeight - 60) {
     toolbar.style.display = 'flex';
     clearTimeout(toolbarAutohide);
-    toolbarAutohide = setTimeout(() => { toolbar.style.display = 'none'; }, 8000);
+    toolbarAutohide = setTimeout(() => {
+      toolbar.style.display = 'none';
+    }, 8000);
   }
+});      
+// --- context menu wip---
+// --- Elevation on right-click ---
+const elevationOverlay = new ol.Overlay({
+  element: document.createElement('div'),
+  autoPan: true
 });
-
-// Elevation
-const elevationOverlay = new ol.Overlay({ element: document.createElement('div'), autoPan: true });
 mapAerial.addOverlay(elevationOverlay);
 
 mapAerial.on('contextmenu', async (e) => {
@@ -553,16 +390,26 @@ mapAerial.on('contextmenu', async (e) => {
   const [lng, lat] = ol.proj.toLonLat(eCoord);
   elevationOverlay.setPosition(eCoord);
   elevationOverlay.getElement().innerHTML = '<div>Loading…</div>';
+
   const sources = [
-    { label: 'Open-Meteo: DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
+    { label: 'Open-Meteo: DEM90',    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
   ];
-  const results = await Promise.allSettled(sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse)));
+
+  const results = await Promise.allSettled(
+    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
+  );
+
   const lines = results.map((r, i) =>
-    r.status === 'fulfilled' ? `⛰️ ${r.value.toFixed(1)} m — ${sources[i].label}` : `? ${sources[i].label}`
+    r.status === 'fulfilled'
+      ? `⛰️ ${r.value.toFixed(1)} m — ${sources[i].label}`
+      : `? ${sources[i].label}`
   ).join('<br>');
+
   elevationOverlay.getElement().innerHTML = `<div>${lines}</div>`;
+
   setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
 });
 </script>
+
 </body>
 </html>   
