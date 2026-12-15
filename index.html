@@ -258,15 +258,19 @@ const modifyInteraction = new ol.interaction.Modify({
 });
 modifyInteraction.on('modifyend', (e) => {
   const feature = e.features.item(0);
-  const nodeId = parseInt(feature.getId().replace('node_', ''));
-  moveNode(nodeId, feature.getGeometry().getCoordinates());
+  const id = feature.getId();
+  if (id.startsWith('node_')) {
+    const nodeId = parseInt(id.replace('node_', ''));
+    moveNode(nodeId, feature.getGeometry().getCoordinates());
+  }
+  // For edges: Modify already updated the geometry in place, just save
   saveEdit();
-});
+});   
 mapAerial.addInteraction(modifyInteraction);
 
 // Auto-add new nodes to the modify collection
 vectorSource.on('addfeature', (e) => {
-  if (e.feature.get('type') === 'node') {
+  if (e.feature.get('type') === 'node' || e.feature.get('type') === 'edge') {
     modifyFeatures.push(e.feature);
   }
 });   
