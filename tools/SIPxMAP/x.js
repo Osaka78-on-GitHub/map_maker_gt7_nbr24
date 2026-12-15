@@ -6,6 +6,15 @@ export function contextmenu(map) {
   map.addOverlay(overlay);
 
   let pendingCoord = null;
+  let dismissTimer;
+
+  overlay.getElement().addEventListener('mouseenter', () => {
+    clearTimeout(dismissTimer);
+  });
+
+  overlay.getElement().addEventListener('mouseleave', () => {
+    dismissTimer = setTimeout(() => { overlay.setPosition(undefined); }, 5000);
+  });
 
   map.on('contextmenu', (e) => {
     e.preventDefault();
@@ -40,7 +49,7 @@ export function contextmenu(map) {
 
     overlay.getElement().innerHTML = `<div>${lines}</div>`;
     pendingCoord = null;
-    setTimeout(() => { overlay.setPosition(undefined); }, 5000);
+    dismissTimer = setTimeout(() => { overlay.setPosition(undefined); }, 5000);
   });
 
   map.on('click', () => {
