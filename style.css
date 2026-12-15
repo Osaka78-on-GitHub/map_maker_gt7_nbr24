@@ -1,24 +1,24 @@
 :root {
-    font-family: "Ubuntu Mono", monospace;
-/*    font-size: clamp(13px, 3vh 34px);  */
-    font-size: 21px;
-	line-height: 1;
-	--color_f34: rgb(34,34,34);
-	--color_f55: rgb(55,55,55);
-	--color_f89: rgb(89,89,89);
-	--color_f233: rgb(233,233,233);
+  font-family: "Ubuntu Mono", monospace;
+/*  font-size: clamp(13px, 3vh 34px);  */
+  font-size: 21px;
+  line-height: 1;
+  --color_f34: rgb(34,34,34);
+  --color_f55: rgb(55,55,55);
+  --color_f89: rgb(89,89,89);
+  --color_f233: rgb(233,233,233);
 }
 :root body {
-    --color_min: rgb(0,0,0);
-    --color_1: var(--color_f34);
-    --color_2: var(--color_f55);
-    --color_3: var(--color_f89);
-    --color_max: var(--color_f233);
+  --color_min: rgb(0,0,0);
+  --color_1: var(--color_f34);
+  --color_2: var(--color_f55);
+  --color_3: var(--color_f89);
+  --color_max: var(--color_f233);
 }
 body {
-    background: var(--color_min);
-    color: var(--color_max);    
-    display: flex;
+  background: var(--color_min);
+  color: var(--color_max);  
+  display: flex;
 }
 button {
   background: var(--color_3);
@@ -33,26 +33,30 @@ button.active {
   background: var(--color_2);
 }
 #panel {
-	background: var(--color_min);
-	display: flex;
-	flex-direction: column;
-	min-width: 21ch;
-	width: calc(13/55*100%);
+  background: var(--color_min);
+  display: flex;
+  flex-direction: column;
+  min-width: 21ch;
+  width: calc(13/55*100%);
 }
 input {
-	background: var(--color_1);
-	border: none;
-	color: inherit;
-	font: inherit;
-	height: 1em;
-	outline: none;
-	width: 100%;
+  background: var(--color_1);
+  border: none;
+  color: inherit;
+  font: inherit;
+  height: 1em;
+  outline: none;
+  width: 100%;
+}
+.contextmenu {
+  max-width: 200px;
+  overflow-wrap: break-word;
 }
 log {
-	display: flex;
-	flex: 1;
-	flex-direction: column-reverse;
-	min-height: 1em;
-	overflow-wrap: anywhere;
-	overflow-y: auto;
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 1em;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
 }
