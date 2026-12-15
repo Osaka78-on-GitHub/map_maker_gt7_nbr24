@@ -62,8 +62,7 @@ export function contextmenu(map) {
   });
 
   map.on('click', () => {
-    if (pendingCoord) {
-      if (pendingCoord) scheduleDismiss(3000); 
+    if (overlay.getPosition()) scheduleDismiss(3000);
     }
   });
 }   
