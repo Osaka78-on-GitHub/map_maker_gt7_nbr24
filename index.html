@@ -291,7 +291,7 @@ vectorSource.on('addfeature', (e) => {
   if (e.feature.get('type') === 'node' || e.feature.get('type') === 'edge') {
     modifyFeatures.push(e.feature);
   }
-});   
+});    
 let drawInteraction = null;
 let currentDrawType = null;   
 function setDrawType(type) {
@@ -365,12 +365,7 @@ function setDrawType(type) {
     document.getElementById(btnMap[currentDrawType]).classList.add('active');
   }
 }   
-// listener for nodes
-vectorSource.on('addfeature', (e) => {
-  if (e.feature.get('type') === 'node') {
-    modifyFeatures.push(e.feature);
-  }
-});
+
 
 // --- Load Saved Edits ---
 const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
