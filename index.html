@@ -83,7 +83,6 @@ const mapOSM = new ol.Map({
       maxZoom: 24,
       }) 
     }),
-    vectorLayer
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
@@ -106,7 +105,6 @@ const mapAerial = new ol.Map({
         maxZoom: 24,
       })
     }),
-    vectorLayer
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
