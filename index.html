@@ -288,10 +288,10 @@ mapAerial.on('pointermove', (e) => {
 });   
 // Auto-add new nodes to the modify collection
 vectorSource.on('addfeature', (e) => {
-  if (e.feature.get('type') === 'node' || e.feature.get('type') === 'edge') {
+  if (e.feature.get('type') === 'node') {
     modifyFeatures.push(e.feature);
   }
-});    
+});      
 let drawInteraction = null;
 let currentDrawType = null;   
 function setDrawType(type) {
