@@ -1,5 +1,5 @@
 // --- context menu wip---
-export function contextmenu(map) {
+
 // --- Elevation on right-click ---
 const elevationOverlay = new ol.Overlay({
   element: document.createElement('div'),
@@ -31,4 +31,3 @@ mapAerial.on('contextmenu', async (e) => {
 
   setTimeout(() => { elevationOverlay.setPosition(undefined); }, 5000);
 });
-}
