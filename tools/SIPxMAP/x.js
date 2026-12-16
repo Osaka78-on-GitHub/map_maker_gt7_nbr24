@@ -17,12 +17,11 @@ export function contextmenu(map) {
     }, ms);
   }
 
-  function showOverlay(coord, html, autoDismissMs) {
+  function showOverlay(coord, html) {
     clearTimeout(dismissTimer);
     pendingCoord = coord;
     overlay.setPosition(coord);
     overlay.getElement().innerHTML = html;
-    if (autoDismissMs) scheduleDismiss(autoDismissMs);
   }
 
   function renderMenu() {
@@ -53,7 +52,7 @@ export function contextmenu(map) {
       suppressNextClick = false;
       return;
     }
-    if (overlay.getPosition()) scheduleDismiss(3000);
+    if (overlay.getPosition()) scheduleDismiss(5000);
   }
 
   function onMouseLeave() {
@@ -92,7 +91,7 @@ export function contextmenu(map) {
           : `? ${sources[i].label}`
       ).join('<br>');
 
-      showOverlay(pendingCoord, `<div>${lines}</div>`, 8000);
+      showOverlay(pendingCoord, `<div>${lines}</div>`);
     }
 
     Promise.allSettled(
