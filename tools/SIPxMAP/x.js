@@ -8,6 +8,7 @@ export function contextmenu(map) {
   let pendingCoord = null;
   let dismissTimer = null;
   let suppressNextClick = false;
+  const DTOms = 3000; // Default timeout ms
 
   function scheduleDismiss(ms) {
     clearTimeout(dismissTimer);
@@ -52,11 +53,11 @@ export function contextmenu(map) {
       suppressNextClick = false;
       return;
     }
-    if (overlay.getPosition()) scheduleDismiss(5000);
+    if (overlay.getPosition()) scheduleDismiss(DTOms);
   }
 
   function onMouseLeave() {
-    scheduleDismiss(5000);
+    scheduleDismiss(DTOms);
   }
 
   function onMouseEnter() {
