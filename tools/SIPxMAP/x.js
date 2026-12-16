@@ -7,10 +7,7 @@ export function contextmenu(map) {
 
   let pendingCoord = null;
   let dismissTimer = null;
-
-  // ═══════════════════════════════════════
-  // ENGINE — set once, never touches again
-  // ═══════════════════════════════════════
+  let suppressNextClick = false;
 
   function scheduleDismiss(ms) {
     clearTimeout(dismissTimer);
@@ -39,6 +36,7 @@ export function contextmenu(map) {
 
   function onContextMenu(e) {
     e.preventDefault();
+    suppressNextClick = true;
     pendingCoord = e.coordinate;
     renderMenu();
   }
@@ -51,6 +49,10 @@ export function contextmenu(map) {
   }
 
   function onMapClick() {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
     if (overlay.getPosition()) scheduleDismiss(3000);
   }
 
@@ -62,32 +64,19 @@ export function contextmenu(map) {
     clearTimeout(dismissTimer);
   }
 
-  // Wire up
   map.on('contextmenu', onContextMenu);
   map.on('click', onMapClick);
   overlay.getElement().addEventListener('click', onMenuClick);
   overlay.getElement().addEventListener('mouseleave', onMouseLeave);
   overlay.getElement().addEventListener('mouseenter', onMouseEnter);
 
-  // ═══════════════════════════════════════
-  // MENU — swap this to change content
-  // ═══════════════════════════════════════
-
   const items = [
     { action: 'elevation', label: 'Elevation' },
-    // { action: 'terrain', label: 'Terrain' },
-    // { action: 'hydrology', label: 'Hydrology' },
   ];
 
   const actions = {
     elevation: doElevation,
-    // terrain: doTerrain,
-    // hydrology: doHydrology,
   };
-
-  // ═══════════════════════════════════════
-  // ACTIONS — one function per item
-  // ═══════════════════════════════════════
 
   function doElevation(coord) {
     const [lng, lat] = ol.proj.toLonLat(coord);
@@ -110,7 +99,4 @@ export function contextmenu(map) {
       sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
     ).then(onFetchDone);
   }
-
-  // function doTerrain(coord) { ... }
-  // function doHydrology(coord) { ... }
 }   
