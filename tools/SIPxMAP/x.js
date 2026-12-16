@@ -81,14 +81,15 @@ export function contextmenu(map) {
   // --------------------
   // MENU context menu items
 
+  // items is key value pair: funcname, menu item
   const items = [
-    [doElevation, 'Get Altitude'],
+    [ getAltitude, 'Get Altitude' ],
   ];
 
   // --------------------
   // ACTIONS
 
-  function doElevation(coord) {
+  function getAltitude(coord) {
     const [lng, lat] = ol.proj.toLonLat(coord);
 
     const sources = [
