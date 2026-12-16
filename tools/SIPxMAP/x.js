@@ -1,14 +1,22 @@
 export function contextmenu(map) {
+  // --------------------
+  // SET STRUCTURE
   const overlay = new ol.Overlay({
     element: document.createElement('div'),
   });
   overlay.getElement().classList.add('contextmenu');
   map.addOverlay(overlay);
 
+  // --------------------
+  // SET COMMON VARIABLES
+
   let pendingCoord = null;
   let dismissTimer = null;
   let suppressNextClick = false;
   const DTOms = 3000; // Default timeout ms
+
+  // --------------------
+  // ENGINE
 
   function scheduleDismiss(ms) {
     clearTimeout(dismissTimer);
@@ -28,7 +36,7 @@ export function contextmenu(map) {
   function renderMenu() {
     const html = `
       <ul role="menu">
-        ${items.map(i => `<li role="menuitem" data-action="${i.action}">${i.label}</li>`).join('')}
+        ${items.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[1]}</li>`).join('')}
       </ul>
     `;
     showOverlay(pendingCoord, html);
@@ -42,10 +50,10 @@ export function contextmenu(map) {
   }
 
   function onMenuClick(e) {
-    const item = e.target.closest('[data-action]');
-    if (!item || !pendingCoord) return;
-    const fn = actions[item.dataset.action];
-    if (fn) fn(pendingCoord);
+    const el = e.target.closest('[data-action]');
+    if (!el || !pendingCoord) return;
+    const idx = +el.dataset.action;
+    if (items[idx]) items[idx][0](pendingCoord);
   }
 
   function onMapClick() {
@@ -70,13 +78,15 @@ export function contextmenu(map) {
   overlay.getElement().addEventListener('mouseleave', onMouseLeave);
   overlay.getElement().addEventListener('mouseenter', onMouseEnter);
 
+  // --------------------
+  // MENU context menu items
+
   const items = [
-    { action: 'elevation', label: 'Elevation' },
+    [doElevation, 'Get Altitude'],
   ];
 
-  const actions = {
-    elevation: doElevation,
-  };
+  // --------------------
+  // ACTIONS
 
   function doElevation(coord) {
     const [lng, lat] = ol.proj.toLonLat(coord);
