@@ -75,12 +75,12 @@ log {
   overflow-y: auto;
 }
 @media (orientation: landscape) {
-  .basemap { 
+  body { 
     flex-direction: row; 
     }
 }
 @media (orientation: portrait) {
-  .basemap { 
+  body { 
     flex-direction: column; 
     }
 }
