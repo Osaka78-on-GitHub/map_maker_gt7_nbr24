@@ -1,7 +1,9 @@
 // MAIN MENU START
+// MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
 export function mainmenu() {
+  // --- autohide
   let mainmenuAutohide;
   const mainmenu = document.getElementById('mainmenu');
 
@@ -14,7 +16,67 @@ export function mainmenu() {
       }, 8000);
     }
   }, { capture: true });
+
+  // --- dropdown
+  const el = document.createElement('div');
+  el.classList.add('contextmenu');
+  el.style.position = 'fixed';
+  el.style.top = 'calc(1rem + 2em)';
+  el.style.left = '1ch';
+  el.style.display = 'none';
+  el.style.zIndex = '6';
+  document.body.appendChild(el);
+
+  // LUT: [label, func, contexts]
+  const items = [
+    ['World', enterWorld, ['mainmenu']],
+  ];
+
+  let filteredItems = [];
+
+  function matches(i) {
+    const tags = Array.isArray(i[2]) ? i[2] : [i[2]];
+    return tags.includes('mainmenu');
+  }
+
+  function render() {
+    filteredItems = items.filter(matches);
+    el.innerHTML = `
+      <ul role="menu">
+        ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
+      </ul>
+    `;
+    el.style.display = 'block';
+  }
+
+  function close() {
+    el.style.display = 'none';
+  }
+
+  el.addEventListener('click', (e) => {
+    const li = e.target.closest('[data-action]');
+    if (!li) return;
+    const idx = +li.dataset.action;
+    if (filteredItems[idx]) filteredItems[idx][1]();
+    close();
+  });
+
+  const btn = document.querySelector('#mainmenu button');
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (el.style.display === 'block') close();
+    else render();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!el.contains(e.target) && el.style.display === 'block') close();
+  });
 }
+// MAIN MENU END
+
+function enterWorld() {
+  // stub — will be replaced
+}   
 // MAIN MENU END
 
 export function contextmenu(map) {
