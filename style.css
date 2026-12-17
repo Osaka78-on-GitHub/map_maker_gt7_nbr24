@@ -20,7 +20,7 @@ body {
   display: flex;
 }
 button {
-  background: var(--color_3);
+  background: var(--color_2);
   border: none;
   color: inherit;
   font: inherit;
@@ -29,7 +29,7 @@ button {
   padding: 0 calc(1/2*1ch);
 }
 button.active {
-  background: var(--color_2);
+  background: var(--color_3);
 }
 #panel {
   background: var(--color_min);
