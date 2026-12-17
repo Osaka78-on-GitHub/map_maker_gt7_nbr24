@@ -18,16 +18,17 @@ body {
 #mapOSM {
   display: none;
 }
-#menu {
+#mainmenu {
   position: fixed;
-  background: red;
-  top: 0;
-  left: 0;
+  top: 1rem;
+  left: 1ch;
   z-index: 5; /*currentmax*/
   display: flex;
   gap: 0 1ch;
 }
-
+#mainmenu button {
+  padding: 0 calc(1/2*1ch);
+}
 #panel {
   display: none;
   position: absolute;
@@ -36,7 +37,4 @@ body {
   max-height: 100vh;
   overflow-y: auto;
   z-index: 1;
-}
-#menu button {
-  padding: 0 calc(1/2*1ch);
 }
