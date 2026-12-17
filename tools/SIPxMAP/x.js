@@ -37,8 +37,8 @@ export function contextmenu(map) {
   // CONTEXT MENU LUT
   // [context(s), func, label]
   const items = [
-    [['mapAerial', 'mapOSM'], toggleOSM, 'OSM'],
-    [['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude'],
+[['mapAerial', 'mapOSM'], toggleOSM,   'Toggle OSM'   ],
+[['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude' ],
   ];
 
   // --------------------
