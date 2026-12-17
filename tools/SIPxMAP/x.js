@@ -18,27 +18,6 @@ document.addEventListener('pointerdown', (e) => {
   }
 }, { capture: true });
   
-// --- OSM toggle ---
-window.toggleOSM = toggleOSM;
-function toggleOSM() {
-  const mOSM = document.getElementById('mapOSM');
-  const visible = getComputedStyle(mOSM).display !== 'none';
-  if (!visible) {
-    mOSM.style.display = 'block';
-    mOSM.style.flex = '1';
-    requestAnimationFrame(() => {
-      mapOSM.updateSize();
-      const mAER = mapAerial.getView();
-      mapOSM.getView().setCenter(mAER.getCenter());
-      mapOSM.getView().setZoom(mAER.getZoom());
-    });
-  } else {
-    mOSM.style.display = 'none';
-    mapAerial.updateSize();
-  }
-}   
-
-
 }
 // MAIN MENU END
 
@@ -65,7 +44,8 @@ export function contextmenu(map) {
   // CONTEXT MENU LUT
   // [context(s), func, label]
   const items = [
-    [['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude'],
+[['mapAerial', 'mapOSM'], toggleOSM, 'OSM'],
+[['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude'],
   ];
 
   // --------------------
@@ -160,5 +140,26 @@ export function contextmenu(map) {
     Promise.allSettled(
       sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
     ).then(onFetchDone);
+  }
+}   
+
+// END CONTEXTMENU
+
+// --- OSM toggle ---
+function toggleOSM() {
+  const mOSM = document.getElementById('mapOSM');
+  const visible = getComputedStyle(mOSM).display !== 'none';
+  if (!visible) {
+    mOSM.style.display = 'block';
+    mOSM.style.flex = '1';
+    requestAnimationFrame(() => {
+      mapOSM.updateSize();
+      const mAER = mapAerial.getView();
+      mapOSM.getView().setCenter(mAER.getCenter());
+      mapOSM.getView().setZoom(mAER.getZoom());
+    });
+  } else {
+    mOSM.style.display = 'none';
+    mapAerial.updateSize();
   }
 }   
