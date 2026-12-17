@@ -23,6 +23,9 @@
 <script src="https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/ol.js"></script>
 <script type="module">
 import { contextmenu } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/x.js';
+import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
+// BASEMAP START
+
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
 const center = ol.proj.fromLonLat([6.94309, 50.33323]);
@@ -71,10 +74,8 @@ const mapAerial = new ol.Map({
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
 
-//contextmenu
-window.mapAerial = mapAerial;
-//toggleOSM
-window.toggleOSM = toggleOSM;
+
+
 
 // --- Sync ---
 let mapLOCK = false;
@@ -90,7 +91,7 @@ function mapSYNC(from, to) {
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
 
-
+// BASEMAP END
 
 // --- OSM toggle ---
 function toggleOSM() {
@@ -125,7 +126,8 @@ document.addEventListener('pointerdown', (e) => {
   }
 }, { capture: true });
 
-
+//toggleOSM
+window.toggleOSM = toggleOSM;
 // contextmenu from x.js
 contextmenu(mapAerial);
 contextmenu(mapOSM);
