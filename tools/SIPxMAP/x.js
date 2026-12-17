@@ -37,15 +37,15 @@ export function contextmenu(map) {
   // CONTEXT MENU LUT
   // [context(s), func, label]
   const items = [
-[['mapAerial', 'mapOSM'], toggleOSM,   'Toggle OSM'   ],
-[['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude' ],
+['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
+['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
   ];
 
   // --------------------
   // ENGINE
 
   function matches(i) {
-    const tags = Array.isArray(i[0]) ? i[0] : [i[0]];
+    const tags = Array.isArray(i[2]) ? i[2] : [i[2]];
     return tags.includes(ctx);
   }
 
@@ -64,7 +64,7 @@ export function contextmenu(map) {
     filteredItems = items.filter(matches);
     const html = `
       <ul role="menu">
-        ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[2]}</li>`).join('')}
+        ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
       </ul>
     `;
     showOverlay(pendingCoord, html);
