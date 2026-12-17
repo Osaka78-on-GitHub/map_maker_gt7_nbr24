@@ -1,0 +1,68 @@
+// BASEMAP START
+
+// --- Setup ---
+const params = new URLSearchParams(window.location.search);
+const center = ol.proj.fromLonLat([6.94309, 50.33323]);
+const zoom = 15;
+const STORAGE_KEY = 'nbr_map_data';
+
+
+
+// Base Map Open Layers
+
+// Map 1: OSM
+const attributionOSM = new ol.control.Attribution({
+  collapsible: false,
+});
+const mapOSM = new ol.Map({
+  target: 'mapOSM',
+  view: new ol.View({ center, zoom, maxZoom: 24 }),
+  layers: [
+    new ol.layer.Tile({ source: new ol.source.OSM({ 
+      maxZoom: 24,
+      }) 
+    }),
+  ],
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
+});
+
+// Map 2: WMS aerial
+const attributionNBR = new ol.control.Attribution({
+  collapsible: false,
+  attributions: '© RLP DOP20, dl-de/by-2-0.'
+});
+const mapAerial = new ol.Map({
+  target: 'mapAerial',
+  view: new ol.View({ center, zoom, maxZoom: 24 }),
+  layers: [
+    new ol.layer.Tile({
+      source: new ol.source.TileWMS({
+        url: 'https://geo4.service24.rlp.de/wms/rp_dop20.fcgi',
+        params: { LAYERS: 'rp_dop20', FORMAT: 'image/jpeg' },
+        serverType: 'geoserver',
+        crossOrigin: 'anonymous',
+        maxZoom: 24,
+      })
+    }),
+  ],
+  controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
+});
+
+
+
+
+// --- Sync ---
+let mapLOCK = false;
+function mapSYNC(from, to) {
+  if (mapLOCK) return;
+  if (to.getTargetElement().style.display === 'none') return;
+  mapLOCK = true;
+  const view = from.getView();
+  to.getView().setCenter(view.getCenter());
+  to.getView().setZoom(view.getZoom());
+  mapLOCK = false;
+}   
+mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
+mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
+
+// BASEMAP END
