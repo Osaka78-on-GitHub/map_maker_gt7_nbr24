@@ -50,18 +50,18 @@ log {
   overflow-wrap: anywhere;
   overflow-y: auto;
 }
-.menu {
+.contextmenu {
   background: var(--color_min);
   max-width: 21ch;
   overflow-wrap: break-word;
 }
-.menu li {
+.contextmenu li {
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-.menu li:hover {
+.contextmenu li:hover {
   background: var(--color_3);
 }
-.menu ul {
+.contextmenu ul {
   margin: 0;
   padding: 0;
   list-style: none;
