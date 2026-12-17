@@ -51,11 +51,10 @@ input {
   max-width: 21ch;
   padding: 0 calc(1/2*1ch);
   overflow-wrap: break-word;
-  background: alpha(from var(--color_2)/calc(5/8*100%));
+  background: var(--color_min);
 }
 .contextmenu li:hover {
   background: var(--color_3);
-  padding: 0 calc(1/2*1ch);
 }
 .contextmenu ul {
   margin: 0;
