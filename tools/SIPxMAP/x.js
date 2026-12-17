@@ -17,7 +17,8 @@ export function mainmenu() {
   }, { capture: true });
 
   // --- dropdown
-  const list = document.createElement('ul');
+  const list = document.createElement('div');
+  list.classList.add('menu');
   mainmenu.appendChild(list);
 
   // LUT: [label, func, contexts]
@@ -34,11 +35,11 @@ export function mainmenu() {
 
   function render() {
     filteredItems = items.filter(matches);
-    list.innerHTML = filteredItems
-      .map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`)
-      .join('');
+    list.innerHTML = `<ul role="menu">
+      ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
+    </ul>`;
     list.style.display = 'block';
-  }
+  }   
 
   function close() {
     list.style.display = 'none';
@@ -75,7 +76,7 @@ export function contextmenu(map) {
   const overlay = new ol.Overlay({
     element: document.createElement('div'),
   });
-  overlay.getElement().classList.add('contextmenu');
+  overlay.getElement().classList.add('menu');
   map.addOverlay(overlay);
 
   // --------------------
@@ -137,7 +138,7 @@ export function contextmenu(map) {
     close();
   }
 
-  map.on('contextmenu', onContextMenu);
+  map.on('menu', onContextMenu);
   overlay.getElement().addEventListener('click', onMenuClick);
   document.addEventListener('click', (e) => {
     if (suppressNextClick) {
