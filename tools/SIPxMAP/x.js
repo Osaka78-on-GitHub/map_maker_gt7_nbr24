@@ -1,5 +1,4 @@
 // MAIN MENU START
-// MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
 export function mainmenu() {
