@@ -92,8 +92,8 @@ mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
 
 // BASEMAP END
-
 // --- OSM toggle ---
+window.toggleOSM = toggleOSM;
 function toggleOSM() {
   const mOSM = document.getElementById('mapOSM');
   const visible = getComputedStyle(mOSM).display !== 'none';
@@ -126,8 +126,7 @@ document.addEventListener('pointerdown', (e) => {
   }
 }, { capture: true });
 
-//toggleOSM
-window.toggleOSM = toggleOSM;
+
 // contextmenu from x.js
 contextmenu(mapAerial);
 contextmenu(mapOSM);
