@@ -138,7 +138,8 @@ export function contextmenu(map) {
     suppressNextClick = true;
     pendingCoord = e.coordinate;
     closeAllMenus();
-    renderMenu(e.clientX, e.clientY);
+      renderMenu(e.originalEvent.clientX, e.originalEvent.clientY);  // ← fix
+
   }
 
   menuEl.addEventListener('click', (e) => {
