@@ -67,9 +67,6 @@ log {
   padding: 0;
   list-style: none;
 }
-.contextmenu li {
-  padding: 0;
-}
 #panel {
   background: var(--color_min);
   display: flex;
@@ -88,4 +85,4 @@ log {
   .contextmenu li {
     padding: calc(1/2*1ch) calc(1/2*1ch);
   }
-}   
+}
