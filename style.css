@@ -74,9 +74,6 @@ log {
   display: flex;
   gap: 0 1ch;
 }
-#mainmenu ul {
-  display: none;
-}
 #panel {
   background: var(--color_min);
   display: flex;
