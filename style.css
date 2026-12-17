@@ -54,6 +54,8 @@ log {
   background: var(--color_min);
   max-width: 21ch;
   overflow-wrap: none;
+  width: max-content;
+  overflow: hidden;
 }
 .contextmenu li {
   padding: calc(1/2*1ch) calc(1/2*1ch);
