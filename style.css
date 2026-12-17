@@ -84,4 +84,8 @@ log {
   .contextmenu li {
     padding: calc(1/2*1ch) calc(1/2*1ch);
   }
+
+  @media (pointer: coarse) {
+  body { background: red; }
+}   
 }
