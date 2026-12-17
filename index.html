@@ -22,8 +22,15 @@
 </div>
 <script src="https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/ol.js"></script>
 <script type="module">
-import { contextmenu } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/x.js';
+
+// BASEMAP 
 import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
+const { mapOSM, mapAerial } = basemap();
+
+// CONTEXTMENU
+import { contextmenu } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/x.js';
+contextmenu(mapAerial);
+contextmenu(mapOSM);
 
 // --- OSM toggle ---
 window.toggleOSM = toggleOSM;
@@ -60,9 +67,7 @@ document.addEventListener('pointerdown', (e) => {
 }, { capture: true });
 
 
-// contextmenu from x.js
-contextmenu(mapAerial);
-contextmenu(mapOSM);
+
 </script>
 
 </body>
