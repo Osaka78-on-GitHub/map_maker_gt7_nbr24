@@ -55,6 +55,7 @@ input {
 }
 .contextmenu li:hover {
   background: var(--color_3);
+  padding: 0 calc(1/2*1ch);
 }
 .contextmenu ul {
   margin: 0;
