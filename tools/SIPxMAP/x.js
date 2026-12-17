@@ -23,7 +23,7 @@ export function mainmenu() {
   el.style.top = 'calc(1rem + 2em)';
   el.style.left = '1ch';
   el.style.display = 'none';
-  el.style.zIndex = '6';
+  el.style.zIndex = '8';
   document.body.appendChild(el);
 
   // LUT: [label, func, contexts]
@@ -75,8 +75,7 @@ export function mainmenu() {
 
 function enterWorld() {
   // stub — will be replaced
-}   
-// MAIN MENU END
+}
 
 export function contextmenu(map) {
   // --------------------
@@ -98,8 +97,8 @@ export function contextmenu(map) {
   // CONTEXT MENU LUT
   // [label, funcname, [context(s)]]
   const items = [
-['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
-['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
+    ['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
+    ['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
   ];
 
   // --------------------
@@ -146,17 +145,15 @@ export function contextmenu(map) {
     close();
   }
 
-  function onMapClick() {
+  map.on('contextmenu', onContextMenu);
+  overlay.getElement().addEventListener('click', onMenuClick);
+  document.addEventListener('click', (e) => {
     if (suppressNextClick) {
       suppressNextClick = false;
       return;
     }
-    if (overlay.getPosition()) close();
-  }
-
-  map.on('contextmenu', onContextMenu);
-  map.on('click', onMapClick);
-  overlay.getElement().addEventListener('click', onMenuClick);
+    if (overlay.getPosition() && !overlay.getElement().contains(e.target)) close();
+  });
 
   // --------------------
   // ACTIONS
