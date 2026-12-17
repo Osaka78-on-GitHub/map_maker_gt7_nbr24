@@ -4,10 +4,12 @@ body {
   display: flex;
 }
 
-#mapOSM, #mapAerial { 
+#mapOSM, 
+#mapAerial { 
   flex: 1;
 }
-#mapOSM .ol-attribution, #mapAerial .ol-attribution {
+#mapOSM    .ol-attribution,
+#mapAerial .ol-attribution {
   font-size: calc(5/8*1em);
   opacity: calc(5/8);
   bottom: 0;
