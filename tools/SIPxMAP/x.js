@@ -2,7 +2,7 @@
 import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 const { mapOSM, mapAerial } = basemap();
 
-export function menu {
+export function menu() {
   
 // --- OSM toggle ---
 window.toggleOSM = toggleOSM;
