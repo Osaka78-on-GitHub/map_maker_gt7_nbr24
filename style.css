@@ -88,6 +88,7 @@ log {
   left: 1ch;
   z-index: 5; /*currentmax*/
   display: flex;
+  flex-direction: column;
   gap: 0 1ch;
 }
 #panel {
