@@ -54,7 +54,7 @@ input {
   background: alpha(from var(--color_2)/calc(5/8*100%));
 }
 .contextmenu li:hover {
-  background: alpha(from var(--color_3)/calc(5/8*100%));
+  background: var(--color_3);
 }
 .contextmenu ul {
   margin: 0;
