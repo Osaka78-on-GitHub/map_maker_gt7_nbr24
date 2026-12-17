@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+}
+
+#mapOSM, #mapAerial { 
+  flex: 1;
+}
+#mapOSM .ol-attribution, #mapAerial .ol-attribution {
+  font-size: calc(5/8*1em);
+  opacity: calc(5/8);
+  bottom: 0;
+  right: 0;
+}
+#mapOSM {
+  display: none;
+}
+#menu {
+  position: fixed;
+  background: red;
+  top: 0;
+  left: 0;
+  z-index: 5; /*currentmax*/
+  display: flex;
+  gap: 0 1ch;
+}
+
+#panel {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  z-index: 1;
+}
+#menu button {
+  padding: 0 calc(1/2*1ch);
+}
