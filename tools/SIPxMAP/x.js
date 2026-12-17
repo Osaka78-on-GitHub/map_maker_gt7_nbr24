@@ -21,6 +21,7 @@ function closeAllMenus() {
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
+menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
 document.body.appendChild(menuEl);
 
 // --- SINGLE shared listeners (registered once) ---
@@ -146,26 +147,15 @@ export function contextmenu(map) {
 
   function renderMenu(x, y) {
     const filtered = items.filter(matches);
-    overlay._filteredItems = filtered;
+    overlay._filteredItems = filtered;   // ← stored for shared click handler
     menuEl.innerHTML = `
       <ul role="menu">
         ${filtered.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
       </ul>
     `;
-    menuEl.style.left = '0';
-    menuEl.style.top  = '0';
-    menuEl.style.display = 'block';
-
-    const w = menuEl.offsetWidth;
-    const h = menuEl.offsetHeight;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-
-    x = Math.min(x, vw - w);
-    y = Math.min(y, vh - h);
-
     menuEl.style.left = x + 'px';
     menuEl.style.top  = y + 'px';
+    menuEl.style.display = 'block';
     activeMenuEl = menuEl;
   }
 
