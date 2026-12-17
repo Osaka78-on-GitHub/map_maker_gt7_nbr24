@@ -64,5 +64,7 @@ function mapSYNC(from, to) {
 }   
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
+
+return { mapOSM, mapAerial };
 }
 // BASEMAP END
