@@ -18,10 +18,8 @@ body {
 
 #mapOSM, #mapAerial { 
   flex: 1;
-  background: var(--color_min);
- }
+}
 #mapOSM .ol-attribution, #mapAerial .ol-attribution {
-  background-color: var(--color_max);
   font-size: calc(5/8*1em);
   opacity: calc(5/8);
   bottom: 0;
@@ -35,7 +33,7 @@ body {
   background: red;
   top: 0;
   left: 0;
-  z-index: 1000;
+  z-index: 5; /*currentmax*/
   display: flex;
   gap: 0 1ch;
 }
@@ -47,7 +45,7 @@ body {
   right: 0;
   max-height: 100vh;
   overflow-y: auto;
-  z-index: 1001;
+  z-index: 1;
 }
 #menu button {
   padding: 0 calc(1/2*1ch);
