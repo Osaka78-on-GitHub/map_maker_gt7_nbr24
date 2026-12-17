@@ -14,18 +14,6 @@
   --color_3: var(--color_f89);
   --color_max: var(--color_f233);
 }
-@media (orientation: landscape) {
-  body { flex-direction: row; }
-}
-@media (orientation: portrait) {
-  body { flex-direction: column; }
-}
-@media (pointer: coarse) {
-  button,
-  .contextmenu li {
-    padding: calc(1/2*1ch) calc(1/2*1ch);
-  }
-}   
 body {
   background: var(--color_min);
   color: var(--color_max);  
@@ -64,10 +52,12 @@ log {
   overflow-y: auto;
 }
 .contextmenu {
-  max-width: 21ch;
-  padding: 0 calc(1/2*1ch);
-  overflow-wrap: break-word;
   background: var(--color_min);
+  max-width: 21ch;
+  overflow-wrap: break-word;
+}
+.contextmenu li {
+  padding: 0 calc(1/2*1ch);
 }
 .contextmenu li:hover {
   background: var(--color_3);
@@ -87,3 +77,15 @@ log {
   min-width: 21ch;
   width: calc(13/55*100%);
 }
+@media (orientation: landscape) {
+  body { flex-direction: row; }
+}
+@media (orientation: portrait) {
+  body { flex-direction: column; }
+}
+@media (pointer: coarse) {
+  button,
+  .contextmenu li {
+    padding: calc(1/2*1ch) calc(1/2*1ch);
+  }
+}   
