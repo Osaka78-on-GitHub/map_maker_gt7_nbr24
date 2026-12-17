@@ -26,9 +26,6 @@ body {
   display: flex;
   gap: 0 1ch;
 }
-#mainmenu button {
-  padding: 0 calc(1/2*1ch);
-}
 #panel {
   display: none;
   position: absolute;
