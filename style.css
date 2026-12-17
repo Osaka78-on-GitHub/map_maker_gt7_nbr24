@@ -66,6 +66,22 @@ log {
   padding: 0;
   list-style: none;
 }
+.menu {
+  background: var(--color_min);
+  max-width: 21ch;
+  overflow-wrap: break-word;
+}
+.menu li {
+  padding: calc(1/2*1ch) calc(1/2*1ch);
+}
+.menu li:hover {
+  background: var(--color_3);
+}
+.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}   
 #mainmenu {
   position: fixed;
   top: 1rem;
