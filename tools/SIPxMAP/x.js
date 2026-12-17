@@ -70,9 +70,7 @@ export function mainmenu() {
   list.className = 'menu';
   mainmenu.appendChild(list);
 
-  const items = [
-    ['World', enterWorld, ['mainmenu']],
-  ];
+
 
   let filteredItems = [];
 
@@ -113,9 +111,7 @@ export function mainmenu() {
 }
 // MAIN MENU END
 
-function enterWorld() {
-  // stub
-}
+
 
 export function contextmenu(map) {
   // --- altitude result still uses ol.Overlay (tracks map coord) ---
@@ -129,10 +125,7 @@ export function contextmenu(map) {
 
   const ctx = map.getTargetElement().id;
 
-  const items = [
-    ['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
-    ['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
-  ];
+
 
   function matches(i) {
     const tags = Array.isArray(i[2]) ? i[2] : [i[2]];
@@ -165,7 +158,19 @@ export function contextmenu(map) {
 }
 // END CONTEXTMENU
 
+
+
 // --- ACTIONS ---
+
+  const items = [
+    ['Toggle OSM', toggleOSM, ['mapAerial', 'mapOSM']],
+    ['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
+    ['World', enterWorld, ['mainmenu']],
+  ];
+
+function enterWorld() {
+  // stub
+}
 function getAltitude(coord, overlay) {
   const idx = allOverlays.indexOf(overlay);
   const [lng, lat] = ol.proj.toLonLat(coord);
