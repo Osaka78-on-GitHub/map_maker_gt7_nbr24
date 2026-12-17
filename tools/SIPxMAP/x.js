@@ -1,8 +1,22 @@
-// MENU START
+// MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
 
 export function mainmenu() {
+
+// --- autohide mainmenu
+let mainmenuAutohide;
+const mainmenu = document.getElementById('mainmenu');
+
+document.addEventListener('pointerdown', (e) => {
+  if (e.clientY < 60) {
+    mainmenu.style.display = 'flex';
+    clearTimeout(mainmenuAutohide);
+    mainmenuAutohide = setTimeout(() => {
+      mainmenu.style.display = 'none';
+    }, 8000);
+  }
+}, { capture: true });
   
 // --- OSM toggle ---
 window.toggleOSM = toggleOSM;
@@ -24,22 +38,9 @@ function toggleOSM() {
   }
 }   
 
-// --- autohide menu
-let menuAutohide;
-const menu = document.getElementById('menu');
-
-document.addEventListener('pointerdown', (e) => {
-  if (e.clientY < 60) {
-    menu.style.display = 'flex';
-    clearTimeout(menuAutohide);
-    menuAutohide = setTimeout(() => {
-      menu.style.display = 'none';
-    }, 8000);
-  }
-}, { capture: true });
 
 }
-// MENU END
+// MAIN MENU END
 
 export function contextmenu(map) {
   // --------------------
