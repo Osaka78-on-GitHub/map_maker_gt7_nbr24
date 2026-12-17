@@ -1,5 +1,5 @@
 // BASEMAP START
-
+export function basemap() {
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
 const center = ol.proj.fromLonLat([6.94309, 50.33323]);
@@ -64,5 +64,5 @@ function mapSYNC(from, to) {
 }   
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));
-
+}
 // BASEMAP END
