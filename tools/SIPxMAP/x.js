@@ -3,10 +3,13 @@ import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker
 
 // --- SHARED MENU STATE ---
 let allOverlays = [];
+let allPendingCoords = [];
 let activeMenuEl = null;
+let suppressNextClick = false;
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
+  allPendingCoords.fill(null);
   if (activeMenuEl) {
     activeMenuEl.style.display = 'none';
     activeMenuEl = null;
@@ -20,6 +23,32 @@ const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
 menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
 document.body.appendChild(menuEl);
+
+// --- SINGLE shared listeners (registered once) ---
+menuEl.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const idx = +el.dataset.action;
+  for (let i = 0; i < allOverlays.length; i++) {
+    if (allPendingCoords[i] !== null) {
+      const coord = allPendingCoords[i];
+      const overlay = allOverlays[i];
+      const filtered = overlay._filteredItems;
+      if (filtered[idx]) filtered[idx][1](coord);
+      closeAllMenus();
+      return;
+    }
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (suppressNextClick) { suppressNextClick = false; return; }
+  if (activeMenuEl && !activeMenuEl.contains(e.target)) closeAllMenus();
+  allOverlays.forEach(o => {
+    if (o.getPosition() && !o.getElement().contains(e.target))
+      o.setPosition(undefined);
+  });
+});
 
 export function mainmenu() {
   // --- autohide
@@ -81,10 +110,6 @@ export function mainmenu() {
       render();
     }
   });
-
-  document.addEventListener('click', (e) => {
-    if (!list.contains(e.target) && list.style.display === 'block') close();
-  });
 }
 // MAIN MENU END
 
@@ -97,12 +122,12 @@ export function contextmenu(map) {
   const overlay = new ol.Overlay({ element: document.createElement('div') });
   overlay.getElement().classList.add('contextmenu');
   map.addOverlay(overlay);
+
+  const idx = allOverlays.length;
   allOverlays.push(overlay);
+  allPendingCoords.push(null);
 
   const ctx = map.getTargetElement().id;
-  let pendingCoord = null;
-  let suppressNextClick = false;
-  let filteredItems = [];
 
   const items = [
     ['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
@@ -115,16 +140,17 @@ export function contextmenu(map) {
   }
 
   function showResult(coord, html) {
-    pendingCoord = coord;
+    allPendingCoords[idx] = coord;
     overlay.setPosition(coord);
     overlay.getElement().innerHTML = html;
   }
 
   function renderMenu(x, y) {
-    filteredItems = items.filter(matches);
+    const filtered = items.filter(matches);
+    overlay._filteredItems = filtered;   // ← stored for shared click handler
     menuEl.innerHTML = `
       <ul role="menu">
-        ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
+        ${filtered.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
       </ul>
     `;
     menuEl.style.left = x + 'px';
@@ -136,28 +162,12 @@ export function contextmenu(map) {
   function onContextMenu(e) {
     e.preventDefault();
     suppressNextClick = true;
-    pendingCoord = e.coordinate;
     closeAllMenus();
-      renderMenu(e.originalEvent.clientX, e.originalEvent.clientY);  // ← fix
-
+    allPendingCoords[idx] = e.coordinate;
+    renderMenu(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
-  menuEl.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-action]');
-    if (!el || !pendingCoord) return;
-    const idx = +el.dataset.action;
-    if (filteredItems[idx]) filteredItems[idx][1](pendingCoord);
-    closeAllMenus();
-  });
-
   map.on('contextmenu', onContextMenu);
-
-  document.addEventListener('click', (e) => {
-    if (suppressNextClick) { suppressNextClick = false; return; }
-    if (activeMenuEl && !activeMenuEl.contains(e.target)) closeAllMenus();
-    if (overlay.getPosition() && !overlay.getElement().contains(e.target))
-      overlay.setPosition(undefined);
-  });
 
   // --- ACTIONS ---
   function getAltitude(coord) {
