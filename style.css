@@ -66,6 +66,17 @@ log {
   padding: 0;
   list-style: none;
 }
+#mainmenu {
+  position: fixed;
+  top: 1rem;
+  left: 1ch;
+  z-index: 5; /*currentmax*/
+  display: flex;
+  gap: 0 1ch;
+}
+#mainmenu ul {
+  display: none;
+}
 #panel {
   background: var(--color_min);
   display: flex;
