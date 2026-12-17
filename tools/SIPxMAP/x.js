@@ -17,8 +17,10 @@ export function mainmenu() {
   }, { capture: true });
 
   // --- dropdown
-  const list = document.createElement('ul');
-  mainmenu.appendChild(list);
+  // --- dropdown
+const list = document.createElement('ul');
+list.className = 'menu';        // ← add this line here
+mainmenu.appendChild(list);   
 
   // LUT: [label, func, contexts]
   const items = [
