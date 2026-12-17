@@ -1,6 +1,15 @@
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
+// --- SHARED MENU STATE ---
+let allOverlays = [];
+
+function closeAllMenus() {
+  allOverlays.forEach(o => o.setPosition(undefined));
+  const list = document.querySelector('#mainmenu .menu');
+  if (list) list.style.display = 'none';
+}
+
 export function mainmenu() {
   // --- autohide
   let mainmenuAutohide;
@@ -17,10 +26,9 @@ export function mainmenu() {
   }, { capture: true });
 
   // --- dropdown
-  // --- dropdown
-const list = document.createElement('ul');
-list.className = 'menu';        // ← add this line here
-mainmenu.appendChild(list);   
+  const list = document.createElement('ul');
+  list.className = 'menu';
+  mainmenu.appendChild(list);
 
   // LUT: [label, func, contexts]
   const items = [
@@ -58,14 +66,17 @@ mainmenu.appendChild(list);
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (list.style.display === 'block') close();
-    else render();
+    else {
+      closeAllMenus();   // ← NEW
+      render();
+    }
   });
 
   document.addEventListener('click', (e) => {
     if (!list.contains(e.target) && list.style.display === 'block') close();
   });
 }
-// MAIN MENU END   
+// MAIN MENU END
 
 function enterWorld() {
   // stub — will be replaced
@@ -79,6 +90,7 @@ export function contextmenu(map) {
   });
   overlay.getElement().classList.add('contextmenu');
   map.addOverlay(overlay);
+  allOverlays.push(overlay);   // ← NEW
 
   // --------------------
   // SET COMMON VARIABLES
@@ -89,7 +101,6 @@ export function contextmenu(map) {
 
   // --------------------
   // CONTEXT MENU LUT
-  // [label, funcname, [context(s)]]
   const items = [
     ['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
     ['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
@@ -128,6 +139,7 @@ export function contextmenu(map) {
     e.preventDefault();
     suppressNextClick = true;
     pendingCoord = e.coordinate;
+    closeAllMenus();           // ← NEW
     renderMenu();
   }
 
@@ -194,4 +206,4 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}
+}   
