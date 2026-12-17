@@ -53,7 +53,7 @@ log {
 .contextmenu {
   background: var(--color_min);
   max-width: 21ch;
-  overflow-wrap: break-word;
+  overflow-wrap: none;
 }
 .contextmenu li {
   padding: calc(1/2*1ch) calc(1/2*1ch);
