@@ -10,13 +10,27 @@ export function contextmenu(map) {
   // --------------------
   // SET COMMON VARIABLES
 
+  const ctx = map.getTargetElement().id;
   let pendingCoord = null;
   let dismissTimer = null;
   let suppressNextClick = false;
-  const DTOms = 3000; // Default timeout ms
+  let filteredItems = [];
+  const DTOms = 3000;
+
+  // --------------------
+  // CONTEXT MENU LUT
+  // [context(s), func, label]
+  const items = [
+    [['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude'],
+  ];
 
   // --------------------
   // ENGINE
+
+  function matches(i) {
+    const tags = Array.isArray(i[0]) ? i[0] : [i[0]];
+    return tags.includes(ctx);
+  }
 
   function scheduleDismiss(ms) {
     clearTimeout(dismissTimer);
@@ -34,9 +48,10 @@ export function contextmenu(map) {
   }
 
   function renderMenu() {
+    filteredItems = items.filter(matches);
     const html = `
       <ul role="menu">
-        ${items.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[1]}</li>`).join('')}
+        ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[2]}</li>`).join('')}
       </ul>
     `;
     showOverlay(pendingCoord, html);
@@ -53,7 +68,7 @@ export function contextmenu(map) {
     const el = e.target.closest('[data-action]');
     if (!el || !pendingCoord) return;
     const idx = +el.dataset.action;
-    if (items[idx]) items[idx][0](pendingCoord);
+    if (filteredItems[idx]) filteredItems[idx][1](pendingCoord);
   }
 
   function onMapClick() {
@@ -77,14 +92,6 @@ export function contextmenu(map) {
   overlay.getElement().addEventListener('click', onMenuClick);
   overlay.getElement().addEventListener('mouseleave', onMouseLeave);
   overlay.getElement().addEventListener('mouseenter', onMouseEnter);
-
-  // --------------------
-  // MENU context menu items
-
-  // items is key value pair: funcname, menu item
-  const items = [
-    [ getAltitude, 'Get Altitude' ],
-  ];
 
   // --------------------
   // ACTIONS
