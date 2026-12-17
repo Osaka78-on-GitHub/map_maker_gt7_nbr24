@@ -3,7 +3,9 @@ body {
   height: 100dvh;
   display: flex;
 }
-
+.ol-viewport {
+  overflow: visible !important;
+}   
 #mapOSM, 
 #mapAerial { 
   flex: 1;
