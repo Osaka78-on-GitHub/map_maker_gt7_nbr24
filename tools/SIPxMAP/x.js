@@ -93,14 +93,9 @@ export function contextmenu(map) {
     if (overlay.getPosition()) close();
   }
 
-  function onMouseLeave() {
-    close();
-  }
-
   map.on('contextmenu', onContextMenu);
   map.on('click', onMapClick);
   overlay.getElement().addEventListener('click', onMenuClick);
-  overlay.getElement().addEventListener('mouseleave', onMouseLeave);
 
   // --------------------
   // ACTIONS
