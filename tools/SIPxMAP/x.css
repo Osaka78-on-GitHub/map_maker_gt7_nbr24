@@ -18,14 +18,6 @@ body {
 #mapOSM {
   display: none;
 }
-#mainmenu {
-  position: fixed;
-  top: 1rem;
-  left: 1ch;
-  z-index: 5; /*currentmax*/
-  display: flex;
-  gap: 0 1ch;
-}
 #panel {
   display: none;
   position: absolute;
