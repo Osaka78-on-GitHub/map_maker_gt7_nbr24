@@ -3,12 +3,23 @@ import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker
 
 // --- SHARED MENU STATE ---
 let allOverlays = [];
+let activeMenuEl = null;
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
+  if (activeMenuEl) {
+    activeMenuEl.style.display = 'none';
+    activeMenuEl = null;
+  }
   const list = document.querySelector('#mainmenu .menu');
   if (list) list.style.display = 'none';
 }
+
+// --- PORTAL MENU (one element, shared by both maps) ---
+const menuEl = document.createElement('div');
+menuEl.className = 'contextmenu';
+menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
+document.body.appendChild(menuEl);
 
 export function mainmenu() {
   // --- autohide
@@ -30,7 +41,6 @@ export function mainmenu() {
   list.className = 'menu';
   mainmenu.appendChild(list);
 
-  // LUT: [label, func, contexts]
   const items = [
     ['World', enterWorld, ['mainmenu']],
   ];
@@ -67,7 +77,7 @@ export function mainmenu() {
     e.stopPropagation();
     if (list.style.display === 'block') close();
     else {
-      closeAllMenus();   // ← NEW
+      closeAllMenus();
       render();
     }
   });
@@ -79,117 +89,96 @@ export function mainmenu() {
 // MAIN MENU END
 
 function enterWorld() {
-  // stub — will be replaced
+  // stub
 }
 
 export function contextmenu(map) {
-  // --------------------
-  // SET STRUCTURE
-  const overlay = new ol.Overlay({
-    element: document.createElement('div'),
-  });
+  // --- altitude result still uses ol.Overlay (tracks map coord) ---
+  const overlay = new ol.Overlay({ element: document.createElement('div') });
   overlay.getElement().classList.add('contextmenu');
   map.addOverlay(overlay);
-  allOverlays.push(overlay);   // ← NEW
+  allOverlays.push(overlay);
 
-  // --------------------
-  // SET COMMON VARIABLES
   const ctx = map.getTargetElement().id;
   let pendingCoord = null;
   let suppressNextClick = false;
   let filteredItems = [];
 
-  // --------------------
-  // CONTEXT MENU LUT
   const items = [
     ['Toggle OSM',   toggleOSM,   ['mapAerial', 'mapOSM']],
     ['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
   ];
-
-  // --------------------
-  // ENGINE
 
   function matches(i) {
     const tags = Array.isArray(i[2]) ? i[2] : [i[2]];
     return tags.includes(ctx);
   }
 
-  function close() {
-    overlay.setPosition(undefined);
-    pendingCoord = null;
-  }
-
-  function showOverlay(coord, html) {
+  function showResult(coord, html) {
     pendingCoord = coord;
     overlay.setPosition(coord);
     overlay.getElement().innerHTML = html;
   }
 
-  function renderMenu() {
+  function renderMenu(x, y) {
     filteredItems = items.filter(matches);
-    const html = `
+    menuEl.innerHTML = `
       <ul role="menu">
         ${filteredItems.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
       </ul>
     `;
-    showOverlay(pendingCoord, html);
+    menuEl.style.left = x + 'px';
+    menuEl.style.top  = y + 'px';
+    menuEl.style.display = 'block';
+    activeMenuEl = menuEl;
   }
 
   function onContextMenu(e) {
     e.preventDefault();
     suppressNextClick = true;
     pendingCoord = e.coordinate;
-    closeAllMenus();           // ← NEW
-    renderMenu();
+    closeAllMenus();
+    renderMenu(e.clientX, e.clientY);
   }
 
-  function onMenuClick(e) {
+  menuEl.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
     if (!el || !pendingCoord) return;
     const idx = +el.dataset.action;
     if (filteredItems[idx]) filteredItems[idx][1](pendingCoord);
-    close();
-  }
-
-  map.on('contextmenu', onContextMenu);
-  overlay.getElement().addEventListener('click', onMenuClick);
-  document.addEventListener('click', (e) => {
-    if (suppressNextClick) {
-      suppressNextClick = false;
-      return;
-    }
-    if (overlay.getPosition() && !overlay.getElement().contains(e.target)) close();
+    closeAllMenus();
   });
 
-  // --------------------
-  // ACTIONS
+  map.on('contextmenu', onContextMenu);
 
+  document.addEventListener('click', (e) => {
+    if (suppressNextClick) { suppressNextClick = false; return; }
+    if (activeMenuEl && !activeMenuEl.contains(e.target)) closeAllMenus();
+    if (overlay.getPosition() && !overlay.getElement().contains(e.target))
+      overlay.setPosition(undefined);
+  });
+
+  // --- ACTIONS ---
   function getAltitude(coord) {
     const [lng, lat] = ol.proj.toLonLat(coord);
-
     const sources = [
       { label: 'Open-Meteo: DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
     ];
-
-    function onFetchDone(results) {
+    Promise.allSettled(
+      sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
+    ).then(results => {
       const lines = results.map((r, i) =>
         r.status === 'fulfilled'
           ? `⛰️ ${r.value.toFixed(1)} m<br>${sources[i].label}`
           : `? ${sources[i].label}`
       ).join('<br>');
-
-      showOverlay(coord, `<div>${lines}</div>`);
-    }
-
-    Promise.allSettled(
-      sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
-    ).then(onFetchDone);
+      showResult(coord, `<div>${lines}</div>`);
+    });
   }
 }
 
 // END CONTEXTMENU
 
-// --- OSM toggle ---
 function toggleOSM() {
   const mOSM = document.getElementById('mapOSM');
   const visible = getComputedStyle(mOSM).display !== 'none';
