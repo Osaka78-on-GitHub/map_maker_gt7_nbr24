@@ -20,6 +20,12 @@
 @media (orientation: portrait) {
   body { flex-direction: column; }
 }
+@media (pointer: coarse) {
+  button,
+  .contextmenu li {
+    padding: calc(1/2*1ch) calc(1/2*1ch);
+  }
+}   
 body {
   background: var(--color_min);
   color: var(--color_max);  
@@ -59,6 +65,7 @@ log {
 }
 .contextmenu {
   max-width: 21ch;
+  padding: 0 calc(1/2*1ch);
   overflow-wrap: break-word;
   background: var(--color_min);
 }
@@ -71,7 +78,7 @@ log {
   list-style: none;
 }
 .contextmenu li {
-  padding: 0 calc(1/2*1ch);
+  padding: 0;
 }
 #panel {
   background: var(--color_min);
