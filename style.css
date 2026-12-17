@@ -90,6 +90,7 @@ log {
   display: flex;
   flex-direction: column;
   gap: 0 1ch;
+  align-items: flex-start;
 }
 #panel {
   background: var(--color_min);
