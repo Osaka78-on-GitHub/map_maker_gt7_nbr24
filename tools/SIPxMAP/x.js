@@ -1,23 +1,19 @@
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
-
 export function mainmenu() {
+  let mainmenuAutohide;
+  const mainmenu = document.getElementById('mainmenu');
 
-// --- autohide mainmenu
-let mainmenuAutohide;
-const mainmenu = document.getElementById('mainmenu');
-
-document.addEventListener('pointerdown', (e) => {
-  if (e.clientY < 60) {
-    mainmenu.style.display = 'flex';
-    clearTimeout(mainmenuAutohide);
-    mainmenuAutohide = setTimeout(() => {
-      mainmenu.style.display = 'none';
-    }, 8000);
-  }
-}, { capture: true });
-  
+  document.addEventListener('pointerdown', (e) => {
+    if (e.clientY < 60) {
+      mainmenu.style.display = 'flex';
+      clearTimeout(mainmenuAutohide);
+      mainmenuAutohide = setTimeout(() => {
+        mainmenu.style.display = 'none';
+      }, 8000);
+    }
+  }, { capture: true });
 }
 // MAIN MENU END
 
@@ -32,20 +28,17 @@ export function contextmenu(map) {
 
   // --------------------
   // SET COMMON VARIABLES
-
   const ctx = map.getTargetElement().id;
   let pendingCoord = null;
-  let dismissTimer = null;
   let suppressNextClick = false;
   let filteredItems = [];
-  const DTOms = 3000;
 
   // --------------------
   // CONTEXT MENU LUT
   // [context(s), func, label]
   const items = [
-[['mapAerial', 'mapOSM'], toggleOSM, 'OSM'],
-[['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude'],
+    [['mapAerial', 'mapOSM'], toggleOSM, 'OSM'],
+    [['mapAerial', 'mapOSM'], getAltitude, 'Get Altitude'],
   ];
 
   // --------------------
@@ -56,16 +49,12 @@ export function contextmenu(map) {
     return tags.includes(ctx);
   }
 
-  function scheduleDismiss(ms) {
-    clearTimeout(dismissTimer);
-    dismissTimer = setTimeout(() => {
-      overlay.setPosition(undefined);
-      pendingCoord = null;
-    }, ms);
+  function close() {
+    overlay.setPosition(undefined);
+    pendingCoord = null;
   }
 
   function showOverlay(coord, html) {
-    clearTimeout(dismissTimer);
     pendingCoord = coord;
     overlay.setPosition(coord);
     overlay.getElement().innerHTML = html;
@@ -93,6 +82,7 @@ export function contextmenu(map) {
     if (!el || !pendingCoord) return;
     const idx = +el.dataset.action;
     if (filteredItems[idx]) filteredItems[idx][1](pendingCoord);
+    close();
   }
 
   function onMapClick() {
@@ -100,22 +90,17 @@ export function contextmenu(map) {
       suppressNextClick = false;
       return;
     }
-    if (overlay.getPosition()) scheduleDismiss(DTOms);
+    if (overlay.getPosition()) close();
   }
 
   function onMouseLeave() {
-    scheduleDismiss(DTOms);
-  }
-
-  function onMouseEnter() {
-    clearTimeout(dismissTimer);
+    close();
   }
 
   map.on('contextmenu', onContextMenu);
   map.on('click', onMapClick);
   overlay.getElement().addEventListener('click', onMenuClick);
   overlay.getElement().addEventListener('mouseleave', onMouseLeave);
-  overlay.getElement().addEventListener('mouseenter', onMouseEnter);
 
   // --------------------
   // ACTIONS
@@ -134,14 +119,14 @@ export function contextmenu(map) {
           : `? ${sources[i].label}`
       ).join('<br>');
 
-      showOverlay(pendingCoord, `<div>${lines}</div>`);
+      showOverlay(coord, `<div>${lines}</div>`);
     }
 
     Promise.allSettled(
       sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
     ).then(onFetchDone);
   }
-}   
+}
 
 // END CONTEXTMENU
 
