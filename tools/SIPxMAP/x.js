@@ -37,9 +37,9 @@ document.addEventListener('pointerdown', (e) => {
     }, 8000);
   }
 }, { capture: true });
-// MENU END
 
 }
+// MENU END
 
 export function contextmenu(map) {
   // --------------------
