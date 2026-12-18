@@ -11,6 +11,7 @@ function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
   if (activeMenuEl) {
+    activeMenuEl.setAttribute('aria-hidden', 'true');
     activeMenuEl.style.display = 'none';
     activeMenuEl = null;
   }
@@ -78,6 +79,7 @@ function dispatch(fn, pool) {
 const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
 menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
+menuEl.setAttribute('aria-hidden', 'true');
 document.body.appendChild(menuEl);
 
 // --- SINGLE shared listeners (registered once) ---
@@ -98,6 +100,7 @@ menuEl.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
   if (activeMenuEl && !activeMenuEl.contains(e.target)) {
+    activeMenuEl.setAttribute('aria-hidden', 'true');
     activeMenuEl.style.display = 'none';
     activeMenuEl = null;
   }
@@ -130,17 +133,23 @@ export function mainmenu() {
   // --- dropdown
   const list = document.createElement('ul');
   list.className = 'menu';
+  list.id = 'mainmenu-list';
+  list.setAttribute('aria-hidden', 'true');
   mainmenu.appendChild(list);
 
   function render() {
     list.innerHTML = buildItems('mainmenu');
     list.style.display = 'block';
+    list.removeAttribute('aria-hidden');
     activeMenuEl = list;
+    btn.setAttribute('aria-expanded', 'true');
   }
 
   function close() {
     list.style.display = 'none';
+    list.setAttribute('aria-hidden', 'true');
     activeMenuEl = null;
+    btn.setAttribute('aria-expanded', 'false');
   }
 
   list.addEventListener('click', (e) => {
@@ -152,6 +161,8 @@ export function mainmenu() {
   });
 
   const btn = document.querySelector('#mainmenu button');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'mainmenu-list');
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
@@ -187,6 +198,7 @@ export function contextmenu(map) {
     menuEl.style.left = x + 'px';
     menuEl.style.top  = y + 'px';
     menuEl.style.display = 'block';
+    menuEl.removeAttribute('aria-hidden');
     activeMenuEl = menuEl;
   }
 
@@ -203,6 +215,7 @@ export function contextmenu(map) {
   let pdX, pdY;
   map.on('pointerdown', (e) => {
     if (activeMenuEl) {
+      activeMenuEl.setAttribute('aria-hidden', 'true');
       activeMenuEl.style.display = 'none';
       activeMenuEl = null;
     }
@@ -238,7 +251,7 @@ function getAltitude(coord, overlay) {
     ).join('<br>');
     allPendingCoords[idx] = coord;
     overlay.setPosition(coord);
-    overlay.getElement().innerHTML = `<div>${lines}</div>`;
+    overlay.getElement().innerHTML = `<div aria-live="polite">${lines}</div>`;
   });
 }
 
