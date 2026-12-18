@@ -20,8 +20,6 @@ function closeAllMenus() {
   if (list) list.style.display = 'none';
 }
 
-
-
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
@@ -78,37 +76,38 @@ function dispatch(fn, pool) {
   if (actions[fn]) actions[fn](...a);
 }
 
-// add after dispatch():
-function keyNav(container, onClose, onReturn) {
-  container.addEventListener('keydown', (e) => {
-    const items = [...container.querySelectorAll('[role="menuitem"]')];
-    const cur = items.indexOf(document.activeElement);
-    const next = (d) => items[(cur + d + items.length) % items.length].focus();
-    switch (e.key) {
-      case 'ArrowDown': e.preventDefault(); next(1); break;
-      case 'ArrowUp':   e.preventDefault(); next(-1); break;
-      case 'Home':      e.preventDefault(); items[0].focus(); break;
-      case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
-      case 'Escape':    e.preventDefault(); onClose(); onReturn(); break;
-      case 'Enter':
-      case ' ':         e.preventDefault();
-                        document.activeElement.click(); break;
-      // need RL arrow keys
-    }
-  });
-}   
+// --- KEYBOARD NAV (one system, reads activeMenuEl) ---
+document.addEventListener('keydown', (e) => {
+  if (!activeMenuEl) return;
+  const items = [...activeMenuEl.querySelectorAll('[role="menuitem"]')];
+  const cur = items.indexOf(document.activeElement);
+  const next = (d) => items[(cur + d + items.length) % items.length].focus();
+  switch (e.key) {
+    case 'ArrowDown': e.preventDefault(); next(1); break;
+    case 'ArrowUp':   e.preventDefault(); next(-1); break;
+    case 'Home':      e.preventDefault(); items[0].focus(); break;
+    case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
+    case 'Escape':    e.preventDefault();
+      activeMenuEl.setAttribute('aria-hidden', 'true');
+      activeMenuEl.style.display = 'none';
+      activeMenuEl = null;
+      break;
+    case 'Enter':
+    case ' ':         e.preventDefault();
+      document.activeElement.click(); break;
+    // case 'ArrowRight':  // TODO: navigate between menus
+    // case 'ArrowLeft':   // TODO: navigate between menus
+    // case 'Shift+F10':   // TODO: summon context menu
+  }
+});
+// KEYBOARD NAV END
+
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
 menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
 menuEl.setAttribute('aria-hidden', 'true');
 document.body.appendChild(menuEl);
-//for review - keynav
-keyNav(menuEl, () => {
-  menuEl.setAttribute('aria-hidden', 'true');
-  menuEl.style.display = 'none';
-  activeMenuEl = null;
-}, () => {});   
 
 // --- SINGLE shared listeners (registered once) ---
 menuEl.addEventListener('click', (e) => {
@@ -171,8 +170,6 @@ export function mainmenu() {
   list.id = 'mainmenu-list';
   list.setAttribute('aria-hidden', 'true');
   mainmenu.appendChild(list);
-  keyNav(list, close, () => btn.focus());
-  
 
   function render() {
     list.innerHTML = buildItems('mainmenu');
@@ -189,8 +186,8 @@ export function mainmenu() {
     activeMenuEl = null;
     btn.setAttribute('aria-expanded', 'false');
     mainmenuAutohide = setTimeout(() => {
-    mainmenu.style.display = 'none';
-  }, timeout);
+      mainmenu.style.display = 'none';
+    }, timeout);
   }
 
   list.addEventListener('click', (e) => {
