@@ -18,6 +18,33 @@ function closeAllMenus() {
   if (list) list.style.display = 'none';
 }
 
+// ROUTING TABLE
+const fname = [
+  "toggleOSM",
+  "getAltitude",
+  "enterWorld",
+];
+const label = [
+  {label: "Toggle OSM",   fname: "toggleOSM"},
+  {label: "Get Altitude", fname: "getAltitude"},
+  {label: "World",        fname: "enterWorld"},
+];
+const tag = [
+  {tag: "mapAerial", fname: "toggleOSM"},
+  {tag: "mapAerial", fname: "getAltitude"},
+  {tag: "mapOSM",    fname: "toggleOSM"},
+  {tag: "mapOSM",    fname: "getAltitude"},
+  {tag: "mainmenu",  fname: "enterWorld"},
+];
+const actions = { toggleOSM, getAltitude, enterWorld };
+function getItemsFor(ctx) {
+  return tag.filter(t => t.tag === ctx).map(t => t.fname);
+}
+function getLabel(fn) {
+  return label.find(l => l.fname === fn)?.label || fn;
+}
+// ROUTING TABLE END
+
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
@@ -28,13 +55,12 @@ document.body.appendChild(menuEl);
 menuEl.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
-  const idx = +el.dataset.action;
+  const fn = el.dataset.action;
   for (let i = 0; i < allOverlays.length; i++) {
     if (allPendingCoords[i] !== null) {
       const coord = allPendingCoords[i];
       const overlay = allOverlays[i];
-      const filtered = overlay._filteredItems;
-      if (filtered[idx]) filtered[idx][1](coord, overlay);
+      if (actions[fn]) actions[fn](coord, overlay);
       closeAllMenus();
       return;
     }
@@ -70,19 +96,10 @@ export function mainmenu() {
   list.className = 'menu';
   mainmenu.appendChild(list);
 
-
-
-  let filteredItems = [];
-
-  function matches(i) {
-    const tags = Array.isArray(i[2]) ? i[2] : [i[2]];
-    return tags.includes('mainmenu');
-  }
-
   function render() {
-    filteredItems = items.filter(matches);
-    list.innerHTML = filteredItems
-      .map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`)
+    const fns = getItemsFor('mainmenu');
+    list.innerHTML = fns
+      .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
       .join('');
     list.style.display = 'block';
   }
@@ -94,8 +111,8 @@ export function mainmenu() {
   list.addEventListener('click', (e) => {
     const li = e.target.closest('[data-action]');
     if (!li) return;
-    const idx = +li.dataset.action;
-    if (filteredItems[idx]) filteredItems[idx][1]();
+    const fn = li.dataset.action;
+    if (actions[fn]) actions[fn]();
     close();
   });
 
@@ -111,8 +128,6 @@ export function mainmenu() {
 }
 // MAIN MENU END
 
-
-
 export function contextmenu(map) {
   // --- altitude result still uses ol.Overlay (tracks map coord) ---
   const overlay = new ol.Overlay({ element: document.createElement('div') });
@@ -125,19 +140,11 @@ export function contextmenu(map) {
 
   const ctx = map.getTargetElement().id;
 
-
-
-  function matches(i) {
-    const tags = Array.isArray(i[2]) ? i[2] : [i[2]];
-    return tags.includes(ctx);
-  }
-
   function renderMenu(x, y) {
-    const filtered = items.filter(matches);
-    overlay._filteredItems = filtered;
+    const fns = getItemsFor(ctx);
     menuEl.innerHTML = `
       <ul role="menu">
-        ${filtered.map((i, idx) => `<li role="menuitem" data-action="${idx}">${i[0]}</li>`).join('')}
+        ${fns.map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`).join('')}
       </ul>
     `;
     menuEl.style.left = x + 'px';
@@ -158,19 +165,11 @@ export function contextmenu(map) {
 }
 // END CONTEXTMENU
 
-
-
 // --- ACTIONS ---
-
-  const items = [
-    ['Toggle OSM', toggleOSM, ['mapAerial', 'mapOSM']],
-    ['Get Altitude', getAltitude, ['mapAerial', 'mapOSM']],
-    ['World', enterWorld, ['mainmenu']],
-  ];
-
 function enterWorld() {
   // stub
 }
+
 function getAltitude(coord, overlay) {
   const idx = allOverlays.indexOf(overlay);
   const [lng, lat] = ol.proj.toLonLat(coord);
