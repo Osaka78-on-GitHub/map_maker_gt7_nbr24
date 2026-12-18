@@ -118,7 +118,6 @@ export function mainmenu() {
   // --- autohide
   let mainmenuAutohide;
   const mainmenu = document.getElementById('mainmenu');
-//xxx
   mainmenu.addEventListener('pointerenter', () => {
     clearTimeout(mainmenuAutohide);
 });
@@ -127,7 +126,6 @@ export function mainmenu() {
       mainmenu.style.display = 'none';
     }, 8000);
   });   
-//xxx
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
       if (mainmenu.style.display === 'none') suppressNextClick = true;
@@ -159,6 +157,9 @@ export function mainmenu() {
     list.setAttribute('aria-hidden', 'true');
     activeMenuEl = null;
     btn.setAttribute('aria-expanded', 'false');
+    mainmenuAutohide = setTimeout(() => {
+    mainmenu.style.display = 'none';
+  }, 8000);
   }
 
   list.addEventListener('click', (e) => {
@@ -179,6 +180,7 @@ export function mainmenu() {
     else {
       closeAllMenus();
       render();
+      clearTimeout(mainmenuAutohide);
     }
   });
 
