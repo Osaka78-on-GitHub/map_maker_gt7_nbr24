@@ -183,13 +183,20 @@ export function contextmenu(map) {
 
   map.on('contextmenu', onContextMenu);
 
-  map.on('pointerdown', () => {
+  let pdX, pdY;
+  map.on('pointerdown', (e) => {
     if (activeMenuEl) {
       activeMenuEl.style.display = 'none';
       activeMenuEl = null;
     }
+    pdX = e.originalEvent.clientX;
+    pdY = e.originalEvent.clientY;
   });
-}
+  map.on('pointerup', (e) => {
+    const dx = e.originalEvent.clientX - pdX;
+    const dy = e.originalEvent.clientY - pdY;
+    if (Math.hypot(dx, dy) > 5) suppressNextClick = true;
+  });   
 // END CONTEXTMENU
 
 // --- ACTIONS ---
