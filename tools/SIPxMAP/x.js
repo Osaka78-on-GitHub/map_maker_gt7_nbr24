@@ -101,6 +101,10 @@ document.addEventListener('click', (e) => {
     activeMenuEl.style.display = 'none';
     activeMenuEl = null;
   }
+  const bar = document.getElementById('mainmenu');
+  if (bar && bar.style.display !== 'none' && !bar.contains(e.target)) {
+    bar.style.display = 'none';
+  }
   allOverlays.forEach(o => {
     if (o.getPosition() && !o.getElement().contains(e.target))
       o.setPosition(undefined);
