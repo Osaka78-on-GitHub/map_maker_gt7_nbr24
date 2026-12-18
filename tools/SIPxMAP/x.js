@@ -196,7 +196,8 @@ export function contextmenu(map) {
     const dx = e.originalEvent.clientX - pdX;
     const dy = e.originalEvent.clientY - pdY;
     if (Math.hypot(dx, dy) > 5) suppressNextClick = true;
-  });   
+  }); 
+}  
 // END CONTEXTMENU
 
 // --- ACTIONS ---
