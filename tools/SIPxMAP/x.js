@@ -155,6 +155,12 @@ export function mainmenu() {
       render();
     }
   });
+
+  // announce on load
+  mainmenu.style.display = 'flex';
+  mainmenuAutohide = setTimeout(() => {
+    mainmenu.style.display = 'none';
+  }, 8000);
 }
 // MAIN MENU END
 
