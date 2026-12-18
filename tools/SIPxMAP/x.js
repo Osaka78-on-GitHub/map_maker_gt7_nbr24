@@ -6,6 +6,7 @@ let allOverlays = [];
 let allPendingCoords = [];
 let activeMenuEl = null;
 let suppressNextClick = false;
+const timeout = 8000
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
@@ -124,7 +125,7 @@ export function mainmenu() {
   mainmenu.addEventListener('pointerleave', () => {
     mainmenuAutohide = setTimeout(() => {
       mainmenu.style.display = 'none';
-    }, 8000);
+    }, timeout);
   });   
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
@@ -133,7 +134,7 @@ export function mainmenu() {
       clearTimeout(mainmenuAutohide);
       mainmenuAutohide = setTimeout(() => {
         mainmenu.style.display = 'none';
-      }, 8000);
+      }, timeout);
     }
   }, { capture: true });
 
@@ -159,7 +160,7 @@ export function mainmenu() {
     btn.setAttribute('aria-expanded', 'false');
     mainmenuAutohide = setTimeout(() => {
     mainmenu.style.display = 'none';
-  }, 8000);
+  }, timeout);
   }
 
   list.addEventListener('click', (e) => {
@@ -188,7 +189,7 @@ export function mainmenu() {
   mainmenu.style.display = 'flex';
   mainmenuAutohide = setTimeout(() => {
     mainmenu.style.display = 'none';
-  }, 8000);
+  }, timeout);
 }
 // MAIN MENU END
 
