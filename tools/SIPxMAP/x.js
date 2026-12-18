@@ -118,6 +118,7 @@ export function mainmenu() {
 
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
+      if (mainmenu.style.display === 'none') suppressNextClick = true;
       mainmenu.style.display = 'flex';
       clearTimeout(mainmenuAutohide);
       mainmenuAutohide = setTimeout(() => {
@@ -153,6 +154,7 @@ export function mainmenu() {
   const btn = document.querySelector('#mainmenu button');
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
+    if (suppressNextClick) { suppressNextClick = false; return; }
     if (list.style.display === 'block') close();
     else {
       closeAllMenus();
