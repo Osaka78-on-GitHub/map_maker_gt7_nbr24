@@ -20,6 +20,8 @@ function closeAllMenus() {
   if (list) list.style.display = 'none';
 }
 
+
+
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
@@ -66,7 +68,7 @@ function getLabel(fn) {
 }
 function buildItems(ctx) {
   return getItemsFor(ctx)
-    .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
+    .map(fn => `<li role="menuitem" tabindex="-1" data-action="${fn}">${getLabel(fn)}</li>`)
     .join('');
 }
 function dispatch(fn, pool) {
@@ -76,12 +78,37 @@ function dispatch(fn, pool) {
   if (actions[fn]) actions[fn](...a);
 }
 
+// add after dispatch():
+function keyNav(container, onClose, onReturn) {
+  container.addEventListener('keydown', (e) => {
+    const items = [...container.querySelectorAll('[role="menuitem"]')];
+    const cur = items.indexOf(document.activeElement);
+    const next = (d) => items[(cur + d + items.length) % items.length].focus();
+    switch (e.key) {
+      case 'ArrowDown': e.preventDefault(); next(1); break;
+      case 'ArrowUp':   e.preventDefault(); next(-1); break;
+      case 'Home':      e.preventDefault(); items[0].focus(); break;
+      case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
+      case 'Escape':    e.preventDefault(); onClose(); onReturn(); break;
+      case 'Enter':
+      case ' ':         e.preventDefault();
+                        document.activeElement.click(); break;
+      // need RL arrow keys
+    }
+  });
+}   
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
 menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
 menuEl.setAttribute('aria-hidden', 'true');
 document.body.appendChild(menuEl);
+//for review - keynav
+keyNav(menuEl, () => {
+  menuEl.setAttribute('aria-hidden', 'true');
+  menuEl.style.display = 'none';
+  activeMenuEl = null;
+}, () => {});   
 
 // --- SINGLE shared listeners (registered once) ---
 menuEl.addEventListener('click', (e) => {
@@ -144,6 +171,8 @@ export function mainmenu() {
   list.id = 'mainmenu-list';
   list.setAttribute('aria-hidden', 'true');
   mainmenu.appendChild(list);
+  keyNav(list, close, () => btn.focus());
+  
 
   function render() {
     list.innerHTML = buildItems('mainmenu');
@@ -151,6 +180,7 @@ export function mainmenu() {
     list.removeAttribute('aria-hidden');
     activeMenuEl = list;
     btn.setAttribute('aria-expanded', 'true');
+    list.querySelector('[tabindex]').focus();
   }
 
   function close() {
@@ -212,6 +242,7 @@ export function contextmenu(map) {
     menuEl.style.display = 'block';
     menuEl.removeAttribute('aria-hidden');
     activeMenuEl = menuEl;
+    menuEl.querySelector('[tabindex]').focus();
   }
 
   function onContextMenu(e) {
