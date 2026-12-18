@@ -182,6 +182,13 @@ export function contextmenu(map) {
   }
 
   map.on('contextmenu', onContextMenu);
+
+  map.on('pointerdown', () => {
+    if (activeMenuEl) {
+      activeMenuEl.style.display = 'none';
+      activeMenuEl = null;
+    }
+  });
 }
 // END CONTEXTMENU
 
@@ -226,4 +233,4 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}
+}   
