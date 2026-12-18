@@ -21,9 +21,17 @@ function closeAllMenus() {
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
-    tags: { label: "Toggle OSM", longname: "Toggle OpenStreetMap" } },
+    tags: { 
+      label: "Toggle OSM", 
+      longname: "Toggle OpenStreetMap",
+    }
+  },
   { ID: 2, funcname: "getAltitude",
-    tags: { label: "Get Altitude" } },
+    tags: { 
+      label: "Get Altitude",
+      args: "coord, overlay",
+    }
+  },
   { ID: 3, funcname: "enterWorld",
     tags: { label: "World" } },
 ];
@@ -54,6 +62,17 @@ function getLabel(fn) {
   const node = nodes.find(n => n.funcname === fn);
   return node?.tags?.label || fn;
 }
+function buildItems(ctx) {
+  return getItemsFor(ctx)
+    .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
+    .join('');
+}
+function dispatch(fn, pool) {
+  const node = nodes.find(n => n.funcname === fn);
+  const args = node?.tags?.args;
+  const a = args ? args.split(",").map(k => pool[k.trim()]) : [];
+  if (actions[fn]) actions[fn](...a);
+}
 
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
@@ -68,9 +87,8 @@ menuEl.addEventListener('click', (e) => {
   const fn = el.dataset.action;
   for (let i = 0; i < allOverlays.length; i++) {
     if (allPendingCoords[i] !== null) {
-      const coord = allPendingCoords[i];
-      const overlay = allOverlays[i];
-      if (actions[fn]) actions[fn](coord, overlay);
+      const pool = { coord: allPendingCoords[i], overlay: allOverlays[i] };
+      dispatch(fn, pool);
       closeAllMenus();
       return;
     }
@@ -107,10 +125,7 @@ export function mainmenu() {
   mainmenu.appendChild(list);
 
   function render() {
-    const fns = getItemsFor('mainmenu');
-    list.innerHTML = fns
-      .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
-      .join('');
+    list.innerHTML = buildItems('mainmenu');
     list.style.display = 'block';
   }
 
@@ -122,7 +137,7 @@ export function mainmenu() {
     const li = e.target.closest('[data-action]');
     if (!li) return;
     const fn = li.dataset.action;
-    if (actions[fn]) actions[fn]();
+    dispatch(fn, {});
     close();
   });
 
@@ -151,12 +166,7 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
   function renderMenu(x, y) {
-    const fns = getItemsFor(ctx);
-    menuEl.innerHTML = `
-      <ul role="menu">
-        ${fns.map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`).join('')}
-      </ul>
-    `;
+    menuEl.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
     menuEl.style.left = x + 'px';
     menuEl.style.top  = y + 'px';
     menuEl.style.display = 'block';
@@ -216,4 +226,4 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}
+}   
