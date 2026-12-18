@@ -97,7 +97,10 @@ menuEl.addEventListener('click', (e) => {
 
 document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
-  if (activeMenuEl && !activeMenuEl.contains(e.target)) closeAllMenus();
+  if (activeMenuEl && !activeMenuEl.contains(e.target)) {
+    activeMenuEl.style.display = 'none';
+    activeMenuEl = null;
+  }
   allOverlays.forEach(o => {
     if (o.getPosition() && !o.getElement().contains(e.target))
       o.setPosition(undefined);
@@ -127,10 +130,12 @@ export function mainmenu() {
   function render() {
     list.innerHTML = buildItems('mainmenu');
     list.style.display = 'block';
+    activeMenuEl = list;
   }
 
   function close() {
     list.style.display = 'none';
+    activeMenuEl = null;
   }
 
   list.addEventListener('click', (e) => {
