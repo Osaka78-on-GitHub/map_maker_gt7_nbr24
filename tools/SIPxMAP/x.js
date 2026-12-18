@@ -54,11 +54,6 @@ function getLabel(fn) {
   const node = nodes.find(n => n.funcname === fn);
   return node?.tags?.label || fn;
 }
-function buildItems(ctx) {
-  return getItemsFor(ctx)
-    .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
-    .join('');
-}
 
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
@@ -112,7 +107,10 @@ export function mainmenu() {
   mainmenu.appendChild(list);
 
   function render() {
-    list.innerHTML = buildItems('mainmenu');
+    const fns = getItemsFor('mainmenu');
+    list.innerHTML = fns
+      .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
+      .join('');
     list.style.display = 'block';
   }
 
@@ -141,8 +139,8 @@ export function mainmenu() {
 // MAIN MENU END
 
 export function contextmenu(map) {
-  // --- altitude result still uses ol.Overlay (tracks map coord) ---
-  const overlay = new ol.Overlay({ element: document.createElement('div') });
+
+  const overlay = new ol.Overlay({ element: document.createElement('div') }); // <- getAltitude needs this
   overlay.getElement().classList.add('contextmenu');
   map.addOverlay(overlay);
 
@@ -153,7 +151,12 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
   function renderMenu(x, y) {
-    menuEl.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
+    const fns = getItemsFor(ctx);
+    menuEl.innerHTML = `
+      <ul role="menu">
+        ${fns.map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`).join('')}
+      </ul>
+    `;
     menuEl.style.left = x + 'px';
     menuEl.style.top  = y + 'px';
     menuEl.style.display = 'block';
@@ -213,4 +216,4 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}   
+}
