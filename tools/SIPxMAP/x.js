@@ -54,6 +54,11 @@ function getLabel(fn) {
   const node = nodes.find(n => n.funcname === fn);
   return node?.tags?.label || fn;
 }
+function buildItems(ctx) {
+  return getItemsFor(ctx)
+    .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
+    .join('');
+}
 
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
@@ -107,10 +112,7 @@ export function mainmenu() {
   mainmenu.appendChild(list);
 
   function render() {
-    const fns = getItemsFor('mainmenu');
-    list.innerHTML = fns
-      .map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`)
-      .join('');
+    list.innerHTML = buildItems('mainmenu');
     list.style.display = 'block';
   }
 
@@ -151,12 +153,7 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
   function renderMenu(x, y) {
-    const fns = getItemsFor(ctx);
-    menuEl.innerHTML = `
-      <ul role="menu">
-        ${fns.map(fn => `<li role="menuitem" data-action="${fn}">${getLabel(fn)}</li>`).join('')}
-      </ul>
-    `;
+    menuEl.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
     menuEl.style.left = x + 'px';
     menuEl.style.top  = y + 'px';
     menuEl.style.display = 'block';
