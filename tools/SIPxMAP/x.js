@@ -118,7 +118,16 @@ export function mainmenu() {
   // --- autohide
   let mainmenuAutohide;
   const mainmenu = document.getElementById('mainmenu');
-
+//xxx
+  mainmenu.addEventListener('pointerenter', () => {
+    clearTimeout(mainmenuAutohide);
+});
+  mainmenu.addEventListener('pointerleave', () => {
+    mainmenuAutohide = setTimeout(() => {
+      mainmenu.style.display = 'none';
+    }, 8000);
+  });   
+//xxx
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
       if (mainmenu.style.display === 'none') suppressNextClick = true;
