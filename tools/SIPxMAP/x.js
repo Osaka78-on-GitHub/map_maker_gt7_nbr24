@@ -18,32 +18,42 @@ function closeAllMenus() {
   if (list) list.style.display = 'none';
 }
 
-// ROUTING TABLE
-const fname = [
-  "toggleOSM",
-  "getAltitude",
-  "enterWorld",
+// NODES
+const nodes = [
+  { ID: 1, funcname: "toggleOSM",
+    tags: { label: "Toggle OSM", longname: "Toggle OpenStreetMap" } },
+  { ID: 2, funcname: "getAltitude",
+    tags: { label: "Get Altitude" } },
+  { ID: 3, funcname: "enterWorld",
+    tags: { label: "World" } },
 ];
-const label = [
-  {label: "Toggle OSM",   fname: "toggleOSM"},
-  {label: "Get Altitude", fname: "getAltitude"},
-  {label: "World",        fname: "enterWorld"},
+
+// RELATIONS
+const relations = [
+  { ID: 1,
+    members: [
+      { type: "fn", ref: 1, role: "item" },
+      { type: "fn", ref: 2, role: "item" },
+    ],
+    tags: { type: "menu", mapAerial: true, mapOSM: true } },
+  { ID: 2,
+    members: [
+      { type: "fn", ref: 3, role: "item" },
+    ],
+    tags: { type: "menu", mainmenu: true } },
 ];
-const tag = [
-  {tag: "mapAerial", fname: "toggleOSM"},
-  {tag: "mapAerial", fname: "getAltitude"},
-  {tag: "mapOSM",    fname: "toggleOSM"},
-  {tag: "mapOSM",    fname: "getAltitude"},
-  {tag: "mainmenu",  fname: "enterWorld"},
-];
+// NODES/RELATIONS END
+
 const actions = { toggleOSM, getAltitude, enterWorld };
+
 function getItemsFor(ctx) {
-  return tag.filter(t => t.tag === ctx).map(t => t.fname);
+  const rel = relations.find(r => r.tags[ctx]);
+  return rel ? rel.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
 }
 function getLabel(fn) {
-  return label.find(l => l.fname === fn)?.label || fn;
+  const node = nodes.find(n => n.funcname === fn);
+  return node?.tags?.label || fn;
 }
-// ROUTING TABLE END
 
 // --- PORTAL MENU (one element, shared by both maps) ---
 const menuEl = document.createElement('div');
