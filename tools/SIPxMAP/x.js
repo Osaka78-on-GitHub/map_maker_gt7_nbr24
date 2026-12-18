@@ -35,7 +35,8 @@ const nodes = [
   { ID: 3, funcname: "enterWorld",
     tags: { label: "World" } },
 ];
-
+const nodeIndex = {};
+nodes.forEach(n => nodeIndex[n.funcname] = n);   
 // RELATIONS
 const relations = [
   { ID: 1,
@@ -59,8 +60,7 @@ function getItemsFor(ctx) {
   return rel ? rel.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
 }
 function getLabel(fn) {
-  const node = nodes.find(n => n.funcname === fn);
-  return node?.tags?.label || fn;
+  return nodeIndex[fn]?.tags?.label || fn;
 }
 function buildItems(ctx) {
   return getItemsFor(ctx)
@@ -68,7 +68,7 @@ function buildItems(ctx) {
     .join('');
 }
 function dispatch(fn, pool) {
-  const node = nodes.find(n => n.funcname === fn);
+  const node = nodeIndex[fn];
   const args = node?.tags?.args;
   const a = args ? args.split(",").map(k => pool[k.trim()]) : [];
   if (actions[fn]) actions[fn](...a);
@@ -226,4 +226,4 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}   
+}
