@@ -168,6 +168,7 @@ export function mainmenu() {
   const list = document.createElement('ul');
   list.className = 'menu';
   list.id = 'mainmenu-list';
+  list.setAttribute('role', 'menu');   
   list.setAttribute('aria-hidden', 'true');
   mainmenu.appendChild(list);
 
