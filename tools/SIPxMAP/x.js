@@ -1,5 +1,6 @@
 // version:20261219_1, codename:cssdebacale
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
+// live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
