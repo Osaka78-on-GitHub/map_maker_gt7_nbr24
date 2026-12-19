@@ -1,6 +1,6 @@
-// version:20261219_5
+// version:20261219_6
 // codename:cssdebacale
-// changelog:working on name clarification with aria etc etc etc in mind (menu, menuitem, contextmenu, mainmenu, menuEl). Start of new class '.overlay'.
+// changelog:resolve contextmenu name clash.
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
@@ -51,7 +51,7 @@ const relations = [
       { type: "fn", ref: 1, role: "item" },
       { type: "fn", ref: 2, role: "item" },
     ],
-    tags: { type: "menu", mapAerial: true, mapOSM: true } },
+    tags: { type: "menu", mapAerial: true, mapOSM: true, contextmenu: true } },
   { ID: 2,
     members: [
       { type: "fn", ref: 3, role: "item" },
@@ -108,14 +108,14 @@ document.addEventListener('keydown', (e) => {
 // KEYBOARD NAV END
 
 // --- PORTAL MENU (one element, shared by both maps) ---
-const contextmenu = document.createElement('div');
-contextmenu.className = 'contextmenu';
-contextmenu.style.cssText = 'position:fixed;z-index:99999;display:none;';
-contextmenu.inert = true;
-document.body.appendChild(contextmenu);
+const cxMenu = document.createElement('div');
+cxMenu.className = 'contextmenu';
+cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;';
+cxMenu.inert = true;
+document.body.appendChild(cxMenu);
 
 // --- SINGLE shared listeners (registered once) ---
-contextmenu.addEventListener('click', (e) => {
+cxMenu.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
   const fn = el.dataset.action;
@@ -148,23 +148,23 @@ document.addEventListener('click', (e) => {
 
 export function mainmenu() {
   // --- autohide
-  let mainmenuAutohide;
-  const mainmenu = document.getElementById('mainmenu');
-  mainmenu.addEventListener('pointerenter', () => {
-    clearTimeout(mainmenuAutohide);
+  let mnMenuAutohide;
+  const mnMenu = document.getElementById('mainmenu');
+  mnMenu.addEventListener('pointerenter', () => {
+    clearTimeout(mnMenuAutohide);
 });
-  mainmenu.addEventListener('pointerleave', () => {
-    mainmenuAutohide = setTimeout(() => {
-      mainmenu.style.display = 'none';
+  mnMenu.addEventListener('pointerleave', () => {
+    mnMenuAutohide = setTimeout(() => {
+      mnMenu.style.display = 'none';
     }, timeout);
   });   
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
-      if (mainmenu.style.display === 'none') suppressNextClick = true;
-      mainmenu.style.display = 'flex';
-      clearTimeout(mainmenuAutohide);
-      mainmenuAutohide = setTimeout(() => {
-        mainmenu.style.display = 'none';
+      if (mnMenu.style.display === 'none') suppressNextClick = true;
+      mnMenu.style.display = 'flex';
+      clearTimeout(mnMenuAutohide);
+      mnMenuAutohide = setTimeout(() => {
+        mnMenu.style.display = 'none';
       }, timeout);
     }
   }, { capture: true });
@@ -174,7 +174,7 @@ export function mainmenu() {
   list.id = 'mainmenulist';
   list.setAttribute('role', 'menu');   
   list.inert = true;
-  mainmenu.appendChild(list);
+  mnMenu.appendChild(list);
 
   function render() {
     list.innerHTML = buildItems('mainmenu');
@@ -190,8 +190,8 @@ export function mainmenu() {
     list.inert = true;
     activeMenu = null;
     btn.setAttribute('aria-expanded', 'false');
-    mainmenuAutohide = setTimeout(() => {
-      mainmenu.style.display = 'none';
+    mnMenuAutohide = setTimeout(() => {
+      mnMenu.style.display = 'none';
     }, timeout);
   }
 
@@ -213,14 +213,14 @@ export function mainmenu() {
     else {
       closeAllMenus();
       render();
-      clearTimeout(mainmenuAutohide);
+      clearTimeout(mnMenuAutohide);
     }
   });
 
   // announce on load
-  mainmenu.style.display = 'flex';
-  mainmenuAutohide = setTimeout(() => {
-    mainmenu.style.display = 'none';
+  mnMenu.style.display = 'flex';
+  mnMenuAutohide = setTimeout(() => {
+    mnMenu.style.display = 'none';
   }, timeout);
 }
 // MAIN MENU END
@@ -238,13 +238,13 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
   function renderMenu(x, y) {
-    contextmenu.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
-    contextmenu.style.left = x + 'px';
-    contextmenu.style.top  = y + 'px';
-    contextmenu.style.display = 'block';
-    contextmenu.inert = false;
-    activeMenu = contextmenu;
-    contextmenu.querySelector('[tabindex]').focus();
+    cxMenu.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
+    cxMenu.style.left = x + 'px';
+    cxMenu.style.top  = y + 'px';
+    cxMenu.style.display = 'block';
+    cxMenu.inert = false;
+    activeMenu = cxMenu;
+    cxMenu.querySelector('[tabindex]').focus();
   }
 
   function onContextMenu(e) {
@@ -255,7 +255,7 @@ export function contextmenu(map) {
     renderMenu(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
-  map.on('contextmenu', onContextMenu);
+  map.on('cxMenu', onContextMenu);
 
   let pdX, pdY;
   map.on('pointerdown', (e) => {
