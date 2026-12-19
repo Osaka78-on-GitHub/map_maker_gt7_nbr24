@@ -19,6 +19,24 @@ body {
   color: var(--color_max);  
   display: flex;
 }
+button {
+  background: var(--color_2);
+  border: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  padding: calc(1/2*1ch) calc(1/2*1ch);
+}
+button:hover {
+  background: var(--color_3);
+}
+button.active {
+  background: var(--color_3);
+}
+button:focus-visible {
+  outline: 2px solid var(--color_3);
+  outline-offset: 2px;
+}   
 input {
   background: var(--color_1);
   border: none;
@@ -36,38 +54,40 @@ log {
   overflow-wrap: anywhere;
   overflow-y: auto;
 }
-button {
-  background: var(--color_2);
-  border: none;
-  color: inherit;
-  font: inherit;
-  outline: none;
+.contextmenu {
+  background: var(--color_min);
+  max-width: 21ch;
+  overflow-wrap: none;
+  width: max-content;
+  overflow: hidden;
+}
+.contextmenu li {
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-button.active, 
-button:hover,
-button:focus-visible, 
-[role="menuitem"]:hover,
-[role="menuitem"]:focus-visible { 
+.contextmenu li:hover {
   background: var(--color_3);
-  outline: none;
 }
-[role="menuitem"] {
+.contextmenu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu {
   background: var(--color_min);
   max-width: 21ch;
   overflow-wrap: break-word;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-} 
-[role="menuitem"] li {
+}
+.menu li {
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-[role="menuitem"] ul {
+.menu li:hover {
+  background: var(--color_3);
+}
+.menu {
   margin: 0;
   padding: 0;
   list-style: none;
-}
+}   
 #mainmenu {
   position: fixed;
   top: 1rem;
