@@ -1,6 +1,6 @@
-// version:20261219_4
-// codename:ariablockfix4
-// changelog:replace aria-hidden with inert (atomic, spec-correct, no focus conflict)
+// version:20261219_5
+// codename:cssdebacale
+// changelog:working on name clarification with aria etc etc etc in mind (menu, menuitem, contextmenu, mainmenu, menuEl). Start of new class '.overlay'.
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
@@ -9,19 +9,19 @@ import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker
 // --- SHARED MENU STATE ---
 let allOverlays = [];
 let allPendingCoords = [];
-let activeMenuEl = null;
+let activeMenu = null;
 let suppressNextClick = false;
 const timeout = 8000
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
-  if (activeMenuEl) {
-    activeMenuEl.style.display = 'none';
-    activeMenuEl.inert = true;
-    activeMenuEl = null;
+  if (activeMenu) {
+    activeMenu.style.display = 'none';
+    activeMenu.inert = true;
+    activeMenu = null;
   }
-  const list = document.querySelector('#mainmenu .menu');
+  const list = document.querySelector('#mainmenulist');
   if (list) list.style.display = 'none';
 }
 
@@ -81,10 +81,10 @@ function dispatch(fn, pool) {
   if (actions[fn]) actions[fn](...a);
 }
 
-// --- KEYBOARD NAV (one system, reads activeMenuEl) ---
+// --- KEYBOARD NAV (one system, reads activeMenu) ---
 document.addEventListener('keydown', (e) => {
-  if (!activeMenuEl) return;
-  const items = [...activeMenuEl.querySelectorAll('[role="menuitem"]')];
+  if (!activeMenu) return;
+  const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
   const cur = items.indexOf(document.activeElement);
   const next = (d) => items[(cur + d + items.length) % items.length].focus();
   switch (e.key) {
@@ -93,9 +93,9 @@ document.addEventListener('keydown', (e) => {
     case 'Home':      e.preventDefault(); items[0].focus(); break;
     case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
     case 'Escape':    e.preventDefault();
-      activeMenuEl.style.display = 'none';
-      activeMenuEl.inert = true;
-      activeMenuEl = null;
+      activeMenu.style.display = 'none';
+      activeMenu.inert = true;
+      activeMenu = null;
       break;
     case 'Enter':
     case ' ':         e.preventDefault();
@@ -108,14 +108,14 @@ document.addEventListener('keydown', (e) => {
 // KEYBOARD NAV END
 
 // --- PORTAL MENU (one element, shared by both maps) ---
-const menuEl = document.createElement('div');
-menuEl.className = 'contextmenu';
-menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
-menuEl.inert = true;
-document.body.appendChild(menuEl);
+const contextmenu = document.createElement('div');
+contextmenu.className = 'contextmenu';
+contextmenu.style.cssText = 'position:fixed;z-index:99999;display:none;';
+contextmenu.inert = true;
+document.body.appendChild(contextmenu);
 
 // --- SINGLE shared listeners (registered once) ---
-menuEl.addEventListener('click', (e) => {
+contextmenu.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
   const fn = el.dataset.action;
@@ -131,10 +131,10 @@ menuEl.addEventListener('click', (e) => {
 
 document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
-  if (activeMenuEl && !activeMenuEl.contains(e.target)) {
-    activeMenuEl.style.display = 'none';
-    activeMenuEl.inert = true;
-    activeMenuEl = null;
+  if (activeMenu && !activeMenu.contains(e.target)) {
+    activeMenu.style.display = 'none';
+    activeMenu.inert = true;
+    activeMenu = null;
   }
   const bar = document.getElementById('mainmenu');
   if (bar && bar.style.display !== 'none' && !bar.contains(e.target)) {
@@ -171,8 +171,7 @@ export function mainmenu() {
 
   // --- dropdown
   const list = document.createElement('ul');
-  list.className = 'menu';
-  list.id = 'mainmenu-list';
+  list.id = 'mainmenulist';
   list.setAttribute('role', 'menu');   
   list.inert = true;
   mainmenu.appendChild(list);
@@ -181,7 +180,7 @@ export function mainmenu() {
     list.innerHTML = buildItems('mainmenu');
     list.style.display = 'block';
     list.inert = false;
-    activeMenuEl = list;
+    activeMenu = list;
     btn.setAttribute('aria-expanded', 'true');
     list.querySelector('[tabindex]').focus();
   }
@@ -189,7 +188,7 @@ export function mainmenu() {
   function close() {
     list.style.display = 'none';
     list.inert = true;
-    activeMenuEl = null;
+    activeMenu = null;
     btn.setAttribute('aria-expanded', 'false');
     mainmenuAutohide = setTimeout(() => {
       mainmenu.style.display = 'none';
@@ -206,7 +205,7 @@ export function mainmenu() {
 
   const btn = document.querySelector('#mainmenu button');
   btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-controls', 'mainmenu-list');
+  btn.setAttribute('aria-controls', 'mainmenulist');
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
@@ -229,7 +228,7 @@ export function mainmenu() {
 export function contextmenu(map) {
 
   const overlay = new ol.Overlay({ element: document.createElement('div') }); // <- getAltitude needs this
-  overlay.getElement().classList.add('contextmenu');
+  overlay.getElement().classList.add('overlay');
   map.addOverlay(overlay);
 
   const idx = allOverlays.length;
@@ -239,13 +238,13 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
   function renderMenu(x, y) {
-    menuEl.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
-    menuEl.style.left = x + 'px';
-    menuEl.style.top  = y + 'px';
-    menuEl.style.display = 'block';
-    menuEl.inert = false;
-    activeMenuEl = menuEl;
-    menuEl.querySelector('[tabindex]').focus();
+    contextmenu.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
+    contextmenu.style.left = x + 'px';
+    contextmenu.style.top  = y + 'px';
+    contextmenu.style.display = 'block';
+    contextmenu.inert = false;
+    activeMenu = contextmenu;
+    contextmenu.querySelector('[tabindex]').focus();
   }
 
   function onContextMenu(e) {
@@ -260,10 +259,10 @@ export function contextmenu(map) {
 
   let pdX, pdY;
   map.on('pointerdown', (e) => {
-    if (activeMenuEl) {
-      activeMenuEl.style.display = 'none';
-      activeMenuEl.inert = true;
-      activeMenuEl = null;
+    if (activeMenu) {
+      activeMenu.style.display = 'none';
+      activeMenu.inert = true;
+      activeMenu = null;
     }
     pdX = e.originalEvent.clientX;
     pdY = e.originalEvent.clientY;
