@@ -1,6 +1,6 @@
-// version:20261219_10
-// codename:SIPxGT7
-// changelog:world funcname to SIPxGT7
+// version:20261219_11
+// codename:aria
+// changelog:timeout to 13000, aria-haspopup, aria-orientation
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -12,7 +12,7 @@ let allOverlays = [];
 let allPendingCoords = [];
 let activeMenu = null;
 let suppressNextClick = false;
-const timeout = 8000
+const timeout = 13000
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
@@ -183,7 +183,8 @@ export function mainmenu() {
   // --- dropdown
   const list = document.createElement('ul');
   list.id = 'mainmenulist';
-  list.setAttribute('role', 'menu');   
+  list.setAttribute('role', 'menu');
+  list.setAttribute('aria-orientation', 'vertical');
   list.inert = true;
   mnMenu.appendChild(list);
 
@@ -217,6 +218,7 @@ export function mainmenu() {
   const btn = document.querySelector('#mainmenu button');
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'mainmenulist');
+  btn.setAttribute('aria-haspopup', 'true');   
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
@@ -249,7 +251,7 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
   function renderMenu(x, y) {
-    cxMenu.innerHTML = `<ul role="menu">${buildItems(ctx)}</ul>`;
+    cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>`;
     cxMenu.style.left = x + 'px';
     cxMenu.style.top  = y + 'px';
     cxMenu.style.display = 'block';
