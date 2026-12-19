@@ -1,0 +1,134 @@
+/*version:20261219_1, codename:cssdebacale*/
+/*
+// CHANGELOG
+
+// v20261219_1 "cssdebacale"
+//   kbcont              → added [role="menuitem"]:focus-visible
+//   kbcont              → added outline:none to [role="menuitem"]
+//   css spec cleanup    → .contextmenu ul / .menu → [role="menu"]
+//   css spec cleanup    → .contextmenu li / .menu li → [role="menuitem"]
+//   css spec cleanup    → .contextmenu li:hover / .menu li:hover → [role="menuitem"]:hover
+//   css spec cleanup    → deleted .menu class (collision with ARIA role)
+//   css spec cleanup    → deleted .contextmenu li / .contextmenu ul (redundant)
+//   css spec cleanup    → added background to [role="menu"] (mainmenu dropdown)
+//   a11y                → added button:focus-visible (kill blue ring)   
+*/ 
+
+
+:root {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 21px;
+  line-height: 1;
+  --color_f34: rgb(34,34,34);
+  --color_f55: rgb(55,55,55);
+  --color_f89: rgb(89,89,89);
+  --color_f233: rgb(233,233,233);
+}
+:root body {
+  --color_min: rgb(0,0,0);
+  --color_1: var(--color_f34);
+  --color_2: var(--color_f55);
+  --color_3: var(--color_f89);
+  --color_max: var(--color_f233);
+}
+body {
+  background: var(--color_min);
+  color: var(--color_max);
+  display: flex;
+}
+
+/* button */
+button {
+  background: var(--color_2);
+  border: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  padding: calc(1/2*1ch) calc(1/2*1ch);
+}
+button:hover,
+button.active {
+  background: var(--color_3);
+}
+button:focus-visible {
+  outline: 2px solid var(--color_3);
+  outline-offset: 2px;
+}
+
+/* input */
+input {
+  background: var(--color_1);
+  border: none;
+  color: inherit;
+  font: inherit;
+  height: 1em;
+  outline: none;
+  width: 100%;
+}
+
+/* log */
+log {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 1em;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+
+/* floating display (portal div + overlay result) */
+.contextmenu {
+  background: var(--color_min);
+  max-width: 21ch;
+  overflow-wrap: none;
+  width: max-content;
+  overflow: hidden;
+}
+
+/* menu list — the <ul role="menu"> in both menus */
+[role="menu"] {
+  background: var(--color_min);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 21ch;
+  overflow-wrap: break-word;
+}
+
+/* menu item — the <li role="menuitem"> in both menus */
+[role="menuitem"] {
+  padding: calc(1/2*1ch) calc(1/2*1ch);
+  outline: none;
+}
+[role="menuitem"]:hover,
+[role="menuitem"]:focus-visible {
+  background: var(--color_3);
+}
+
+/* disclosure container — positioning only */
+#mainmenu {
+  position: fixed;
+  top: 1rem;
+  left: 1ch;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0 1ch;
+  align-items: flex-start;
+}
+
+/* panel */
+#panel {
+  background: var(--color_min);
+  display: flex;
+  flex-direction: column;
+  min-width: 21ch;
+  width: calc(13/55*100%);
+}
+
+@media (orientation: landscape) {
+  body { flex-direction: row; }
+}
+@media (orientation: portrait) {
+  body { flex-direction: column; }
+}   
