@@ -1,4 +1,5 @@
-/*version:20261219_1, codename:cssdebacale*/
+/*version:20261219_2, codename:cssdebacale*/
+/*changelog:placeholder .overlay*/
 :root {
   font-family: "Ubuntu Mono", monospace;
   font-size: 21px;
@@ -68,7 +69,8 @@ log {
   width: max-content;
   overflow: hidden;
 }
-
+/*overlay class placeholder (SIPxMAP x.js)*/
+.overlay {}
 /* menu list — the <ul role="menu"> in both menus */
 [role="menu"] {
   background: var(--color_min);
