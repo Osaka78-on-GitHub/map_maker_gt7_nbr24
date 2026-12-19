@@ -1,6 +1,6 @@
-// version:20261219_3
-// codename:ariablockfix
-// changelog:switch 'aria-hidden' from prior to after 'display = none'
+// version:20261219_4
+// codename:ariablockfix4
+// changelog:replace aria-hidden with inert (atomic, spec-correct, no focus conflict)
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
@@ -18,7 +18,7 @@ function closeAllMenus() {
   allPendingCoords.fill(null);
   if (activeMenuEl) {
     activeMenuEl.style.display = 'none';
-    activeMenuEl.setAttribute('aria-hidden', 'true');
+    activeMenuEl.inert = true;
     activeMenuEl = null;
   }
   const list = document.querySelector('#mainmenu .menu');
@@ -94,7 +94,7 @@ document.addEventListener('keydown', (e) => {
     case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
     case 'Escape':    e.preventDefault();
       activeMenuEl.style.display = 'none';
-      activeMenuEl.setAttribute('aria-hidden', 'true');
+      activeMenuEl.inert = true;
       activeMenuEl = null;
       break;
     case 'Enter':
@@ -111,7 +111,7 @@ document.addEventListener('keydown', (e) => {
 const menuEl = document.createElement('div');
 menuEl.className = 'contextmenu';
 menuEl.style.cssText = 'position:fixed;z-index:99999;display:none;';
-menuEl.setAttribute('aria-hidden', 'true');
+menuEl.inert = true;
 document.body.appendChild(menuEl);
 
 // --- SINGLE shared listeners (registered once) ---
@@ -133,7 +133,7 @@ document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
   if (activeMenuEl && !activeMenuEl.contains(e.target)) {
     activeMenuEl.style.display = 'none';
-    activeMenuEl.setAttribute('aria-hidden', 'true');
+    activeMenuEl.inert = true;
     activeMenuEl = null;
   }
   const bar = document.getElementById('mainmenu');
@@ -174,13 +174,13 @@ export function mainmenu() {
   list.className = 'menu';
   list.id = 'mainmenu-list';
   list.setAttribute('role', 'menu');   
-  list.setAttribute('aria-hidden', 'true');
+  list.inert = true;
   mainmenu.appendChild(list);
 
   function render() {
     list.innerHTML = buildItems('mainmenu');
     list.style.display = 'block';
-    list.removeAttribute('aria-hidden');
+    list.inert = false;
     activeMenuEl = list;
     btn.setAttribute('aria-expanded', 'true');
     list.querySelector('[tabindex]').focus();
@@ -188,7 +188,7 @@ export function mainmenu() {
 
   function close() {
     list.style.display = 'none';
-    list.setAttribute('aria-hidden', 'true');
+    list.inert = true;
     activeMenuEl = null;
     btn.setAttribute('aria-expanded', 'false');
     mainmenuAutohide = setTimeout(() => {
@@ -243,7 +243,7 @@ export function contextmenu(map) {
     menuEl.style.left = x + 'px';
     menuEl.style.top  = y + 'px';
     menuEl.style.display = 'block';
-    menuEl.removeAttribute('aria-hidden');
+    menuEl.inert = false;
     activeMenuEl = menuEl;
     menuEl.querySelector('[tabindex]').focus();
   }
@@ -262,7 +262,7 @@ export function contextmenu(map) {
   map.on('pointerdown', (e) => {
     if (activeMenuEl) {
       activeMenuEl.style.display = 'none';
-      activeMenuEl.setAttribute('aria-hidden', 'true');
+      activeMenuEl.inert = true;
       activeMenuEl = null;
     }
     pdX = e.originalEvent.clientX;
