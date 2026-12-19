@@ -1,8 +1,12 @@
-/*version:20261219_3*/
-/*codename:apgtype*/
-/*changelog:[role="menuitem"]::first-letter {
-  text-decoration: underline;
-}*/
+/*version:20261219_4*/
+/*codename:ubuntumono*/
+/*changelog:add ubuntu mono link on this repo*/
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
 :root {
   font-family: "Ubuntu Mono", monospace;
   font-size: 21px;
