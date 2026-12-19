@@ -80,6 +80,7 @@ log {
 /* menu item — the <li role="menuitem"> in both menus */
 [role="menuitem"] {
   padding: calc(1/2*1ch) calc(1/2*1ch);
+  outline: none;
 }
 [role="menuitem"]:hover,
 [role="menuitem"]:focus-visible {
