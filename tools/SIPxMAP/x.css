@@ -1,9 +1,14 @@
+/*version:20261219_1*/
+/*codename:osmdarkmode*/
+/*changelog:testing #mapOSM filter: brightness*/
 body {
   margin: 0;
   height: 100dvh;
   display: flex;
 }
-   
+#mapOSM .ol-tile {
+  filter: brightness(0.8) invert(1) hue-rotate(180deg);
+}
 #mapOSM, 
 #mapAerial { 
   flex: 1;
