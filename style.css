@@ -1,5 +1,8 @@
-/*version:20261219_3, codename:cssdebacale*/
-/*changelog:match .overlay w .contextmenu & remove comments*/
+/*version:20261219_3*/
+/*codename:apgtype*/
+/*changelog:[role="menuitem"]::first-letter {
+  text-decoration: underline;
+}*/
 :root {
   font-family: "Ubuntu Mono", monospace;
   font-size: 21px;
@@ -77,6 +80,9 @@ log {
 [role="menuitem"]:hover,
 [role="menuitem"]:focus-visible {
   background: var(--color_3);
+}
+[role="menuitem"]::first-letter {
+  text-decoration: underline;
 }
 #mainmenu {
   position: fixed;
