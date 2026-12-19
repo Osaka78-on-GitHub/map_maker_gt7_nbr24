@@ -1,6 +1,6 @@
-// version:20261219_11
+// version:20261219_12
 // codename:aria
-// changelog:timeout to 13000, aria-haspopup, aria-orientation
+// changelog:aria-keyshortcuts M, messed w keynav
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -86,7 +86,14 @@ function dispatch(fn, pool) {
 }
 
 // --- KEYBOARD NAV (one system, reads activeMenu) ---
-document.addEventListener('keydown', (e) => {
+function keyboardnavigation(e) {
+  if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey && !activeMenu) {
+    const bar = document.getElementById('mainmenu');
+    if (bar.style.display === 'none') {
+      bar.style.display = 'flex';
+      return;
+    }
+  }
   if (!activeMenu) return;
   const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
   const cur = items.indexOf(document.activeElement);
@@ -106,17 +113,16 @@ document.addEventListener('keydown', (e) => {
       document.activeElement.click(); break;
     // case 'ArrowRight':  // TODO: navigate between menus
     // case 'ArrowLeft':   // TODO: navigate between menus
-    
   }
   // APG Menu typeahead
   if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const letter = e.key.toLowerCase();
     const match = items.find(el => el.textContent.toLowerCase().startsWith(letter));
-  if (match) { e.preventDefault(); match.focus(); }
-  }   
-});
-
-// KEYBOARD NAV END
+    if (match) { e.preventDefault(); match.focus(); }
+  }
+}
+document.addEventListener('keydown', keyboardnavigation);
+// KEYBOARD NAV END   
 
 // --- PORTAL MENU (one element, shared by both maps) ---
 const cxMenu = document.createElement('div');
@@ -218,7 +224,8 @@ export function mainmenu() {
   const btn = document.querySelector('#mainmenu button');
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'mainmenulist');
-  btn.setAttribute('aria-haspopup', 'true');   
+  btn.setAttribute('aria-haspopup', 'true');
+  btn.setAttribute('aria-keyshortcuts', 'M');
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
