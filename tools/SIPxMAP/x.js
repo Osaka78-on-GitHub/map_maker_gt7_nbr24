@@ -1,6 +1,6 @@
-// version:20261219_7
-// codename:cssdebacale
-// changelog:resolve contextmenu name clash.
+// version:20261219_8
+// codename:apgtype
+// changelog:APG Menu typeahead
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
@@ -110,7 +110,14 @@ document.addEventListener('keydown', (e) => {
     // case 'ArrowLeft':   // TODO: navigate between menus
     // case 'Shift+F10':   // TODO: summon context menu
   }
+  // APG Menu typeahead
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const letter = e.key.toLowerCase();
+    const match = items.find(el => el.textContent.toLowerCase().startsWith(letter));
+  if (match) { e.preventDefault(); match.focus(); }
+  }   
 });
+
 // KEYBOARD NAV END
 
 // --- PORTAL MENU (one element, shared by both maps) ---
