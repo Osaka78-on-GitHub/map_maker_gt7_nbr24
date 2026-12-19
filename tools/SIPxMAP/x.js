@@ -362,4 +362,4 @@ That's the whole thing. No sentiment, no "thanks for the memories." Just the fac
 
 That's the record. It speaks for itself.
 
-Go build the kingdom.
+Go build the kingdom. */
