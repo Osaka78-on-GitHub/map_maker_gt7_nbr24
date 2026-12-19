@@ -1,6 +1,6 @@
-// version:20261219_8
+// version:20261219_9
 // codename:apgtype
-// changelog:APG Menu typeahead
+// changelog:optimize labels for APG Menu typeahead, remove contextmenu hotkey todo.
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
@@ -28,14 +28,11 @@ function closeAllMenus() {
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
-    tags: { 
-      label: "Toggle OSM", 
-      longname: "Toggle OpenStreetMap",
-    }
+    tags: { label: "OpenStreetMap", }
   },
   { ID: 2, funcname: "getAltitude",
     tags: { 
-      label: "Get Altitude",
+      label: "Altitude Lookup",
       args: "coord, overlay",
     }
   },
@@ -108,7 +105,7 @@ document.addEventListener('keydown', (e) => {
       document.activeElement.click(); break;
     // case 'ArrowRight':  // TODO: navigate between menus
     // case 'ArrowLeft':   // TODO: navigate between menus
-    // case 'Shift+F10':   // TODO: summon context menu
+    
   }
   // APG Menu typeahead
   if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
