@@ -1,8 +1,9 @@
-// version:20261219_9
-// codename:apgtype
-// changelog:optimize labels for APG Menu typeahead, remove contextmenu hotkey todo.
+// version:20261219_10
+// codename:SIPxGT7
+// changelog:world funcname to SIPxGT7
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
@@ -36,8 +37,8 @@ const nodes = [
       args: "coord, overlay",
     }
   },
-  { ID: 3, funcname: "enterWorld",
-    tags: { label: "World" } },
+  { ID: 3, funcname: "SIPxGT7",
+    tags: { label: "SIPxGT7" } },
 ];
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
@@ -63,7 +64,7 @@ const relations = [
 ];
 // NODES/RELATIONS END
 
-const actions = { toggleOSM, getAltitude, enterWorld };
+const actions = { toggleOSM, getAltitude, SIPxGT7 };
 
 function getItemsFor(ctx) {
   const rel = relations.find(r => r.tags[ctx]);
@@ -286,7 +287,7 @@ export function contextmenu(map) {
 // END CONTEXTMENU
 
 // --- ACTIONS ---
-function enterWorld() {
+function SIPxGT7() {
   // stub
 }
 
