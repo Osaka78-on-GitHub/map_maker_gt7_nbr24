@@ -1,4 +1,6 @@
-// version:20261219_1, codename:cssdebacale
+// version:20261219_2
+// codename:ariablockfix
+// changelog:switch 'aria-hidden' from prior to after 'display = none'
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // MAIN MENU START
@@ -15,8 +17,8 @@ function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
   if (activeMenuEl) {
-    activeMenuEl.setAttribute('aria-hidden', 'true');
     activeMenuEl.style.display = 'none';
+    activeMenuEl.setAttribute('aria-hidden', 'true');
     activeMenuEl = null;
   }
   const list = document.querySelector('#mainmenu .menu');
@@ -91,8 +93,8 @@ document.addEventListener('keydown', (e) => {
     case 'Home':      e.preventDefault(); items[0].focus(); break;
     case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
     case 'Escape':    e.preventDefault();
-      activeMenuEl.setAttribute('aria-hidden', 'true');
       activeMenuEl.style.display = 'none';
+      activeMenuEl.setAttribute('aria-hidden', 'true');
       activeMenuEl = null;
       break;
     case 'Enter':
@@ -259,8 +261,8 @@ export function contextmenu(map) {
   let pdX, pdY;
   map.on('pointerdown', (e) => {
     if (activeMenuEl) {
-      activeMenuEl.setAttribute('aria-hidden', 'true');
       activeMenuEl.style.display = 'none';
+      activeMenuEl.setAttribute('aria-hidden', 'true');
       activeMenuEl = null;
     }
     pdX = e.originalEvent.clientX;
