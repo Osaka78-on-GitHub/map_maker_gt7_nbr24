@@ -1,4 +1,4 @@
-// version:20261219_2
+// version:20261219_3
 // codename:ariablockfix
 // changelog:switch 'aria-hidden' from prior to after 'display = none'
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
@@ -132,8 +132,8 @@ menuEl.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
   if (activeMenuEl && !activeMenuEl.contains(e.target)) {
-    activeMenuEl.setAttribute('aria-hidden', 'true');
     activeMenuEl.style.display = 'none';
+    activeMenuEl.setAttribute('aria-hidden', 'true');
     activeMenuEl = null;
   }
   const bar = document.getElementById('mainmenu');
