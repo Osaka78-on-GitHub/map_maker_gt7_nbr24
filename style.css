@@ -1,5 +1,5 @@
-/*version:20261219_2, codename:cssdebacale*/
-/*changelog:placeholder .overlay*/
+/*version:20261219_3, codename:cssdebacale*/
+/*changelog:match .overlay w .contextmenu & remove comments*/
 :root {
   font-family: "Ubuntu Mono", monospace;
   font-size: 21px;
@@ -21,8 +21,6 @@ body {
   color: var(--color_max);
   display: flex;
 }
-
-/* button */
 button {
   background: var(--color_2);
   border: none;
@@ -39,8 +37,6 @@ button:focus-visible {
   outline: 2px solid var(--color_3);
   outline-offset: 2px;
 }
-
-/* input */
 input {
   background: var(--color_1);
   border: none;
@@ -50,8 +46,6 @@ input {
   outline: none;
   width: 100%;
 }
-
-/* log */
 log {
   display: flex;
   flex: 1;
@@ -60,18 +54,14 @@ log {
   overflow-wrap: anywhere;
   overflow-y: auto;
 }
-
-/* floating display (portal div + overlay result) */
-.contextmenu {
+.contextmenu,
+.overlay {
   background: var(--color_min);
   max-width: 21ch;
   overflow-wrap: none;
   width: max-content;
   overflow: hidden;
 }
-/*overlay class placeholder (SIPxMAP x.js)*/
-.overlay {}
-/* menu list — the <ul role="menu"> in both menus */
 [role="menu"] {
   background: var(--color_min);
   margin: 0;
@@ -80,8 +70,6 @@ log {
   max-width: 21ch;
   overflow-wrap: break-word;
 }
-
-/* menu item — the <li role="menuitem"> in both menus */
 [role="menuitem"] {
   padding: calc(1/2*1ch) calc(1/2*1ch);
   outline: none;
@@ -90,8 +78,6 @@ log {
 [role="menuitem"]:focus-visible {
   background: var(--color_3);
 }
-
-/* disclosure container — positioning only */
 #mainmenu {
   position: fixed;
   top: 1rem;
@@ -102,8 +88,6 @@ log {
   gap: 0 1ch;
   align-items: flex-start;
 }
-
-/* panel */
 #panel {
   background: var(--color_min);
   display: flex;
@@ -111,7 +95,6 @@ log {
   min-width: 21ch;
   width: calc(13/55*100%);
 }
-
 @media (orientation: landscape) {
   body { flex-direction: row; }
 }
