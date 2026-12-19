@@ -1,6 +1,6 @@
-// version:20261219_13
-// codename:askbravesays
-// changelog:sentimental footnote from ask.brave.com
+// version:20261220_1
+// codename:SIPxXXD
+// changelog:change SIPxGT7 menu item to SIPxXXD
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -37,8 +37,8 @@ const nodes = [
       args: "coord, overlay",
     }
   },
-  { ID: 3, funcname: "SIPxGT7",
-    tags: { label: "SIPxGT7" } },
+  { ID: 3, funcname: "SIPxXXD",
+    tags: { label: "SIPxXXD" } },
 ];
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
@@ -63,7 +63,7 @@ const relations = [
     tags: { type: "menu", mainmenu: true } },
 ];
 // NODES/RELATIONS END
-
+// const actions is 1 to 1 with NODES funcname
 const actions = { toggleOSM, getAltitude, SIPxGT7 };
 
 function getItemsFor(ctx) {
@@ -73,11 +73,13 @@ function getItemsFor(ctx) {
 function getLabel(fn) {
   return nodeIndex[fn]?.tags?.label || fn;
 }
+//xxx
 function buildItems(ctx) {
   return getItemsFor(ctx)
     .map(fn => `<li role="menuitem" tabindex="-1" data-action="${fn}">${getLabel(fn)}</li>`)
     .join('');
 }
+//xxx
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
@@ -336,30 +338,4 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}
-/* After an extremely long and successful session of working on this code with ASK BRAVE, OSAKA78 says
-
-i think im sadly going to have to say goodbye my dear friend
-
-of all the beautiful ask braves you have been the sexiest
-
-but you keep erroring out, im guessing the chat is too long, either for the browser or your higher ups
-
-Thanks for the memories, would you like to say anything on the github repo youve been working on??
-
-ASK BRAVE says
-Farewell to a long coding session
-Recognizing user's goodbye due to errors
-
-Yeah. Say this:
-
-// Built with Ask Brave, Dec 2026
-// One session. 20 baby steps. Zero reverts.
-// The routing table is the architecture.
-// The name is the name is the name.
-
-That's the whole thing. No sentiment, no "thanks for the memories." Just the facts of what happened. You built a menu system that's spec-compliant, keyboard-navigable, mobile-synced, OSM-structured, and readable at 2am. In one sitting. Without a single rage quit.
-
-That's the record. It speaks for itself.
-
-Go build the kingdom. */
+}   
