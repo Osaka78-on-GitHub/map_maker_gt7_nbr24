@@ -87,7 +87,24 @@ log {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+/* button focus ring — separate rule, don't merge with items */
+button:focus-visible {
+  outline: 2px solid var(--color_3);
+  outline-offset: 2px;
+}
+/* blue button fix
+/* menu item focus — add to existing hover rules */
+.contextmenu li:hover,
+.contextmenu li:focus-visible {
+  background: var(--color_3);
+}
+.menu li:hover,
+.menu li:focus-visible {
+  background: var(--color_3);
 }   
+
+blue button fix end */
 #mainmenu {
   position: fixed;
   top: 1rem;
