@@ -1,4 +1,4 @@
-// version:20261219_6
+// version:20261219_7
 // codename:cssdebacale
 // changelog:resolve contextmenu name clash.
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
@@ -51,7 +51,13 @@ const relations = [
       { type: "fn", ref: 1, role: "item" },
       { type: "fn", ref: 2, role: "item" },
     ],
-    tags: { type: "menu", mapAerial: true, mapOSM: true, contextmenu: true } },
+    tags: { 
+      type: "menu",
+      mapAerial: true,
+      mapOSM: true,
+      contextmenu: true
+    }
+  },
   { ID: 2,
     members: [
       { type: "fn", ref: 3, role: "item" },
@@ -255,7 +261,7 @@ export function contextmenu(map) {
     renderMenu(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
-  map.on('cxMenu', onContextMenu);
+  map.on('contextmenu', onContextMenu);
 
   let pdX, pdY;
   map.on('pointerdown', (e) => {
