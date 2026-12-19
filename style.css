@@ -48,11 +48,11 @@ button.active,
 button:hover,
 button:focus-visible, 
 [role="menuitem"]:hover,
-[role="menuitem"]:focus-visible, { 
+[role="menuitem"]:focus-visible { 
   background: var(--color_3);
   outline: none;
 }
-[role="menu"] {
+[role="menuitem"] {
   background: var(--color_min);
   max-width: 21ch;
   overflow-wrap: break-word;
