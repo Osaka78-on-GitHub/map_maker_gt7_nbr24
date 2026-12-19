@@ -16,9 +16,11 @@
 }
 body {
   background: var(--color_min);
-  color: var(--color_max);  
+  color: var(--color_max);
   display: flex;
 }
+
+/* button */
 button {
   background: var(--color_2);
   border: none;
@@ -27,16 +29,16 @@ button {
   outline: none;
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-button:hover {
-  background: var(--color_3);
-}
+button:hover,
 button.active {
   background: var(--color_3);
 }
 button:focus-visible {
   outline: 2px solid var(--color_3);
   outline-offset: 2px;
-}   
+}
+
+/* input */
 input {
   background: var(--color_1);
   border: none;
@@ -46,6 +48,8 @@ input {
   outline: none;
   width: 100%;
 }
+
+/* log */
 log {
   display: flex;
   flex: 1;
@@ -54,6 +58,8 @@ log {
   overflow-wrap: anywhere;
   overflow-y: auto;
 }
+
+/* floating display (portal div + overlay result) */
 .contextmenu {
   background: var(--color_min);
   max-width: 21ch;
@@ -61,60 +67,38 @@ log {
   width: max-content;
   overflow: hidden;
 }
-.contextmenu li {
-  padding: calc(1/2*1ch) calc(1/2*1ch);
-}
-.contextmenu li:hover {
-  background: var(--color_3);
-}
-.contextmenu ul {
+
+/* menu list — the <ul role="menu"> in both menus */
+[role="menu"] {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.menu {
-  background: var(--color_min);
   max-width: 21ch;
   overflow-wrap: break-word;
 }
-.menu li {
+
+/* menu item — the <li role="menuitem"> in both menus */
+[role="menuitem"] {
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-.menu li:hover {
+[role="menuitem"]:hover,
+[role="menuitem"]:focus-visible {
   background: var(--color_3);
 }
-.menu {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* button focus ring — separate rule, don't merge with items */
-button:focus-visible {
-  outline: 2px solid var(--color_3);
-  outline-offset: 2px;
-}
-/* blue button fix
-/* menu item focus — add to existing hover rules */
-.contextmenu li:hover,
-.contextmenu li:focus-visible {
-  background: var(--color_3);
-}
-.menu li:hover,
-.menu li:focus-visible {
-  background: var(--color_3);
-}   
 
-blue button fix end */
+/* disclosure container — positioning only */
 #mainmenu {
   position: fixed;
   top: 1rem;
   left: 1ch;
-  z-index: 5; /*currentmax*/
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 0 1ch;
   align-items: flex-start;
 }
+
+/* panel */
 #panel {
   background: var(--color_min);
   display: flex;
@@ -122,9 +106,10 @@ blue button fix end */
   min-width: 21ch;
   width: calc(13/55*100%);
 }
+
 @media (orientation: landscape) {
   body { flex-direction: row; }
 }
 @media (orientation: portrait) {
   body { flex-direction: column; }
-}
+}   
