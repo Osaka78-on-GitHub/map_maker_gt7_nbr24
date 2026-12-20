@@ -1,6 +1,6 @@
-// version:20261221_1.2
+// version:20261221_1.3
 // codename:xsync
-// changelog:add version, codename, etc. fix exports
+// changelog:fix stray }
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -58,7 +58,7 @@ function mapSYNC(from, to) {
 }
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));   
-}
+
 
 /* END GOAL
 // EXPORT
