@@ -1,7 +1,7 @@
-// version:20261220_10
+// version:20261220_11
 // codename:lutlock
-// changelog:osaka make sense of the wording of SIPxXXD tooltip
-// changelog:brave wrote code for tipgold
+// changelog:osaka make sense of the wording of SIPxXXD tooltip, fix talkback on Mountain emoji in Altitude overlay
+// changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.   
 // note:show and hide are too generic for funcnames now
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -123,6 +123,7 @@ function buildTips(ctx) {
 function initTips(container) {
   let activeTip = null;
 
+//xxx
 function show(li) {
   if (activeTip) activeTip.style.visibility = 'hidden';
   const tipId = li.getAttribute('aria-describedby');
@@ -131,13 +132,21 @@ function show(li) {
   if (!tip) return;
   const r = li.getBoundingClientRect();
   const cr = container.getBoundingClientRect();
-  // desired: right of container, vertically aligned with item
-  const x = r.right - cr.left + 4;
-  const y = r.top - cr.top;
-  fitViewport(tip, x, y);
+  const tw = tip.offsetWidth;
+  const th = tip.offsetHeight;
+  const x = (r.right + tw <= window.innerWidth)
+    ? r.right - cr.left + 4
+    : r.left - cr.left - tw - 4;
+  let y = r.top - cr.top;
+  if (r.bottom + th > window.innerHeight) {
+    y = r.top - cr.top - th;
+  }
+  tip.style.left = x + 'px';
+  tip.style.top  = y + 'px';
   tip.style.visibility = 'visible';
   activeTip = tip;
-}   
+}
+//xxx   
 
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
@@ -344,10 +353,10 @@ export function contextmenu(map) {
 
 function renderCxMenu(x, y) {
   cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
-//xxx
+
   cxMenu.style.display = 'block';
   fitViewport(cxMenu, x, y);
-//xxx
+
   cxMenu.inert = false;
   activeMenu = cxMenu;
   cxMenu.querySelector('[tabindex]').focus();
@@ -396,7 +405,7 @@ function getAltitude(coord, overlay) {
   ).then(results => {
     const lines = results.map((r, i) =>
       r.status === 'fulfilled'
-        ? `⛰️ ${r.value.toFixed(1)} meters<br>${sources[i].label}`
+        ? `<span aria-hidden="true">⛰️</span> ${r.value.toFixed(1)} meters<br>${sources[i].label}`
         : `? ${sources[i].label}`
     ).join('<br>');
     allPendingCoords[idx] = coord;
