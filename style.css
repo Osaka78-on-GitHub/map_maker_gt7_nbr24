@@ -1,6 +1,6 @@
-/*version:20261220_4*/
-/*codename:lutlock*/
-/*changelog:trying to get tooltips to show up for context menu while preserving good behaviour of contextmenu and overlay .overlay overflow: hidden;.contextmenu overflow: visible;*/
+/*version:20261220_5*/
+/*codename:keynav*/
+/*changelog:fix focus hover clash*/
 @font-face {
   font-family: "Ubuntu Mono";
   src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
@@ -23,6 +23,15 @@
   --color_3: var(--color_f89);
   --color_max: var(--color_f233);
 }
+input {
+  background: var(--color_1);
+  border: none;
+  color: inherit;
+  font: inherit;
+  height: 1em;
+  outline: none;
+  width: 100%;
+}
 body {
   background: var(--color_min);
   color: var(--color_max);
@@ -36,22 +45,13 @@ button {
   outline: none;
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
+button:focus-visible {
+  outline: 2px solid var(--color_2);
+  outline-offset: 2px;
+}
 button:hover,
 button.active {
   background: var(--color_3);
-}
-button:focus-visible {
-  outline: 2px solid var(--color_3);
-  outline-offset: 2px;
-}
-input {
-  background: var(--color_1);
-  border: none;
-  color: inherit;
-  font: inherit;
-  height: 1em;
-  outline: none;
-  width: 100%;
 }
 log {
   display: flex;
@@ -95,8 +95,11 @@ log {
   padding: calc(1/2*1ch) calc(1/2*1ch);
   outline: none;
 }
-[role="menuitem"]:hover,
+
 [role="menuitem"]:focus-visible {
+  background: var(--color_min);
+}
+[role="menuitem"]:hover {
   background: var(--color_3);
 }
 [role="menuitem"]::first-letter {
