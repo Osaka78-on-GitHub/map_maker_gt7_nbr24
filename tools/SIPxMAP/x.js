@@ -1,4 +1,4 @@
-// version:20261220_22
+// version:20261220_23
 // codename:lutlock
 // changelog:osaka fix menu focus
 // changelog:brave advise
@@ -298,8 +298,8 @@ export function mainmenu() {
   }
 
   function close() {
-    list.style.display = 'none';
-    list.inert = true;
+    mnMenu.style.display = 'none';
+    mnMenu.inert = true;
     activeMenu = null;
     btn.setAttribute('aria-expanded', 'false');
     mnMenuAutohide = setTimeout(() => {
