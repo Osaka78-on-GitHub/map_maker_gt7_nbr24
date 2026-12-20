@@ -1,7 +1,7 @@
-// version:20261220_15
+// version:20261220_14
 // codename:lutlock
 // changelog:osaka tooltip show logic
-// changelog:brave base show logic off final context menu position, not click position
+// changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
 // note:csssoapfix
@@ -132,31 +132,22 @@ function show(li) {
   if (!tipId) return;
   const tip = container.querySelector('#' + tipId);
   if (!tip) return;
-
-  const r  = li.getBoundingClientRect();
+  const r = li.getBoundingClientRect();
   const cr = container.getBoundingClientRect();
-
-  // Tentatively place to the right so the browser lays it out in that context
-  tip.style.left = (cr.width + 4) + 'px';
-  tip.style.top  = '0px';
-  tip.style.visibility = 'hidden'; // still in DOM, still laid out
-
   const tw = tip.offsetWidth;
   const th = tip.offsetHeight;
-
-  const fitsRight = cr.right + 4 + tw <= window.innerWidth;
-  const x = fitsRight ? cr.width + 4 : -tw - 4;
-
+  const x = (cr.right + 4 + tw <= window.innerWidth)
+    ? cr.width + 4
+    : -tw - 4;
   let y = r.top - cr.top;
-  if (cr.top + y + th > window.innerHeight) {
+  if (r.top + th > window.innerHeight) {
     y = r.top - cr.top - th;
   }
-
   tip.style.left = x + 'px';
   tip.style.top  = y + 'px';
   tip.style.visibility = 'visible';
   activeTip = tip;
-}   
+}
 //xxx   
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
