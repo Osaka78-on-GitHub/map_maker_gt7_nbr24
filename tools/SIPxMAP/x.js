@@ -1,6 +1,6 @@
-// version:20261220_15
+// version:20261220_16
 // codename:lutlock
-// changelog:osaka tooltip show logic
+// changelog:osaka attempting to remove gaps added in js -4 +4 here and there in function show
 // changelog:brave tipgold fitViewport restore — binary flip horizontal, fitViewport vertical.   
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
@@ -135,9 +135,9 @@ function show(li) {
   const r = li.getBoundingClientRect();
   const cr = container.getBoundingClientRect();
   const tw = tip.offsetWidth;
-  const x = (cr.right + 4 + tw <= window.innerWidth)
-    ? cr.width + 4
-    : -tw - 4;
+  const x = (cr.right + tw <= window.innerWidth)
+    ? cr.width
+    : -tw;
   const y = r.top - cr.top;
   tip.style.left = x + 'px';
   tip.style.top  = y + 'px';
