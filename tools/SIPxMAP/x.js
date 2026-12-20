@@ -1,6 +1,6 @@
-// version:20261220_9
+// version:20261220_10
 // codename:lutlock
-// changelog:osaka remove S.I.P. from SIP for Talkback, it does sound better but that is the opposite of map for accuracy/truth not for the renderer, massive changes to function fitViewport, function show for tipgold
+// changelog:osaka make sense of the wording of SIPxXXD tooltip
 // changelog:brave wrote code for tipgold
 // note:show and hide are too generic for funcnames now
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
@@ -27,7 +27,7 @@ function closeAllMenus() {
   const list = document.querySelector('#mainmenulist');
   if (list) list.style.display = 'none';
 }
-//xxx
+
 function fitViewport(el, x, y) {
   el.style.left = x + 'px';
   el.style.top  = y + 'px';
@@ -39,7 +39,7 @@ function fitViewport(el, x, y) {
     el.style.top = (y - (r.bottom - window.innerHeight)) + 'px';
   }
 }
-//xxx
+
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
@@ -60,7 +60,7 @@ const nodes = [
   { ID: 3, funcname: "SIPxXXD",
     tags: { 
       label: "SIPxXXD",
-      tooltip: "SIP raw/decoded formats on WebRTC.",
+      tooltip: "SIP dump on live WebRTC datachannel.",
       info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
     }
   },
@@ -119,10 +119,10 @@ function buildTips(ctx) {
     })
     .join('');
 }
-//xxx
+
 function initTips(container) {
   let activeTip = null;
-//xxx
+
 function show(li) {
   if (activeTip) activeTip.style.visibility = 'hidden';
   const tipId = li.getAttribute('aria-describedby');
@@ -138,7 +138,7 @@ function show(li) {
   tip.style.visibility = 'visible';
   activeTip = tip;
 }   
-//xxx
+
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
   }
@@ -159,7 +159,7 @@ function show(li) {
     if (li) hide();
   });
 }
-//xxx   
+
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
@@ -276,7 +276,6 @@ export function mainmenu() {
   list.setAttribute('aria-orientation', 'vertical');
   list.inert = true;
   mnMenu.appendChild(list);
-  mnMenu.appendChild(list);
   initTips(mnMenu);
 
   function renderMnMenu() {
@@ -345,13 +344,14 @@ export function contextmenu(map) {
 
 function renderCxMenu(x, y) {
   cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
-  fitViewport(cxMenu, x, y);
+//xxx
   cxMenu.style.display = 'block';
+  fitViewport(cxMenu, x, y);
+//xxx
   cxMenu.inert = false;
   activeMenu = cxMenu;
   cxMenu.querySelector('[tabindex]').focus();
 }
-
   function onContextMenu(e) {
     e.preventDefault();
     suppressNextClick = true;
