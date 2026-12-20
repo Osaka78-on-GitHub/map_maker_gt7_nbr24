@@ -1,7 +1,7 @@
-// version:20261220_14
+// version:20261220_15
 // codename:lutlock
 // changelog:osaka tooltip show logic
-// changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.
+// changelog:brave tipgold fitViewport restore — binary flip horizontal, fitViewport vertical.   
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
 // note:csssoapfix
@@ -135,16 +135,13 @@ function show(li) {
   const r = li.getBoundingClientRect();
   const cr = container.getBoundingClientRect();
   const tw = tip.offsetWidth;
-  const th = tip.offsetHeight;
   const x = (cr.right + 4 + tw <= window.innerWidth)
     ? cr.width + 4
     : -tw - 4;
-  let y = r.top - cr.top;
-  if (r.top + th > window.innerHeight) {
-    y = r.top - cr.top - th;
-  }
+  const y = r.top - cr.top;
   tip.style.left = x + 'px';
   tip.style.top  = y + 'px';
+  fitViewport(tip, x, y);
   tip.style.visibility = 'visible';
   activeTip = tip;
 }
