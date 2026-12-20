@@ -1,12 +1,11 @@
-// version:20261220_26
-// codename:lutlock
-// changelog:osaka fix menu focus
-// changelog:brave advise
+// version:20261221_1
+// codename:xsync
+// changelog:rename x.js to xMENUS.js, prepare file for namespace import
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
-// note:bar is the wrong word for menu
-// note:csssoapfix
-// location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
+// note:bar is the wrong word for main menu button
+// note:csssoapfix <- aka fix css for tooltips
+// location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENUS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
 // MAIN MENU START
@@ -254,7 +253,7 @@ document.addEventListener('click', (e) => {
   });
 });
 
-export function mainmenu() {
+function mainmenu() {
   // --- autohide
   let mnMenuAutohide;
   const mnMenu = document.getElementById('mainmenu');
@@ -339,7 +338,7 @@ export function mainmenu() {
 }
 // MAIN MENU END
 
-export function contextmenu(map) {
+function contextmenu(map) {
 
   const overlay = new ol.Overlay({ element: document.createElement('div') }); // <- getAltitude needs this
   overlay.getElement().classList.add('overlay');
@@ -430,4 +429,5 @@ function toggleOSM() {
     mOSM.style.display = 'none';
     mapAerial.updateSize();
   }
-}   
+}
+export const menus = { mainmenu, contextmenu };   
