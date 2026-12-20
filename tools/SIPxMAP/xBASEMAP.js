@@ -1,6 +1,6 @@
-// version:20261221_1
+// version:20261221_1.2
 // codename:xsync
-// changelog:prepare file for basemap export simplify
+// changelog:add version, codename, etc. fix exports
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -14,7 +14,7 @@ const STORAGE_KEY = 'nbr_map_data';
 const attributionOSM = new ol.control.Attribution({
   collapsible: false,
 });
-const mapOSM = new ol.Map({
+export const mapOSM = new ol.Map({
   target: 'mapOSM',
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
@@ -28,7 +28,7 @@ const attributionNBR = new ol.control.Attribution({
   collapsible: false,
   attributions: '© RLP DOP20, dl-de/by-2-0.',
 });
-const mapAerial = new ol.Map({
+export const mapAerial = new ol.Map({
   target: 'mapAerial',
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
@@ -58,7 +58,14 @@ function mapSYNC(from, to) {
 }
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));   
+}
+
+/* END GOAL
 // EXPORT
-export const basemap = { mapOSM, mapAerial };
+export const basemap = { mapOSM, mapAerial }; <- or whatever
 
-
+so on the other end i can do
+import { basemap } from '...xBASEMAP.js';
+instead of
+import { mapOSM, mapAerial } from '...xBASEMAP.js';
+*/
