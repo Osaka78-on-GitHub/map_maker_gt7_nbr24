@@ -1,7 +1,8 @@
-// version:20261220_8
+// version:20261220_9
 // codename:lutlock
-// changelog:osaka tip gold, delete duplicate lines, prettify
-// changelog:brave suggested deleting dupes 'mnMenu.appendChild(list);' 'document.body.appendChild(cxMenu);' // changelog:tipgold — viewport-aware tooltip positioning via getBoundingClientRect.   
+// changelog:osaka remove S.I.P. from SIP for Talkback, it does sound better but that is the opposite of map for accuracy/truth not for the renderer, massive changes to function fitViewport, function show for tipgold
+// changelog:brave wrote code for tipgold
+// note:show and hide are too generic for funcnames now
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -26,7 +27,19 @@ function closeAllMenus() {
   const list = document.querySelector('#mainmenulist');
   if (list) list.style.display = 'none';
 }
-
+//xxx
+function fitViewport(el, x, y) {
+  el.style.left = x + 'px';
+  el.style.top  = y + 'px';
+  const r = el.getBoundingClientRect();
+  if (r.right > window.innerWidth) {
+    el.style.left = (x - (r.right - window.innerWidth)) + 'px';
+  }
+  if (r.bottom > window.innerHeight) {
+    el.style.top = (y - (r.bottom - window.innerHeight)) + 'px';
+  }
+}
+//xxx
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
@@ -47,7 +60,7 @@ const nodes = [
   { ID: 3, funcname: "SIPxXXD",
     tags: { 
       label: "SIPxXXD",
-      tooltip: "S.I.P. raw/decoded formats on WebRTC.",
+      tooltip: "SIP raw/decoded formats on WebRTC.",
       info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
     }
   },
@@ -109,30 +122,23 @@ function buildTips(ctx) {
 //xxx
 function initTips(container) {
   let activeTip = null;
-  function show(li) {
-    if (activeTip) activeTip.style.visibility = 'hidden';
-    const tipId = li.getAttribute('aria-describedby');
-    if (!tipId) return;
-    const tip = container.querySelector('#' + tipId);
-    if (!tip) return;
-    const r = li.getBoundingClientRect();
-    const cr = container.getBoundingClientRect();
-    const tw = tip.offsetWidth;
-    const th = tip.offsetHeight;
-    let top = r.bottom - cr.top;
-    let left = r.left - cr.left;
-    if (r.left + tw > window.innerWidth) {
-      left = r.right - cr.left - tw;
-    }
-    if (r.bottom + th > window.innerHeight) {
-      top = r.top - cr.top - th;
-    }
-    if (left < 0) left = 0;
-    tip.style.top = top + 'px';
-    tip.style.left = left + 'px';
-    tip.style.visibility = 'visible';
-    activeTip = tip;
-  }
+//xxx
+function show(li) {
+  if (activeTip) activeTip.style.visibility = 'hidden';
+  const tipId = li.getAttribute('aria-describedby');
+  if (!tipId) return;
+  const tip = container.querySelector('#' + tipId);
+  if (!tip) return;
+  const r = li.getBoundingClientRect();
+  const cr = container.getBoundingClientRect();
+  // desired: right of container, vertically aligned with item
+  const x = r.right - cr.left + 4;
+  const y = r.top - cr.top;
+  fitViewport(tip, x, y);
+  tip.style.visibility = 'visible';
+  activeTip = tip;
+}   
+//xxx
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
   }
@@ -339,8 +345,7 @@ export function contextmenu(map) {
 
 function renderCxMenu(x, y) {
   cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
-  cxMenu.style.left = x + 'px';
-  cxMenu.style.top  = y + 'px';
+  fitViewport(cxMenu, x, y);
   cxMenu.style.display = 'block';
   cxMenu.inert = false;
   activeMenu = cxMenu;
