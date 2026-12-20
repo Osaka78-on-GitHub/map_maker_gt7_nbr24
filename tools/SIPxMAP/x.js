@@ -1,4 +1,4 @@
-// version:20261220_17
+// version:20261220_18
 // codename:lutlock
 // changelog:osaka fix menu focus
 // changelog:brave tipgold fitViewport restore — binary flip horizontal, fitViewport vertical.   
@@ -180,6 +180,7 @@ function keyboardnavigation(e) {
     const bar = document.getElementById('mainmenu');
     if (bar.style.display === 'none') {
       bar.style.display = 'flex';
+      document.querySelector('#mainmenu button').focus();   
       return;
     }
   }
