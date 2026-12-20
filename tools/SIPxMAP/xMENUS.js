@@ -1,6 +1,6 @@
-// version:20261221_1
+// version:20261221_1.1
 // codename:xsync
-// changelog:rename x.js to xMENUS.js, prepare file for namespace import
+// changelog:prepare file for namespace import - see EXPORTS
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
 // note:bar is the wrong word for main menu button
@@ -430,4 +430,8 @@ function toggleOSM() {
     mapAerial.updateSize();
   }
 }
+// EXPORT
+mainmenu();
+contextmenu(mapAerial);
+contextmenu(mapOSM);
 export const menus = { mainmenu, contextmenu };   
