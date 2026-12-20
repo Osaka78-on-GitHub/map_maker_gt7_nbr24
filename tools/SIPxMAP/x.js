@@ -1,6 +1,6 @@
-// version:20261220_3
-// codename:menulut
-// changelog:try remedy breaking changes. updated funcname SIPxGT7 to SIPxXXD. missing comma menu LUT altitude info.
+// version:20261220_4
+// codename:lutlock
+// changelog:timeout 13000 to 21000. // changelog:ADRT — aria-describedby + role="tooltip" from LUT tooltip.   
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -12,7 +12,7 @@ let allOverlays = [];
 let allPendingCoords = [];
 let activeMenu = null;
 let suppressNextClick = false;
-const timeout = 13000
+const timeout = 21000
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
@@ -87,10 +87,25 @@ function getLabel(fn) {
 //xxx
 function buildItems(ctx) {
   return getItemsFor(ctx)
-    .map(fn => `<li role="menuitem" tabindex="-1" data-action="${fn}">${getLabel(fn)}</li>`)
+    .map(fn => {
+      const t = nodeIndex[fn].tags;
+      const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
+      return `<li role="menuitem" tabindex="-1" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
+    })
     .join('');
 }
-//xxx
+
+function buildTips(ctx) {
+  return getItemsFor(ctx)
+    .map(fn => {
+      const t = nodeIndex[fn].tags;
+      return t.tooltip
+        ? `<span id="tip-${fn}" role="tooltip" class="tooltip">${t.tooltip}</span>`
+        : '';
+    })
+    .join('');
+}
+//xxx   
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
