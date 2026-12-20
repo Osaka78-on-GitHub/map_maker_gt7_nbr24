@@ -1,15 +1,15 @@
-// version:20261221_1.1
+// version:20261221_1.2
 // codename:xsync
-// changelog:prepare file for namespace import - see EXPORTS
+// changelog:prepare file for basemap import simplify
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
 // note:bar is the wrong word for main menu button
 // note:csssoapfix <- aka fix css for tooltips
-// location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENUS.js
+// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENUS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
 // MAIN MENU START
-import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
+import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
 // --- SHARED MENU STATE ---
 let allOverlays = [];
