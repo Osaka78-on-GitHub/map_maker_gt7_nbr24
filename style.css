@@ -1,6 +1,6 @@
-/*version:20261220_2*/
+/*version:20261220_3*/
 /*codename:lutlock*/
-/*changelog:static js to css, cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;'; to .contextmenu, .overlay pos, z, display*/
+/*changelog:trying to remedy damage done by previous change, moving position, z, display from .overlay to .contextmenu*/
 @font-face {
   font-family: "Ubuntu Mono";
   src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
@@ -68,6 +68,8 @@ log {
   overflow-wrap: none;
   width: max-content;
   overflow: hidden;
+}
+.contextmenu {
   position: fixed;
   z-index: 99999;
   display: none;
