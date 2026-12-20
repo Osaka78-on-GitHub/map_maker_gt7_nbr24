@@ -1,7 +1,7 @@
-// version:20261220_6
+// version:20261220_7
 // codename:lutlock
-// changelog:osaka talkback SIP to S.I.P. in tooltip
-// changelog:brave tiplive — initTips show/hide on hover+focus, event delegation.   
+// changelog:osaka tip gold, static js to css, cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;'; to .contextmenu, .overlay pos, z, display
+// changelog:brave suggested moving static styles to css
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -186,7 +186,6 @@ document.addEventListener('keydown', keyboardnavigation);
 // --- PORTAL MENU (one element, shared by both maps) ---
 const cxMenu = document.createElement('div');
 cxMenu.className = 'contextmenu';
-cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;';
 cxMenu.inert = true;
 document.body.appendChild(cxMenu);
 //xxx
