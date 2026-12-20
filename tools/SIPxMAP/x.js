@@ -1,6 +1,6 @@
-// version:20261220_16
+// version:20261220_17
 // codename:lutlock
-// changelog:osaka attempting to remove gaps added in js -4 +4 here and there in function show
+// changelog:osaka fix menu focus
 // changelog:brave tipgold fitViewport restore — binary flip horizontal, fitViewport vertical.   
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
@@ -281,6 +281,7 @@ export function mainmenu() {
   list.id = 'mainmenulist';
   list.setAttribute('role', 'menu');
   list.setAttribute('aria-orientation', 'vertical');
+  list.setAttribute('tabindex', '-1');//xxx
   list.inert = true;
   mnMenu.appendChild(list);
   initTips(mnMenu);
@@ -292,7 +293,7 @@ export function mainmenu() {
     list.inert = false;
     activeMenu = list;
     btn.setAttribute('aria-expanded', 'true');
-    list.querySelector('[tabindex]').focus();
+    list.focus();//xxx
   }
 
   function close() {
@@ -350,14 +351,14 @@ export function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
 function renderCxMenu(x, y) {
-  cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
+  cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="-1">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
 
   cxMenu.style.display = 'block';
   fitViewport(cxMenu, x, y);
 
   cxMenu.inert = false;
   activeMenu = cxMenu;
-  cxMenu.querySelector('[tabindex]').focus();
+  cxMenu.querySelector('[role="menu"]').focus();//xxx
 }
   function onContextMenu(e) {
     e.preventDefault();
