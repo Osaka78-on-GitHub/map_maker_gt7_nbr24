@@ -1,6 +1,7 @@
-// version:20261220_4
+// version:20261220_5
 // codename:lutlock
-// changelog:timeout 13000 to 21000. // changelog:ADRT — aria-describedby + role="tooltip" from LUT tooltip.   
+// changelog:osaka altitude func, m to meters for Talkback. timeout 21000 to 34000 for talkback. change funcname renderMenu to renderCxMenu and render to renderMnMenu
+// changelog:brave wire buildTips — spans injected into mainmenu + contextmenu containers.   
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -12,7 +13,7 @@ let allOverlays = [];
 let allPendingCoords = [];
 let activeMenu = null;
 let suppressNextClick = false;
-const timeout = 21000
+const timeout = 34000
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
@@ -84,7 +85,7 @@ function getItemsFor(ctx) {
 function getLabel(fn) {
   return nodeIndex[fn]?.tags?.label || fn;
 }
-//xxx
+
 function buildItems(ctx) {
   return getItemsFor(ctx)
     .map(fn => {
@@ -105,7 +106,7 @@ function buildTips(ctx) {
     })
     .join('');
 }
-//xxx   
+
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
@@ -221,16 +222,17 @@ export function mainmenu() {
   list.setAttribute('aria-orientation', 'vertical');
   list.inert = true;
   mnMenu.appendChild(list);
-
-  function render() {
-    list.innerHTML = buildItems('mainmenu');
-    list.style.display = 'block';
-    list.inert = false;
-    activeMenu = list;
-    btn.setAttribute('aria-expanded', 'true');
-    list.querySelector('[tabindex]').focus();
-  }
-
+//xxx
+function renderMnMenu() {
+  list.innerHTML = buildItems('mainmenu');
+  mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
+  list.style.display = 'block';
+  list.inert = false;
+  activeMenu = list;
+  btn.setAttribute('aria-expanded', 'true');
+  list.querySelector('[tabindex]').focus();
+}
+//xxx   
   function close() {
     list.style.display = 'none';
     list.inert = true;
@@ -260,7 +262,7 @@ export function mainmenu() {
     if (list.style.display === 'block') close();
     else {
       closeAllMenus();
-      render();
+      renderMnMenu();
       clearTimeout(mnMenuAutohide);
     }
   });
@@ -284,23 +286,23 @@ export function contextmenu(map) {
   allPendingCoords.push(null);
 
   const ctx = map.getTargetElement().id;
-
-  function renderMenu(x, y) {
-    cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>`;
-    cxMenu.style.left = x + 'px';
-    cxMenu.style.top  = y + 'px';
-    cxMenu.style.display = 'block';
-    cxMenu.inert = false;
-    activeMenu = cxMenu;
-    cxMenu.querySelector('[tabindex]').focus();
-  }
-
+//xxx
+function renderCxMenu(x, y) {
+  cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
+  cxMenu.style.left = x + 'px';
+  cxMenu.style.top  = y + 'px';
+  cxMenu.style.display = 'block';
+  cxMenu.inert = false;
+  activeMenu = cxMenu;
+  cxMenu.querySelector('[tabindex]').focus();
+}
+//xxx   
   function onContextMenu(e) {
     e.preventDefault();
     suppressNextClick = true;
     closeAllMenus();
     allPendingCoords[idx] = e.coordinate;
-    renderMenu(e.originalEvent.clientX, e.originalEvent.clientY);
+    renderCxMenu(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
   map.on('contextmenu', onContextMenu);
@@ -339,7 +341,7 @@ function getAltitude(coord, overlay) {
   ).then(results => {
     const lines = results.map((r, i) =>
       r.status === 'fulfilled'
-        ? `⛰️ ${r.value.toFixed(1)} m<br>${sources[i].label}`
+        ? `⛰️ ${r.value.toFixed(1)} meters<br>${sources[i].label}`
         : `? ${sources[i].label}`
     ).join('<br>');
     allPendingCoords[idx] = coord;
