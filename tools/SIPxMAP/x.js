@@ -1,4 +1,4 @@
-// version:20261220_12
+// version:20261220_13
 // codename:lutlock
 // changelog:osaka tooltip show logic
 // changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.
@@ -138,7 +138,7 @@ function show(li) {
     ? cr.width + 4
     : -tw - 4;
   let y = r.top - cr.top;
-  if (r.bottom + th > window.innerHeight) {
+  if (r.top + th > window.innerHeight) {
     y = r.top - cr.top - th;
   }
   tip.style.left = x + 'px';
