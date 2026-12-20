@@ -1,7 +1,7 @@
-// version:20261220_11
+// version:20261220_12
 // codename:lutlock
-// changelog:osaka make sense of the wording of SIPxXXD tooltip, fix talkback on Mountain emoji in Altitude overlay
-// changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.   
+// changelog:osaka tooltip show logic
+// changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.
 // note:show and hide are too generic for funcnames now
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -134,9 +134,9 @@ function show(li) {
   const cr = container.getBoundingClientRect();
   const tw = tip.offsetWidth;
   const th = tip.offsetHeight;
-  const x = (r.right + tw <= window.innerWidth)
-    ? r.right - cr.left + 4
-    : r.left - cr.left - tw - 4;
+  const x = (cr.right + tw <= window.innerWidth)
+    ? cr.width + 4
+    : -tw - 4;
   let y = r.top - cr.top;
   if (r.bottom + th > window.innerHeight) {
     y = r.top - cr.top - th;
@@ -147,7 +147,6 @@ function show(li) {
   activeTip = tip;
 }
 //xxx   
-
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
   }
