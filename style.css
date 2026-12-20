@@ -1,6 +1,6 @@
-/*version:20261220_1*/
+/*version:20261220_2*/
 /*codename:lutlock*/
-/*changelog:add .tooltip position visibility*/
+/*changelog:static js to css, cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;'; to .contextmenu, .overlay pos, z, display*/
 @font-face {
   font-family: "Ubuntu Mono";
   src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
@@ -68,6 +68,9 @@ log {
   overflow-wrap: none;
   width: max-content;
   overflow: hidden;
+  position: fixed;
+  z-index: 99999;
+  display: none;
 }
 .tooltip {
   position: absolute;
