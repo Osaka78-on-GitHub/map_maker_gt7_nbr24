@@ -1,4 +1,8 @@
-// xBASEMAP.js
+// version:20261221_1
+// codename:xsync
+// changelog:prepare file for basemap export simplify
+// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
+// live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
@@ -10,7 +14,7 @@ const STORAGE_KEY = 'nbr_map_data';
 const attributionOSM = new ol.control.Attribution({
   collapsible: false,
 });
-export const mapOSM = new ol.Map({
+const mapOSM = new ol.Map({
   target: 'mapOSM',
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
@@ -24,7 +28,7 @@ const attributionNBR = new ol.control.Attribution({
   collapsible: false,
   attributions: '© RLP DOP20, dl-de/by-2-0.',
 });
-export const mapAerial = new ol.Map({
+const mapAerial = new ol.Map({
   target: 'mapAerial',
   view: new ol.View({ center, zoom, maxZoom: 24 }),
   layers: [
@@ -54,3 +58,7 @@ function mapSYNC(from, to) {
 }
 mapOSM.on('moveend', () => mapSYNC(mapOSM, mapAerial));
 mapAerial.on('moveend', () => mapSYNC(mapAerial, mapOSM));   
+// EXPORT
+export const basemap = { mapOSM, mapAerial };
+
+
