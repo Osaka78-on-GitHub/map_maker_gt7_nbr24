@@ -1,7 +1,7 @@
-// version:20261220_7
+// version:20261220_8
 // codename:lutlock
-// changelog:osaka tip gold, static js to css, cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;'; to .contextmenu, .overlay pos, z, display
-// changelog:brave suggested moving static styles to css
+// changelog:osaka tip gold, delete duplicate lines, prettify
+// changelog:brave suggested deleting dupes 'mnMenu.appendChild(list);' 'document.body.appendChild(cxMenu);' // changelog:tipgold — viewport-aware tooltip positioning via getBoundingClientRect.   
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -114,7 +114,24 @@ function initTips(container) {
     const tipId = li.getAttribute('aria-describedby');
     if (!tipId) return;
     const tip = container.querySelector('#' + tipId);
-    if (tip) { tip.style.visibility = 'visible'; activeTip = tip; }
+    if (!tip) return;
+    const r = li.getBoundingClientRect();
+    const cr = container.getBoundingClientRect();
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let top = r.bottom - cr.top;
+    let left = r.left - cr.left;
+    if (r.left + tw > window.innerWidth) {
+      left = r.right - cr.left - tw;
+    }
+    if (r.bottom + th > window.innerHeight) {
+      top = r.top - cr.top - th;
+    }
+    if (left < 0) left = 0;
+    tip.style.top = top + 'px';
+    tip.style.left = left + 'px';
+    tip.style.visibility = 'visible';
+    activeTip = tip;
   }
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
@@ -187,11 +204,10 @@ document.addEventListener('keydown', keyboardnavigation);
 const cxMenu = document.createElement('div');
 cxMenu.className = 'contextmenu';
 cxMenu.inert = true;
-document.body.appendChild(cxMenu);
-//xxx
+
 document.body.appendChild(cxMenu);
 initTips(cxMenu);
-//xxx   
+
 // --- SINGLE shared listeners (registered once) ---
 cxMenu.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
@@ -254,19 +270,18 @@ export function mainmenu() {
   list.setAttribute('aria-orientation', 'vertical');
   list.inert = true;
   mnMenu.appendChild(list);
-  //xxx
-mnMenu.appendChild(list);
-initTips(mnMenu);
-//xxx
-function renderMnMenu() {
-  list.innerHTML = buildItems('mainmenu');
-  mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
-  list.style.display = 'block';
-  list.inert = false;
-  activeMenu = list;
-  btn.setAttribute('aria-expanded', 'true');
-  list.querySelector('[tabindex]').focus();
-}
+  mnMenu.appendChild(list);
+  initTips(mnMenu);
+
+  function renderMnMenu() {
+    list.innerHTML = buildItems('mainmenu');
+    mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
+    list.style.display = 'block';
+    list.inert = false;
+    activeMenu = list;
+    btn.setAttribute('aria-expanded', 'true');
+    list.querySelector('[tabindex]').focus();
+  }
 
   function close() {
     list.style.display = 'none';
