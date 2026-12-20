@@ -1,3 +1,9 @@
+<!-- version:20261221_1
+<!-- codename:xsync
+<!-- changelog:rename x.js to xMENUS.js, simplify import of menus
+<!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/index.html
+<!-- live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+-->
 <!DOCTYPE html>
 <html>
 <head>
@@ -18,7 +24,7 @@
   <script src="https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/ol.js"></script>
   <script type="module">
   import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
-  import { mainmenu, contextmenu } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/x.js';
+  import { menus } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xMENUS.js';
   mainmenu();
   contextmenu(mapAerial);
   contextmenu(mapOSM);
