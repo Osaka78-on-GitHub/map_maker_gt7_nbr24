@@ -1,7 +1,7 @@
-// version:20261220_5
+// version:20261220_6
 // codename:lutlock
-// changelog:osaka altitude func, m to meters for Talkback. timeout 21000 to 34000 for talkback. change funcname renderMenu to renderCxMenu and render to renderMnMenu
-// changelog:brave wire buildTips — spans injected into mainmenu + contextmenu containers.   
+// changelog:osaka talkback SIP to S.I.P. in tooltip
+// changelog:brave tiplive — initTips show/hide on hover+focus, event delegation.   
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -47,7 +47,7 @@ const nodes = [
   { ID: 3, funcname: "SIPxXXD",
     tags: { 
       label: "SIPxXXD",
-      tooltip: "SIP hex and decoded formats on WebRTC",
+      tooltip: "S.I.P. raw/decoded formats on WebRTC.",
       info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
     }
   },
@@ -106,7 +106,37 @@ function buildTips(ctx) {
     })
     .join('');
 }
-
+//xxx
+function initTips(container) {
+  let activeTip = null;
+  function show(li) {
+    if (activeTip) activeTip.style.visibility = 'hidden';
+    const tipId = li.getAttribute('aria-describedby');
+    if (!tipId) return;
+    const tip = container.querySelector('#' + tipId);
+    if (tip) { tip.style.visibility = 'visible'; activeTip = tip; }
+  }
+  function hide() {
+    if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
+  }
+  container.addEventListener('mouseover', (e) => {
+    const li = e.target.closest('[role="menuitem"]');
+    if (li) show(li);
+  });
+  container.addEventListener('mouseout', (e) => {
+    const li = e.target.closest('[role="menuitem"]');
+    if (li && !li.contains(e.relatedTarget)) hide();
+  });
+  container.addEventListener('focusin', (e) => {
+    const li = e.target.closest('[role="menuitem"]');
+    if (li) show(li);
+  });
+  container.addEventListener('focusout', (e) => {
+    const li = e.target.closest('[role="menuitem"]');
+    if (li) hide();
+  });
+}
+//xxx   
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
@@ -159,7 +189,10 @@ cxMenu.className = 'contextmenu';
 cxMenu.style.cssText = 'position:fixed;z-index:99999;display:none;';
 cxMenu.inert = true;
 document.body.appendChild(cxMenu);
-
+//xxx
+document.body.appendChild(cxMenu);
+initTips(cxMenu);
+//xxx   
 // --- SINGLE shared listeners (registered once) ---
 cxMenu.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
@@ -222,6 +255,9 @@ export function mainmenu() {
   list.setAttribute('aria-orientation', 'vertical');
   list.inert = true;
   mnMenu.appendChild(list);
+  //xxx
+mnMenu.appendChild(list);
+initTips(mnMenu);
 //xxx
 function renderMnMenu() {
   list.innerHTML = buildItems('mainmenu');
@@ -232,7 +268,7 @@ function renderMnMenu() {
   btn.setAttribute('aria-expanded', 'true');
   list.querySelector('[tabindex]').focus();
 }
-//xxx   
+
   function close() {
     list.style.display = 'none';
     list.inert = true;
@@ -286,7 +322,7 @@ export function contextmenu(map) {
   allPendingCoords.push(null);
 
   const ctx = map.getTargetElement().id;
-//xxx
+
 function renderCxMenu(x, y) {
   cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
   cxMenu.style.left = x + 'px';
@@ -296,7 +332,7 @@ function renderCxMenu(x, y) {
   activeMenu = cxMenu;
   cxMenu.querySelector('[tabindex]').focus();
 }
-//xxx   
+
   function onContextMenu(e) {
     e.preventDefault();
     suppressNextClick = true;
