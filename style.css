@@ -1,6 +1,6 @@
-/*version:20261220_3*/
+/*version:20261220_4*/
 /*codename:lutlock*/
-/*changelog:trying to remedy damage done by previous change, moving position, z, display from .overlay to .contextmenu*/
+/*changelog:trying to get tooltips to show up for context menu while preserving good behaviour of contextmenu and overlay .overlay overflow: hidden;.contextmenu overflow: visible;*/
 @font-face {
   font-family: "Ubuntu Mono";
   src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
@@ -67,13 +67,18 @@ log {
   max-width: 21ch;
   overflow-wrap: none;
   width: max-content;
-  overflow: hidden;
+  
 }
 .contextmenu {
   position: fixed;
   z-index: 99999;
   display: none;
+  overflow: visible;
 }
+.overlay {
+  overflow: hidden;
+}
+
 .tooltip {
   position: absolute;
   visibility: hidden;
