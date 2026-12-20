@@ -1,6 +1,6 @@
-// version:20261220_1
-// codename:SIPxXXD
-// changelog:change SIPxGT7 menu item to SIPxXXD
+// version:20261220_2
+// codename:menulut
+// changelog:update menu LUT with tooltip and info
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -29,16 +29,27 @@ function closeAllMenus() {
 // NODES
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
-    tags: { label: "OpenStreetMap", }
+    tags: { 
+      label: "OpenStreetMap",
+      tooltip: "Toggle OSM.",
+      info: "Split screen with OpenStreetMap and Aerial basemaps.",
+    }
   },
   { ID: 2, funcname: "getAltitude",
     tags: { 
-      label: "Altitude Lookup",
       args: "coord, overlay",
+      label: "Altitude",
+      tooltip: "Find altitude for this co-ordinate.",
+      info: "Uses Open-Meteo as the primary source for lookups. Topographical resolution is notated in the search result and dependant on the source. For example, 'DEM90' means 90 meter resolution."
     }
   },
   { ID: 3, funcname: "SIPxXXD",
-    tags: { label: "SIPxXXD" } },
+    tags: { 
+      label: "SIPxXXD",
+      tooltip: "SIP hex and decoded formats on WebRTC",
+      info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
+    }
+  },
 ];
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
@@ -64,7 +75,7 @@ const relations = [
 ];
 // NODES/RELATIONS END
 // const actions is 1 to 1 with NODES funcname
-const actions = { toggleOSM, getAltitude, SIPxGT7 };
+const actions = { toggleOSM, getAltitude, SIPxXXD };
 
 function getItemsFor(ctx) {
   const rel = relations.find(r => r.tags[ctx]);
