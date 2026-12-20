@@ -1,9 +1,10 @@
-// version:20261220_20
+// version:20261220_21
 // codename:lutlock
 // changelog:osaka fix menu focus
-// changelog:brave tipgold fitViewport restore — binary flip horizontal, fitViewport vertical.   
+// changelog:brave advise
 // note:show and hide are too generic for funcnames now
 // note:may as well do titles on things to get the free fall back
+// note:bar is the wrong word for menu
 // note:csssoapfix
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -178,12 +179,11 @@ function dispatch(fn, pool) {
 function keyboardnavigation(e) {
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const bar = document.getElementById('mainmenu');
-    if (bar.style.display === 'none') {
-      bar.style.display = 'flex';
-      document.querySelector('#mainmenu button').focus();   
-      return;
-    }
+    bar.style.display = 'flex';
+    document.querySelector('#mainmenu button').focus();
+    return;
   }
+  
   if (!activeMenu) return;
   const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
   const cur = items.indexOf(document.activeElement);
