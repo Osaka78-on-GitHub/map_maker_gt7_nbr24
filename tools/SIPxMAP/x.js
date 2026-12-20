@@ -1,4 +1,4 @@
-// version:20261220_21
+// version:20261220_22
 // codename:lutlock
 // changelog:osaka fix menu focus
 // changelog:brave advise
@@ -126,7 +126,7 @@ function buildTips(ctx) {
 function initTips(container) {
   let activeTip = null;
 
-//xxx
+
 function show(li) {
   if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
   const tipId = li.getAttribute('aria-describedby');
@@ -146,7 +146,7 @@ function show(li) {
   tip.style.visibility = 'visible';
   activeTip = tip;
 }
-//xxx   
+
   function hide() {
     if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
   }
@@ -282,7 +282,7 @@ export function mainmenu() {
   list.id = 'mainmenulist';
   list.setAttribute('role', 'menu');
   list.setAttribute('aria-orientation', 'vertical');
-  list.setAttribute('tabindex', '-1');//xxx
+  list.setAttribute('tabindex', '-1');
   list.inert = true;
   mnMenu.appendChild(list);
   initTips(mnMenu);
@@ -292,9 +292,9 @@ export function mainmenu() {
     mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
     list.style.display = 'block';
     list.inert = false;
-    activeMenu = list;
+    activeMenu = mnMenu; //xxx
     btn.setAttribute('aria-expanded', 'true');
-    list.focus();//xxx
+    list.focus();
   }
 
   function close() {
@@ -359,7 +359,7 @@ function renderCxMenu(x, y) {
 
   cxMenu.inert = false;
   activeMenu = cxMenu;
-  cxMenu.querySelector('[role="menu"]').focus();//xxx
+  cxMenu.querySelector('[role="menu"]').focus();
 }
   function onContextMenu(e) {
     e.preventDefault();
