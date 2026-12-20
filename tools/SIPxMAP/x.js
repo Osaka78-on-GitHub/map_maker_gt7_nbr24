@@ -1,8 +1,10 @@
-// version:20261220_13
+// version:20261220_14
 // codename:lutlock
 // changelog:osaka tooltip show logic
 // changelog:brave tipgold tooltip binary flip — right if fits, left if not. No slide.
 // note:show and hide are too generic for funcnames now
+// note:may as well do titles on things to get the free fall back
+// note:csssoapfix
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -125,7 +127,7 @@ function initTips(container) {
 
 //xxx
 function show(li) {
-  if (activeTip) activeTip.style.visibility = 'hidden';
+  if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
   const tipId = li.getAttribute('aria-describedby');
   if (!tipId) return;
   const tip = container.querySelector('#' + tipId);
@@ -134,7 +136,7 @@ function show(li) {
   const cr = container.getBoundingClientRect();
   const tw = tip.offsetWidth;
   const th = tip.offsetHeight;
-  const x = (cr.right + tw <= window.innerWidth)
+  const x = (cr.right + 4 + tw <= window.innerWidth)
     ? cr.width + 4
     : -tw - 4;
   let y = r.top - cr.top;
