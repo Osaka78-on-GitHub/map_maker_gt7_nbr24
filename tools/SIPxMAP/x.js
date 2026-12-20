@@ -1,6 +1,6 @@
-// version:20261220_2
+// version:20261220_3
 // codename:menulut
-// changelog:update menu LUT with tooltip and info
+// changelog:try remedy breaking changes. updated funcname SIPxGT7 to SIPxXXD. missing comma menu LUT altitude info.
 // location:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/x.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -40,7 +40,7 @@ const nodes = [
       args: "coord, overlay",
       label: "Altitude",
       tooltip: "Find altitude for this co-ordinate.",
-      info: "Uses Open-Meteo as the primary source for lookups. Topographical resolution is notated in the search result and dependant on the source. For example, 'DEM90' means 90 meter resolution."
+      info: "Uses Open-Meteo as the primary source for lookups. Topographical resolution is notated in the search result and dependant on the source. For example, 'DEM90' means 90 meter resolution.",
     }
   },
   { ID: 3, funcname: "SIPxXXD",
@@ -309,7 +309,7 @@ export function contextmenu(map) {
 // END CONTEXTMENU
 
 // --- ACTIONS ---
-function SIPxGT7() {
+function SIPxXXD() {
   // stub
 }
 
