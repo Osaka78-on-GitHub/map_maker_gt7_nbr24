@@ -1,4 +1,4 @@
-// version:20261220_25
+// version:20261220_26
 // codename:lutlock
 // changelog:osaka fix menu focus
 // changelog:brave advise
@@ -294,6 +294,7 @@ export function mainmenu() {
     list.inert = false;
     activeMenu = mnMenu; //xxx
     btn.setAttribute('aria-expanded', 'true');
+    mnMenu.inert = false;
     list.focus();
   }
 
@@ -324,7 +325,7 @@ export function mainmenu() {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (list.style.display === 'block') return;
+    if (activeMenu === mnMenu) return;
     closeAllMenus();
     renderMnMenu();
     clearTimeout(mnMenuAutohide);
