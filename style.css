@@ -1,4 +1,4 @@
-/*version:20261220_8*/
+/*version:20261220_9*/
 /*codename:keynav*/
 /*changelog:fix focus hover clash*/
 @font-face {
@@ -45,7 +45,7 @@ button {
   outline: none;
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-button:focus-visible {
+button:focus {
   background: red;
 
 }
@@ -96,7 +96,7 @@ log {
   outline: none;
 }
 
-[role="menuitem"]:focus-visible {
+[role="menuitem"]:focus {
   background: red;
 }
 [role="menuitem"]:hover {
