@@ -1,4 +1,4 @@
-// version:20261220_24
+// version:20261220_25
 // codename:lutlock
 // changelog:osaka fix menu focus
 // changelog:brave advise
@@ -324,12 +324,10 @@ export function mainmenu() {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (list.style.display === 'block') close();
-    else {
-      closeAllMenus();
-      renderMnMenu();
-      clearTimeout(mnMenuAutohide);
-    }
+    if (list.style.display === 'block') return;
+    closeAllMenus();
+    renderMnMenu();
+    clearTimeout(mnMenuAutohide);
   });
 
   // announce on load
