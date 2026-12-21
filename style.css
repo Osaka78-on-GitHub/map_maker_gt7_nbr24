@@ -1,7 +1,7 @@
 /* styles.css
-version:20261221_1
+version:20261221_2
 codename:hitlist
-changelog:fix focus hover clash
+changelog:add hitlist and dev focus mode
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -138,4 +138,12 @@ log {
 }
 @media (orientation: portrait) {
   body { flex-direction: column; }
-}   
+}
+/* DEV FOCUS MODE — uncomment to see browser default focus
+*:focus {
+  outline: auto !important;
+}
+*/
+*:focus {
+  outline: auto !important;
+}
