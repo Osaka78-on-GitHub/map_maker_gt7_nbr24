@@ -1,8 +1,16 @@
-// version:20261221_1.3
-// codename:xsync
-// changelog:fix stray }
+// version:20261221_2
+// codename:hitlist
+// changelog:add hitlist
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+
+/* HITLIST 20261221
+1.  No control surface — xMENUS cannot reconfigure maps
+2.  Foundation: needs function/instance/namespace pattern
+    for 40+ basemaps (currently 2 consts, no factory)
+3.  Sync only wired for mapOSM↔mapAerial — no generic
+    sync for future basemaps
+*/   
 
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
