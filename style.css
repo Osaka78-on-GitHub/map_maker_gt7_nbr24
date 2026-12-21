@@ -1,15 +1,10 @@
 /* styles.css
-version:20261221_2
+version:20261221_3
 codename:hitlist
-changelog:add hitlist and dev/osaka focus modes, verify this version with previous working version
+changelog:hitlist done
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
-
-/* HITLIST 20261221
-1. Typeahead M — button first-letter not underlined
-
-*/   
 @font-face {
   font-family: "Ubuntu Mono";
   src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
