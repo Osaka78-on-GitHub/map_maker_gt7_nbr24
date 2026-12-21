@@ -1,6 +1,6 @@
-// version:20261221_5
+// version:20261221_6
 // codename:hitlistvivaldifix
-// changelog:fix mainmenu: register keydown, dedupe tips, remove suppressNextClick from bar path
+// changelog:multiple hitlist items done
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -10,12 +10,12 @@ note:show and hide are too generic for funcnames now
 note:may as well do titles on things to get the free fall back
 note:bar is the wrong word for main menu button
 note:csssoapfix <- aka fix css for tooltips
-1.  M key dead after first use (F5 yes, after no)
-2.  M key again — same, dead after first
-3.  Click button — menu vanishes after first open
+
+
+3.  Click Menu button — menu vanishes after first open
 4.  ArrowDown (main) — dead after first
-5.  ArrowUp from first (ctx) — hits first, should hit last
-6.  ArrowUp from last — wraps to first, not desirable
+last
+
 7.  ArrowDown from last (main) — dead
 8.  Escape (main) — dead
 9.  Click item (main) — dead (all platforms)
@@ -24,7 +24,7 @@ note:csssoapfix <- aka fix css for tooltips
 12. 10 rapid opens/closes (main) — stuck state
 13. Context while main open — both fail
 14. Auto-hide — hover doesn't pause timer
-15. Typeahead M — not working, should jump XXD→Menu
+15.?Typeahead M — not working, should jump XXD→Menu??
 16. Typeahead S — dead after first
 17. Main tooltip on hover — dead after first
 18. TalkBack click button (main) — fail
