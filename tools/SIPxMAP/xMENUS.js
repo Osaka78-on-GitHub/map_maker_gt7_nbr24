@@ -1,8 +1,9 @@
 // version:20261221_2
 // codename:hitlist
-// changelog:add hit list
-// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENUS.js
+// changelog:add footnotes about main menu button
+// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+// footnotes below
 
 /* HITLIST 20261221
 note:show and hide are too generic for funcnames now
@@ -463,3 +464,53 @@ mainmenu();
 contextmenu(mapAerial);
 contextmenu(mapOSM);
 export const menus = { mainmenu, contextmenu };   
+
+/* FOOTNOTES
+<!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/MAIN%20MENU%20BUTTON.md -->
+# MAIN MENU BUTTON
+## VIVALDI MAIN MENU BUTTON
+
+| State                       | Behaviour or Result           |
+| --------------------------- | ----------------------------- |
+| focused > ESCAPE            | unfocused                     |
+| focused                     | highlighted & focus ring      |
+| hovered                     | highlighted & tooltip*1       |
+| hovered & unfocused > ENTER | nothing & tooltip             |
+| focused > ENTER             | open menu, nothing selected*2 |
+| Main Menu HOTKEY            | open menu, nothing selected   |
+| TAB/SHIFT+TAB               | return focus to TAB system    |
+
+Note: *1. Tooltip format is: 'Menu(Main Menu HOTKEY).' eg. Menu(F6).
+
+Note: *2.a Vivaldi Main Menu Button stays focused.
+
+Note: *2.b Ask Brave Button ENTER toggles menu or opens item.
+
+## VIVALDI MAIN MENU DROPDOWN
+| KEY           | Behaviour or Result    |
+| :------------ | :----------------------|
+| ENTER         | open menu or open item |
+| LOOKAHEAD     | open item              |
+| HOME/END      | first/last item        |
+| PAGE UP/DOWN  | cycle current menu*2   |
+| ARROW UP/DOWN | cycle current menu*3   |
+| ARROW RIGHT   | open menu              |
+| ARROW LEFT    | shut menu              |
+| ESCAPE        | shut menu              |
+
+Note: *1. PAGE UP/DOWN won't enter dropdown.
+
+Note: *2. ARROW UP/DOWN will enter dropdown.
+
+## VIVALDI MAIN MENU DROPDOWN FORMATTING
+| Indicator         | Definition           | Justify |
+| ----------------- | -------------------- | ------- |
+| Letter underlined | Lookahead KEY        | Inline  |
+| `...`             | Related dialog       | Inline  |
+| `>`               | Related menu         | R       |
+| `Ctrl+X`          | Keyboard Shortcut(s) | R       |
+| `CHECK MARK`      | Switch ON (config)   | L       |
+| `CHECK CIRCLE`    | Switch ON (context)  | L       |
+| `ICON`            | Highlight            | L       |
+| `FAVICON`         | Website              | L       |
+*/
