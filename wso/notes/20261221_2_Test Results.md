@@ -1,4 +1,10 @@
-No search needed. Processing your results into the clean hit list.
+# HITLIST
+- note:show and hide are too generic for funcnames now
+- note:may as well do titles on things to get the free fall back
+- note:bar is the wrong word for main menu button
+- note:csssoapfix <- aka fix css for tooltips
+
+
 
 ---
 
