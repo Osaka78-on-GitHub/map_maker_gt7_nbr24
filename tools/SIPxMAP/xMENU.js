@@ -1,6 +1,6 @@
-// version:20261221_4
+// version:20261221_5
 // codename:hitlistvivaldifix
-// changelog:change filename to xMENU.js
+// changelog:fix mainmenu: register keydown, dedupe tips, remove suppressNextClick from bar path
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -47,7 +47,7 @@ let activeMenu = null;
 let suppressNextClick = false;
 const timeout = 34000
 
-//xxx
+
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
@@ -61,7 +61,7 @@ function closeAllMenus() {
     list.inert = true;
   }
 }
-//xxx   
+
 
 function fitViewport(el, x, y) {
   el.style.left = x + 'px';
@@ -208,7 +208,7 @@ function dispatch(fn, pool) {
 }
 
 // --- KEYBOARD NAV (one system, reads activeMenu) ---
-//xxx
+
 function keyboardnavigation(e) {
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const bar = document.getElementById('mainmenu');
@@ -285,9 +285,10 @@ function keyboardnavigation(e) {
     if (match) { e.preventDefault(); match.focus(); }
   }
 }
-//xxx   
 
+document.addEventListener('keydown', keyboardnavigation);
 // KEYBOARD NAV END   
+
 
 // --- PORTAL MENU (one element, shared by both maps) ---
 const cxMenu = document.createElement('div');
@@ -314,12 +315,12 @@ cxMenu.addEventListener('click', (e) => {
 
 document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
-  //xxx
+
   if (activeMenu && !activeMenu.contains(e.target)) {
     activeMenu.style.display = 'none';
     activeMenu = null;
   }   
-  //xxx
+
   const bar = document.getElementById('mainmenu');
   if (bar && bar.style.display !== 'none' && !bar.contains(e.target)) {
     bar.style.display = 'none';
@@ -342,9 +343,9 @@ function mainmenu() {
       mnMenu.style.display = 'none';
     }, timeout);
   });   
+
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
-      if (mnMenu.style.display === 'none') suppressNextClick = true;
       mnMenu.style.display = 'flex';
       clearTimeout(mnMenuAutohide);
       mnMenuAutohide = setTimeout(() => {
@@ -352,6 +353,7 @@ function mainmenu() {
       }, timeout);
     }
   }, { capture: true });
+
 
   // --- dropdown
   const list = document.createElement('ul');
@@ -363,14 +365,17 @@ function mainmenu() {
   mnMenu.appendChild(list);
   initTips(mnMenu);
 
+
   function renderMnMenu() {
     list.innerHTML = buildItems('mainmenu');
+    mnMenu.querySelectorAll('.tooltip').forEach(t => t.remove());
     mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
     list.style.display = 'block';
     list.inert = false;
     activeMenu = mnMenu;
     btn.setAttribute('aria-expanded', 'true');
   }
+
 
   function close() {
     list.style.display = 'none';
