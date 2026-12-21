@@ -1,7 +1,6 @@
 // version:20261221_3
 // codename:hitlistvivaldifix
-// changelog:askbrave:vivaldifix — button stays focused, true toggle, mnMenu never inert.   
-// test:hitlist items 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 24
+// changelog:change filename to xMENU.js
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
