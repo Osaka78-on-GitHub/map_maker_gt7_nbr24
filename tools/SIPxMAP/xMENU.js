@@ -1,4 +1,4 @@
-// version:20261221_3
+// version:20261221_4
 // codename:hitlistvivaldifix
 // changelog:change filename to xMENU.js
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
