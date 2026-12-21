@@ -1,6 +1,7 @@
-// version:20261221_2
-// codename:hitlist
-// changelog:add footnotes about main menu button
+// version:20261221_3
+// codename:hitlistvivaldifix
+// changelog:askbrave:vivaldifix — button stays focused, true toggle, mnMenu never inert.   
+// test:hitlist items 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 24
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -47,17 +48,21 @@ let activeMenu = null;
 let suppressNextClick = false;
 const timeout = 34000
 
+//xxx
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
   if (activeMenu) {
     activeMenu.style.display = 'none';
-    activeMenu.inert = true;
     activeMenu = null;
   }
   const list = document.querySelector('#mainmenulist');
-  if (list) list.style.display = 'none';
+  if (list) {
+    list.style.display = 'none';
+    list.inert = true;
+  }
 }
+//xxx   
 
 function fitViewport(el, x, y) {
   el.style.left = x + 'px';
@@ -204,6 +209,7 @@ function dispatch(fn, pool) {
 }
 
 // --- KEYBOARD NAV (one system, reads activeMenu) ---
+//xxx
 function keyboardnavigation(e) {
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const bar = document.getElementById('mainmenu');
@@ -211,35 +217,77 @@ function keyboardnavigation(e) {
     document.querySelector('#mainmenu button').focus();
     return;
   }
-  
+
+  const btn = document.querySelector('#mainmenu button');
+  const list = document.querySelector('#mainmenulist');
+
+  // State A: button focused, menu closed
+  if (document.activeElement === btn && !activeMenu) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      btn.click();
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      btn.click();
+      const items = [...list.querySelectorAll('[role="menuitem"]')];
+      if (items.length) {
+        if (e.key === 'ArrowDown') items[0].focus();
+        else items[items.length - 1].focus();
+      }
+      return;
+    }
+    return;
+  }
+
+  // State B/C: menu open
   if (!activeMenu) return;
   const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
   const cur = items.indexOf(document.activeElement);
   const next = (d) => items[(cur + d + items.length) % items.length].focus();
+
   switch (e.key) {
-    case 'ArrowDown': e.preventDefault(); next(1); break;
-    case 'ArrowUp':   e.preventDefault(); next(-1); break;
+    case 'ArrowDown':
+      e.preventDefault();
+      if (cur === -1) items[0].focus();
+      else next(1);
+      break;
+    case 'ArrowUp':
+      e.preventDefault();
+      if (cur === -1) items[items.length - 1].focus();
+      else next(-1);
+      break;
     case 'Home':      e.preventDefault(); items[0].focus(); break;
     case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
     case 'Escape':    e.preventDefault();
-      activeMenu.style.display = 'none';
-      activeMenu.inert = true;
+      if (list) { list.style.display = 'none'; list.inert = true; }
       activeMenu = null;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
       break;
     case 'Enter':
-    case ' ':         e.preventDefault();
-      document.activeElement.click(); break;
-    // case 'ArrowRight':  // TODO: navigate between menus
-    // case 'ArrowLeft':   // TODO: navigate between menus
+    case ' ':
+      e.preventDefault();
+      if (cur === -1) {
+        if (list) { list.style.display = 'none'; list.inert = true; }
+        activeMenu = null;
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        document.activeElement.click();
+      }
+      break;
   }
-  // APG Menu typeahead
-  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+
+  // Typeahead (only when item focused)
+  if (cur !== -1 && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const letter = e.key.toLowerCase();
     const match = items.find(el => el.textContent.toLowerCase().startsWith(letter));
     if (match) { e.preventDefault(); match.focus(); }
   }
 }
-document.addEventListener('keydown', keyboardnavigation);
+//xxx   
+
 // KEYBOARD NAV END   
 
 // --- PORTAL MENU (one element, shared by both maps) ---
@@ -267,11 +315,12 @@ cxMenu.addEventListener('click', (e) => {
 
 document.addEventListener('click', (e) => {
   if (suppressNextClick) { suppressNextClick = false; return; }
+  //xxx
   if (activeMenu && !activeMenu.contains(e.target)) {
     activeMenu.style.display = 'none';
-    activeMenu.inert = true;
     activeMenu = null;
-  }
+  }   
+  //xxx
   const bar = document.getElementById('mainmenu');
   if (bar && bar.style.display !== 'none' && !bar.contains(e.target)) {
     bar.style.display = 'none';
@@ -320,18 +369,16 @@ function mainmenu() {
     mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
     list.style.display = 'block';
     list.inert = false;
-    activeMenu = mnMenu; //xxx
+    activeMenu = mnMenu;
     btn.setAttribute('aria-expanded', 'true');
-    mnMenu.inert = false;
-    list.focus();
   }
 
   function close() {
     list.style.display = 'none';
-    mnMenu.style.display = 'none';
-    mnMenu.inert = true;
+    list.inert = true;
     activeMenu = null;
     btn.setAttribute('aria-expanded', 'false');
+    clearTimeout(mnMenuAutohide);
     mnMenuAutohide = setTimeout(() => {
       mnMenu.style.display = 'none';
     }, timeout);
@@ -353,10 +400,12 @@ function mainmenu() {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (activeMenu === mnMenu) return;
-    closeAllMenus();
-    renderMnMenu();
-    clearTimeout(mnMenuAutohide);
+    if (activeMenu === mnMenu) { close(); }
+    else {
+      closeAllMenus();
+      renderMnMenu();
+      clearTimeout(mnMenuAutohide);
+    }
   });
 
   // announce on load
