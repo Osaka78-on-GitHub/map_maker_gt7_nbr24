@@ -1,12 +1,40 @@
-// version:20261221_1.3
-// codename:xsync
-// changelog:fix basemap import
-// note:show and hide are too generic for funcnames now
-// note:may as well do titles on things to get the free fall back
-// note:bar is the wrong word for main menu button
-// note:csssoapfix <- aka fix css for tooltips
+// version:20261221_2
+// codename:hitlist
+// changelog:add hit list
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENUS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+
+/* HITLIST 20261221
+note:show and hide are too generic for funcnames now
+note:may as well do titles on things to get the free fall back
+note:bar is the wrong word for main menu button
+note:csssoapfix <- aka fix css for tooltips
+1.  M key dead after first use (F5 yes, after no)
+2.  M key again — same, dead after first
+3.  Click button — menu vanishes after first open
+4.  ArrowDown (main) — dead after first
+5.  ArrowUp from first (ctx) — hits first, should hit last
+6.  ArrowUp from last — wraps to first, not desirable
+7.  ArrowDown from last (main) — dead
+8.  Escape (main) — dead
+9.  Click item (main) — dead (all platforms)
+10. Rapid double-click button — vanish
+11. Rapid triple-click button — closes, zooms map
+12. 10 rapid opens/closes (main) — stuck state
+13. Context while main open — both fail
+14. Auto-hide — hover doesn't pause timer
+15. Typeahead M — not working, should jump XXD→Menu
+16. Typeahead S — dead after first
+17. Main tooltip on hover — dead after first
+18. TalkBack click button (main) — fail
+19. TalkBack outside click (main) — fail
+20. TalkBack "OSM" reads "Ausm" (ctx, minor)
+21. Context mobile — highlights, can't see focus
+22. Descriptions (info tier) — not implemented
+23. FOCUS MODE — WSO/DEVMODE top-right indicator
+24. ArrowUp from first (main) — dead (same as #4)
+25. Space on item — should not activate (remove)
+*/   
 
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
