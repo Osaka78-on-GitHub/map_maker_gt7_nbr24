@@ -1,16 +1,14 @@
 /* styles.css
 version:20261221_2
 codename:hitlist
-changelog:add hitlist and dev focus mode
+changelog:add hitlist and dev/osaka focus modes, verify this version with previous working version
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
 
 /* HITLIST 20261221
-1.  Typeahead M — button first-letter not underlined
-2.  1px gap — ctx menu bottom-right to viewport edge
-3.  FOCUS MODE — need visual indicator (top-right)
-    showing focused element on every page
+1. Typeahead M — button first-letter not underlined
+
 */   
 @font-face {
   font-family: "Ubuntu Mono";
@@ -56,10 +54,6 @@ button {
   outline: none;
   padding: calc(1/2*1ch) calc(1/2*1ch);
 }
-button:focus {
-  background: red;
-
-}
 button:hover,
 button.active {
   background: var(--color_3);
@@ -78,18 +72,16 @@ log {
   max-width: 21ch;
   overflow-wrap: none;
   width: max-content;
-  
 }
 .contextmenu {
   position: fixed;
-  z-index: 99999;
+  z-index: 8; /*note: 8 is max z-index*/
   display: none;
   overflow: visible;
 }
 .overlay {
   overflow: hidden;
 }
-
 .tooltip {
   position: absolute;
   visibility: hidden;
@@ -105,10 +97,6 @@ log {
 [role="menuitem"] {
   padding: calc(1/2*1ch) calc(1/2*1ch);
   outline: none;
-}
-
-[role="menuitem"]:focus {
-  background: red;
 }
 [role="menuitem"]:hover {
   background: var(--color_3);
@@ -126,6 +114,9 @@ log {
   gap: 0 1ch;
   align-items: flex-start;
 }
+#mainmenu button::first-letter { /*WARNING: POTENTIALLY FAKE LOOKAHEAD HINT*/
+  text-decoration: underline;
+}
 #panel {
   background: var(--color_min);
   display: flex;
@@ -140,10 +131,17 @@ log {
   body { flex-direction: column; }
 }
 /* DEV FOCUS MODE — uncomment to see browser default focus
-*:focus {
+/*
+DEVMODE
+*:focus { 
   outline: auto !important;
 }
+OSAKAMODE
+*:focus { 
+  outline: 2px solid var(--color_max);
+}
 */
+/*OVERRIDES*/
 *:focus {
   outline: auto !important;
 }
