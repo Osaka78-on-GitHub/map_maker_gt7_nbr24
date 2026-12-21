@@ -1,6 +1,17 @@
-/*version:20261220_9*/
-/*codename:keynav*/
-/*changelog:fix focus hover clash*/
+/* styles.css
+version:20261221_1
+codename:hitlist
+changelog:fix focus hover clash
+file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
+live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+*/
+
+/* HITLIST 20261221
+1.  Typeahead M — button first-letter not underlined
+2.  1px gap — ctx menu bottom-right to viewport edge
+3.  FOCUS MODE — need visual indicator (top-right)
+    showing focused element on every page
+*/   
 @font-face {
   font-family: "Ubuntu Mono";
   src: url("https://osaka78-on-github.github.io/map_maker_gt7_nbr24/fonts/UbuntuMono/UbuntuMono-R.ttf") format("truetype");
