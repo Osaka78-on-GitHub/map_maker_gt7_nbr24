@@ -1,6 +1,6 @@
-// version:20261221_7
+// version:20261221_8
 // codename:hitlistvivaldifix
-// changelog:mmvanis, FOOTNOTES related to DEFAULT STATES, const dsBtn
+// changelog:m hotkey fix
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -45,6 +45,7 @@ let allOverlays = [];
 let allPendingCoords = [];
 let activeMenu = null;
 let suppressNextClick = false;
+let mnMenuAutohide;
 const timeout = 34000
 // DEFAULT STATE (ds) (aka resting state)
 //ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
@@ -236,6 +237,7 @@ function keyboardnavigation(e) {
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const bar = document.getElementById('mainmenu');
     bar.style.display = 'flex';
+    clearTimeout(mnMenuAutohide);
     document.querySelector('#mainmenu button').focus();
     return;
   }
@@ -356,7 +358,7 @@ document.addEventListener('click', (e) => {
 
 function mainmenu() {
   // --- autohide
-  let mnMenuAutohide;
+  
   const mnMenu = document.getElementById('mainmenu');
   mnMenu.addEventListener('focusin', () => {
     clearTimeout(mnMenuAutohide);
