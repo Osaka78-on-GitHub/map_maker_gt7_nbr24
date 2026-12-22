@@ -1,6 +1,6 @@
-// version:20261221_8
+// version:20261221_9
 // codename:hitlistvivaldifix
-// changelog:m hotkey fix
+// changelog:m hotkey fix request anim frame on bar focus
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -238,7 +238,9 @@ function keyboardnavigation(e) {
     const bar = document.getElementById('mainmenu');
     bar.style.display = 'flex';
     clearTimeout(mnMenuAutohide);
-    document.querySelector('#mainmenu button').focus();
+    requestAnimationFrame(() => {
+      document.querySelector('#mainmenu button').focus();
+    });
     return;
   }
   
