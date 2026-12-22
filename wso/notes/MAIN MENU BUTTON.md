@@ -3,7 +3,98 @@
 <!-- relevant:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js -->
 <!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/MAIN%20MENU%20BUTTON.md -->
 # MAIN MENU BUTTON
+## OSAKA say
+i get it now
+
+
+i had an inkling when i was thinking about it
+
+
+this is actually the true natural order
+
+
+
+the dad of every house walks his house around and he says
+
+who left this bloody light on
+
+
+and then he switches it off
+
+
+the reason for that is he pays the bills
+
+and having 20 lights on all the time costs him money
+
+
+i had an inkling when i was thinking which way to go
+
+
+if i set it up as focused is defualt
+
+
+then everything for ever is going to have to do a step to unfocus
+
+
+that is a cost per every thing you do
+
+
+
+but the other way around is pay once when you want the light on and then switch it off asap because its burning a hole in your pocket
+
+
+
+but i really dont know the lay of the land here
+
+
+can you please fill me in
+
+## BRAVE says
+
+Yes. You've got it. The lay of the land:
+
+**The cost model:**
+
+| Default | Who pays | How often |
+|---|---|---|
+| Focused (your first instinct) | Every exit path pays `blur()` | 7+ paths, every interaction |
+| Unfocused (light off) | One entry path pays `.focus()` | 1–2 paths, once per arrival |
+
+Your dad's logic is exactly the CS principle: **the state that costs nothing to maintain should be the default.** Unfocused costs nothing. Focused is "a light left on" — it's holding a resource (the user's attention, the AT announcement, the `:focus` ring) that nobody's using.
+
+**So the corrected model:**
+
+```
+ds() = OFF = nobody here
+       btn: unfocused
+       list: hidden, inert
+       aria-expanded: false
+```
+
+**Deltas (paying for the light):**
+
+| Event | Delta | Cost |
+|---|---|---|
+| TAB / click / M key | `btn.focus()` | 1 |
+| ENTER / ArrowDown (while focused) | open list | 1 |
+| TAB away / ESCAPE / click outside | `ds()` (switch off) | 1 |
+
+**Practical implication for your code:**
+
+`dsBtn()` should **not** include `btn.focus()`. I was wrong earlier when I put it in `dsBtnTAB`. The canonical state is unfocused. Focus is a delta you pay when the user arrives, and `ds()` is the switch-off you pay when they leave.
+
+That also means your footnotes row "focused > ESCAPE → unfocused" is actually just "return to ds()." And "TAB/SHIFT+TAB → return to tab system" is also "return to ds()." They're the same operation. The button doesn't need a special "unfocus" handler — it just calls `ds()` and the browser's Tab system takes over naturally.
+
+**The one thing that changes from what I said before:**
+
+`dsBtnTAB` was the wrong name. It implied "the state you arrive at via TAB" which is focused. The correct name for the canonical state is just `ds()` — the state when nobody's here. TAB arrival is a *departure* from `ds()`, not `ds()` itself.
+
+Your light-switch analogy is the whole principle in one sentence. The CS term for it is **least privilege** — the system grants nothing by default and you pay for each capability explicitly.
+
+
 ## OSAKA78 says
+
+
 ok that is good (previous answer below)
 
 but what i mean is everything
