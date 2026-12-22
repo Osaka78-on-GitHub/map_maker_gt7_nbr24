@@ -1,6 +1,6 @@
-// version:20261221_12
+// version:20261221_13
 // codename:hitlistvivaldifix
-// changelog:name change main-menu-button main-menu-bar
+// changelog:typo
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -429,7 +429,6 @@ function mainmenu() {
   });
 
   const btn = document.querySelector('main-menu-button');
-  F
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'mainmenulist');
   btn.setAttribute('aria-haspopup', 'true');
