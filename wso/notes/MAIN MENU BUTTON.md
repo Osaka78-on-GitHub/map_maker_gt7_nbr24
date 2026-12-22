@@ -188,7 +188,7 @@ ill fill it out and then go from there
 // other:    contextmenu, touchstart, touchend
 
 // ─── CONCEPTUAL STATES (your footnotes) ─────────────────
-// default    = TAB arrival, no JS has run (dsBtnTAB)
+// default    = resting state (edited by osaka)
 // focused    = :focus, menu closed
 // hovered    = :hover, tooltip visible
 // active     = :active, pressed
