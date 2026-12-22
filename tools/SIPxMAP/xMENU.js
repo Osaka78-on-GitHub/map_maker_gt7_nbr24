@@ -1,41 +1,11 @@
 // version:20261221_13
 // codename:hitlistvivaldifix
-// changelog:typo
+// changelog:main-menu-button to #main-menu-button
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
 
-/* HITLIST 20261221
-note:show and hide are too generic for funcnames now
-note:may as well do titles on things to get the free fall back
-note:bar is the wrong word for main menu button
-note:csssoapfix <- aka fix css for tooltips
-CHECK: //sss <- space bar??
-note: im not sure but, philosophically, i think default menu system states based on FOOTNOTES may be required to solve hitlistvivaldifix in a way that is stable and maintainable. this may simplify the relevant conditional logic. i may be persuaded to try default states, rather than the mental gymnastics coded into v20261221_6
-3.  Click Menu button — menu vanishes after first open
-4.  ArrowDown (main) — dead after first
-last
 
-7.  ArrowDown from last (main) — dead
-8.  Escape (main) — dead
-9.  Click item (main) — dead (all platforms)
-10. Rapid double-click button — vanish
-11. Rapid triple-click button — closes, zooms map
-12. 10 rapid opens/closes (main) — stuck state
-13. Context while main open — both fail
-14. Auto-hide — hover doesn't pause timer
-15.?Typeahead M — not working, should jump XXD→Menu??
-16. Typeahead S — dead after first
-17. Main tooltip on hover — dead after first
-18. TalkBack click button (main) — fail
-19. TalkBack outside click (main) — fail
-20. TalkBack "OSM" reads "Ausm" (ctx, minor)
-21. Context mobile — highlights, can't see focus
-22. Descriptions (info tier) — not implemented
-23. FOCUS MODE — WSO/DEVMODE top-right indicator
-24. ArrowUp from first (main) — dead (same as #4)
-25. Space on item — should not activate (remove)
-*/   
 
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -239,12 +209,12 @@ function keyboardnavigation(e) {
     bar.style.display = 'flex';
     clearTimeout(mnMenuAutohide);
     requestAnimationFrame(() => {
-      document.querySelector('main-menu-button').focus();
+      document.querySelector('#main-menu-button').focus();
     });
     return;
   }
   
-  const btn = document.querySelector('main-menu-button');
+  const btn = document.querySelector('#main-menu-button');
   const list = document.querySelector('#mainmenulist');
 
   // State A: button focused, menu closed
@@ -379,7 +349,7 @@ function mainmenu() {
     if (e.clientY < 60) {
       mnMenu.style.display = 'flex';
       requestAnimationFrame(() => {
-        document.querySelector('main-menu-button').focus();
+        document.querySelector('#main-menu-button').focus();
       });
       clearTimeout(mnMenuAutohide);
     }
@@ -428,7 +398,7 @@ function mainmenu() {
     close();
   });
 
-  const btn = document.querySelector('main-menu-button');
+  const btn = document.querySelector('#main-menu-button');
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'mainmenulist');
   btn.setAttribute('aria-haspopup', 'true');
@@ -555,61 +525,6 @@ contextmenu(mapOSM);
 export const menus = { mainmenu, contextmenu };   
 
 /* FOOTNOTES
-<!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/MAIN%20MENU%20BUTTON.md -->
-# MAIN MENU BUTTON
-spec:menu button pattern https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
-spec:disclosure navigation menu https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
-note:the above spec do not match each other. old v new things i think
-## VIVALDI MAIN MENU BUTTON
-
-| State                       | Behaviour or Result           |
-| --------------------------- | ----------------------------- |
-| focused > ESCAPE            | unfocused                     |
-| focused                     | highlighted & focus ring      |
-| hovered                     | highlighted & tooltip*1       |
-| hovered & unfocused > ENTER | nothing & tooltip             |
-| focused > ENTER             | open menu, nothing selected*2 |
-| Main Menu HOTKEY            | open menu, nothing selected   |
-| TAB/SHIFT+TAB               | return focus to TAB system    |
-
-Note: *1. Tooltip format is: 'Menu(Main Menu HOTKEY).' eg. Menu(F6).
-
-Note: *2.a Vivaldi Main Menu Button stays focused.
-
-Note: *2.b Ask Brave Button ENTER toggles menu or opens item.
-
-## VIVALDI MAIN MENU FORMATTING
-| Indicator       | Definition    | Justify |
-| --------------- | ------------- | ------- |
-| `TRIANGLE DOWN` | hint dropdown | Inline  |
-
-## VIVALDI MAIN MENU DROPDOWN
-| KEY           | Behaviour or Result    |
-| :------------ | :----------------------|
-| ENTER         | open menu or open item |
-| LOOKAHEAD     | open item              |
-| HOME/END      | first/last item        |
-| PAGE UP/DOWN  | cycle current menu*1   |
-| ARROW UP/DOWN | cycle current menu*2   |
-| ARROW RIGHT   | open menu              |
-| ARROW LEFT    | shut menu              |
-| ESCAPE        | shut menu              |
-
-Note: *1. PAGE UP/DOWN won't enter dropdown.
-
-Note: *2. ARROW UP/DOWN will enter dropdown.
-
-## VIVALDI MAIN MENU DROPDOWN FORMATTING
-| Indicator         | Definition           | Justify |
-| ----------------- | -------------------- | ------- |
-| Letter underlined | Lookahead KEY        | Inline  |
-| `...`             | Related dialog       | Inline  |
-| `>`               | Related menu         | R       |
-| `Ctrl+X`          | Keyboard Shortcut(s) | R       |
-| `CHECK MARK`      | Switch ON (config)   | L       |
-| `CHECK CIRCLE`    | Switch ON (context)  | L       |
-| `ICON`            | Highlight            | L       |
-| `FAVICON`         | Website              | L       |
 
 ## DEFAULT STATES
 defintion:'Default State' aka 'ds' should match resting state. As in, ON is FOCUSED. Light is switched on, light is drawing power. Every Dad loves switching lights back to default state.
