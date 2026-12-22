@@ -1,7 +1,7 @@
 /* styles.css
-version:20261221_3
+version:20261221_4
 codename:hitlist
-changelog:hitlist done
+changelog:name change mainmenu to main-menu-button
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -99,7 +99,7 @@ log {
 [role="menuitem"]::first-letter {
   text-decoration: underline;
 }
-#mainmenu {
+#main-menu-button {
   position: fixed;
   top: 1rem;
   left: 1ch;
@@ -109,7 +109,7 @@ log {
   gap: 0 1ch;
   align-items: flex-start;
 }
-#mainmenu button::first-letter { /*WARNING: POTENTIALLY FAKE LOOKAHEAD HINT*/
+#main-menu-button button::first-letter {
   text-decoration: underline;
 }
 #panel {
@@ -125,7 +125,6 @@ log {
 @media (orientation: portrait) {
   body { flex-direction: column; }
 }
-/* DEV FOCUS MODE — uncomment to see browser default focus
 /*
 DEVMODE
 *:focus { 
@@ -135,8 +134,7 @@ OSAKAMODE
 *:focus { 
   outline: 2px solid var(--color_max);
 }
-*/
-/*OVERRIDES*/
+OVERRIDES*/
 *:focus {
   outline: auto !important;
 }
