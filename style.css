@@ -1,7 +1,7 @@
 /* styles.css
 version:20261221_4
 codename:hitlist
-changelog:name change mainmenu to main-menu-button
+changelog:fix wromg name main-menu-button to main-menu-bar
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -99,7 +99,7 @@ log {
 [role="menuitem"]::first-letter {
   text-decoration: underline;
 }
-#main-menu-button {
+#main-menu-bar {
   position: fixed;
   top: 1rem;
   left: 1ch;
