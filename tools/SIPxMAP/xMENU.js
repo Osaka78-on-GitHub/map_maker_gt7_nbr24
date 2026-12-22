@@ -1,6 +1,6 @@
-// version:20261221_10
+// version:20261221_10.1
 // codename:hitlistvivaldifix
-// changelog:hotzone fix request anim frame on bar focus
+// changelog:hotzone fix request anim frame on bar focus,typo
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -503,7 +503,7 @@ function renderCxMenu(x, y) {
   }); 
 }  
 // END CONTEXTMENU
-e.
+
 // --- ACTIONS ---
 function SIPxXXD() {
   // stub
