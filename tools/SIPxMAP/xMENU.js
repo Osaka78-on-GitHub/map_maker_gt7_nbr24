@@ -1,6 +1,6 @@
-// version:20261221_9
+// version:20261221_10
 // codename:hitlistvivaldifix
-// changelog:m hotkey fix request anim frame on bar focus
+// changelog:hotzone fix request anim frame on bar focus
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -375,7 +375,9 @@ function mainmenu() {
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
       mnMenu.style.display = 'flex';
-      document.querySelector('#mainmenu button').focus();
+      requestAnimationFrame(() => {
+        document.querySelector('#mainmenu button').focus();
+      });
       clearTimeout(mnMenuAutohide);
     }
   }, { capture: true });
@@ -501,7 +503,7 @@ function renderCxMenu(x, y) {
   }); 
 }  
 // END CONTEXTMENU
-
+e.
 // --- ACTIONS ---
 function SIPxXXD() {
   // stub
