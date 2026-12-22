@@ -3,6 +3,38 @@
 <!-- relevant:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js -->
 <!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/MAIN%20MENU%20BUTTON.md -->
 # MAIN MENU BUTTON
+
+in terms of this main menu button
+
+ways to focus button
+
+1. tab to it
+2. m key
+3. pointerdown on hotzone
+4. escape from menulist                            
+
+
+| state                             |
+| --------------------------------- |
+| focused > `clearTimeout(timeout)` |
+| defocused > `setTimeout(timeout)` |
+| pointerdown away > hide button    |
+| pointerdown hotzone > show button |
+
+
+TAB INDEX
+|    |                  |
+|----|------------------|
+|  0 | Main menu button |
+|  0 | Basemaps         |
+|  0 | menulist         |
+| -1 | menuitems        |
+
+
+
+
+
+
 ## OSAKA say
 i get it now
 
