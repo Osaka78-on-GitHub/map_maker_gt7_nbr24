@@ -223,7 +223,237 @@ That's why the table has three categories — they map to three different DOM AP
 
 The const is the **spec**. The `apply()` function is the **interpreter**. The three sub-objects exist because the DOM has three different write paths and you can't collapse them into one loop.
 
+## BRAVE
+No web search needed — consolidating everything from this conversation into one exhaustive reference.
+```js
+// === MAIN MENU: BUTTON — EXHAUSTIVE REFERENCE ===
+// Test on: TalkBack (Android), Chrome desktop, Chrome mobile
+// Purpose: test once, pin the result, never come back
 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 1. NAME (what it is)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// The accessible name. TalkBack reads this.
+//
+// Sources (priority order, first one wins):
+//   a) aria-label          ← explicit, overrides everything
+//   b) aria-labelledby     ← points to another element's text
+//   c) text content        ← "Menu"
+//   d) title attribute     ← fallback, last resort
+//   e) value attribute     ← N/A for type="button"
+//
+// For your button: text content "Menu" is sufficient.
+// Only add aria-label if you go icon-only.
+//
+// TEST: TalkBack should announce "Menu, button"
+//       on focus. If it says "button" with no name,
+//       the name isn't resolving.
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 2. MARKER (the element itself)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// <button id="mainmenu-btn" type="button">
+//
+// HTML attributes:
+//   type="button"           ← prevents form submit (default is "submit")
+//   id                      ← unique, used by aria-controls to point back
+//   class                   ← CSS hook
+//   tabindex="0"            ← (default for <button>, only set if overriding)
+//   disabled                ← removes from tab order, no events fire
+//   autofocus               ← focuses on page load (you don't want this)
+//   title                   ← native tooltip (browser-controlled, slow)
+//
+// CSS pseudo-classes (states the browser tracks for you):
+//   :hover                  ← pointer over
+//   :focus                  ← focused (any method)
+//   :focus-visible          ← focused via keyboard only
+//   :active                 ← pointer down / pressed
+//   :disabled               ← disabled attribute present
+//
+// CSS pseudo-elements (virtual children):
+//   ::before                ← first virtual child (L indicator)
+//   ::after                 ← last virtual child (R indicator)
+//   Both need: content: ''  (or text) to render
+//   Text content IS read by TalkBack
+//   Borders/backgrounds are NOT read
+//
+// TEST:
+//   - Tab to button → focus ring visible? (CSS :focus)
+//   - Hover → highlight appears? (CSS :hover)
+//   - Click → pressed state visible? (CSS :active)
+//   - TalkBack focus → announces "Menu, button"
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 3. MAP (position in DOM / page)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Where it sits structurally:
+//
+//   <div id="mainmenu">          ← container (fixed position, top)
+//     <button id="mainmenu-btn"> ← the button (this reference)
+//     <ul id="mainmenulist">     ← the list (sibling, not child of btn)
+//   </div>
+//
+// CSS positioning:
+//   #mainmenu { position: fixed; top: 0; left: 0; z-index: 1; }
+//   #mainmenu-btn { /* inherits container position */ }
+//
+// DOM order = Tab order (for tabindex="0" elements)
+// Button is the ONLY tabindex="0" element in #mainmenu
+// List items are tabindex="-1" (script-focusable only)
+//
+// TEST:
+//   - Tab from page → hits button?
+//   - Tab from button → goes to next page element (not list)?
+//   - Shift+Tab from button → goes to previous page element?
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 4. DESCRIPTION (what it does / extra info)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Tiered, like your map wiki:
+//
+//   Tier 1: tooltip (short)
+//     aria-describedby="tip-mainmenu"
+//     → <span id="tip-mainmenu" role="tooltip">Menu (M).</span>
+//     TalkBack reads on focus (second announcement)
+//
+//   Tier 2: info (long)
+//     Not exposed via ARIA on the button itself.
+//     Shown visually in the list or a separate panel.
+//     (Hitlist #22)
+//
+// TEST:
+//   - TalkBack focus → announces "Menu, button" THEN
+//     "Menu (M)." (the describedby text)
+//   - If only "Menu, button" with no second sentence,
+//     the tooltip isn't resolving.
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 5. TAGS (metadata pool)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// The full set. Test each on TalkBack + Chrome.
+// Mark: ✓ works, ✗ ignored, ? inconsistent
+//
+// ── ARIA STATE ──────────────────────────────────────
+//   aria-expanded="false"     ← "I am closed"
+//   aria-disabled="false"     ← "I am not disabled"
+//   aria-hidden="false"       ← "I am visible to AT"
+//   aria-busy="false"         ← "I am not loading"
+//
+// ── ARIA RELATIONAL ─────────────────────────────────
+//   aria-controls="mainmenulist"  ← "I control this element"
+//   aria-haspopup="menu"         ← "A popup exists"
+//   aria-describedby="tip-mainmenu" ← "Read this for more info"
+//   aria-labelledby=""            ← "My name comes from this element"
+//
+// ── ARIA BEHAVIOUR HINTS ────────────────────────────
+//   aria-keyshortcuts="M"       ← "Press M to activate me"
+//   aria-roledescription=""     ← "I am a [X]" (e.g. "main menu")
+//
+// ── ARIA LIVE (rare on button) ──────────────────────
+//   aria-live="polite"          ← "Announce changes to my content"
+//   aria-atomic="true"          ← "Read all at once, not piece by piece"
+//
+// ── NATIVE HTML ─────────────────────────────────────
+//   title=""                    ← native tooltip (browser-rendered)
+//   data-*=""                   ← custom JS-readable data
+//
+// ── CSS (visual, not read by AT) ───────────────────
+//   :focus / :focus-visible     ← focus ring
+//   :hover                      ← hover highlight
+//   :active                     ← pressed state
+//   ::before / ::after          ← indicators (text = read, shape = not)
+//
+// ── JS EVENTS (on button) ───────────────────────────
+//   pointerdown / pointerup     ← press detection
+//   pointerenter / pointerleave ← hover detection (autohide)
+//   click                        ← activation
+//   keydown / keyup             ← keyboard (Enter, Escape, M)
+//   focus / blur                ← tab in/out
+//   contextmenu                 ← right-click (should be ignored)
+//
+// ── JS PROPERTIES (readable/writable) ───────────────
+//   .disabled    (boolean)
+//   .inert       (boolean)
+//   .tabIndex    (number)
+//   .textContent (string)
+//   .dataset     (object, mirrors data-*)
+//   .offsetWidth / .offsetHeight
+//   .getBoundingClientRect()
+//
+// ── JS METHODS ──────────────────────────────────────
+//   .focus()
+//   .blur()
+//   .click()
+//   .setAttribute() / .getAttribute()
+//   .closest()
+//   .contains()
+//
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 6. DS (canonical resting state)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// What the button looks like when nobody's here:
+//
+//   visible (parent is display:flex)
+//   unfocused
+//   list hidden, inert
+//   aria-expanded: false
+//
+// const dsBtn = {
+//   attr: {
+//     'aria-expanded': 'false',
+//     'aria-controls': 'mainmenulist',
+//     'aria-haspopup': 'menu',
+//     'aria-keyshortcuts': 'M',
+//     'aria-describedby': 'tip-mainmenu',
+//   },
+//   prop: {},
+//   style: {},
+// };
+//
+// Note: NO .focus() here. Focus is a delta, not a default.
+//
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 7. FOOTNOTES (transition table)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// | state           | input       | result                        |
+// | --------------- | ----------- | ----------------------------- |
+// | resting         | TAB in      | focused                       |
+// | resting         | click       | focused, open                 |
+// | resting         | M key       | focused, open                 |
+// | focused         | ENTER       | open (focus stays on btn)     |
+// | focused         | ArrowDown   | open, focus first item        |
+// | focused         | ArrowUp     | open, focus last item         |
+// | focused         | ESCAPE      | resting (unfocused)           |
+// | focused         | TAB out     | resting (unfocused)           |
+// | hovered, unfo   | ENTER       | nothing                       |
+// | open            | click btn   | resting (close)               |
+// | open            | click item  | resting + action fires        |
+// | open            | ESCAPE      | focused (list closes, btn keeps focus) |
+// | *               | pointerdown top 60px | resting (show bar, reset timer) |
+// | *               | autohide timer | absent (bar hidden)         |
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 8. TEST CHECKLIST
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Run on: TalkBack + Chrome desktop, TalkBack + Chrome mobile
+//
+// [ ] Tab in → "Menu, button" announced
+// [ ] Tab in → "Menu (M)." announced (describedby)
+// [ ] Tab out → no announcement, focus leaves cleanly
+// [ ] Click → list appears, TalkBack announces list
+// [ ] Click again → list disappears, back to resting
+// [ ] M key → same as click
+// [ ] ENTER while focused → list opens, focus stays on btn
+// [ ] ArrowDown while focused → list opens, focus moves to item
+// [ ] ESCAPE while open → list closes, focus returns to btn
+// [ ] ESCAPE while focused (closed) → blurs btn
+// [ ] Hover → tooltip visible (visual), TalkBack reads it
+// [ ] Icon-only variant → aria-label read correctly
+// [ ] ::after with text → TalkBack reads the text
+// [ ] ::after with border only → TalkBack reads nothing
+// [ ] Autohide → bar disappears after 34s, no AT announcement
+// [ ] Click top bar area → bar reappears   
+```
 ## OSAKA78 says
 
 
