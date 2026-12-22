@@ -1,7 +1,7 @@
 /* styles.css
-version:20261221_4
+version:20261221_5
 codename:hitlist
-changelog:fix wromg name main-menu-button to main-menu-bar
+changelog:fix wromg name main-menu-button button to main-menu-button
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -109,7 +109,7 @@ log {
   gap: 0 1ch;
   align-items: flex-start;
 }
-#main-menu-button button::first-letter {
+#main-menu-button::first-letter {
   text-decoration: underline;
 }
 #panel {
