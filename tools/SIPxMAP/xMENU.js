@@ -1,6 +1,6 @@
-// version:20261221_11
+// version:20261221_12
 // codename:hitlistvivaldifix
-// changelog:hotzone fix supress nextclick if conditions
+// changelog:name change main-menu-button main-menu-bar
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -235,16 +235,16 @@ function dispatch(fn, pool) {
 
 function keyboardnavigation(e) {
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const bar = document.getElementById('mainmenu');
+    const bar = document.getElementById('main-menu-bar');
     bar.style.display = 'flex';
     clearTimeout(mnMenuAutohide);
     requestAnimationFrame(() => {
-      document.querySelector('#mainmenu button').focus();
+      document.querySelector('main-menu-button').focus();
     });
     return;
   }
   
-  const btn = document.querySelector('#mainmenu button');
+  const btn = document.querySelector('main-menu-button');
   const list = document.querySelector('#mainmenulist');
 
   // State A: button focused, menu closed
@@ -351,7 +351,7 @@ document.addEventListener('click', (e) => {
     activeMenu = null;
   }   
 
-  const bar = document.getElementById('mainmenu');
+  const bar = document.getElementById('main-menu-bar');
   if (bar && bar.style.display !== 'none' && !bar.contains(e.target)) {
     bar.style.display = 'none';
   }
@@ -364,7 +364,7 @@ document.addEventListener('click', (e) => {
 function mainmenu() {
   // --- autohide
   
-  const mnMenu = document.getElementById('mainmenu');
+  const mnMenu = document.getElementById('main-menu-bar');
   mnMenu.addEventListener('focusin', () => {
     clearTimeout(mnMenuAutohide);
 });
@@ -379,7 +379,7 @@ function mainmenu() {
     if (e.clientY < 60) {
       mnMenu.style.display = 'flex';
       requestAnimationFrame(() => {
-        document.querySelector('#mainmenu button').focus();
+        document.querySelector('main-menu-button').focus();
       });
       clearTimeout(mnMenuAutohide);
     }
@@ -428,8 +428,8 @@ function mainmenu() {
     close();
   });
 
-  const btn = document.querySelector('#mainmenu button');
-  
+  const btn = document.querySelector('main-menu-button');
+  F
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'mainmenulist');
   btn.setAttribute('aria-haspopup', 'true');
