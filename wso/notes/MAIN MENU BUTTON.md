@@ -3,7 +3,227 @@
 <!-- relevant:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js -->
 <!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/MAIN%20MENU%20BUTTON.md -->
 # MAIN MENU BUTTON
-## VIVALDI MAIN MENU BUTTON
+## OSAKA78 says
+ok that is good (previous answer below)
+
+but what i mean is everything
+
+that is particular to the button in one place
+
+
+obviously once you have that then you decide next step
+
+
+but at the moment it is snails pace
+
+
+takes 5 days to discover
+
+after, before
+
+id
+
+
+title
+
+
+focus
+
+hover
+
+just give me the lot
+
+
+ill fill it out and then go from there
+
+## ASK BRAVE says
+```js
+// === MAIN MENU: BUTTON — COMPLETE REFERENCE ===
+
+// ─── HTML ───────────────────────────────────────────────
+// <button
+//   id=""
+//   type="button"
+//   class=""
+//   tabindex="0"              // (default for <button>, explicit if overriding)
+//   title=""                  // native tooltip fallback
+//   data-*=""                 // custom data for JS
+//   aria-expanded=""          // "true" | "false"
+//   aria-controls=""          // ID of controlled element
+//   aria-haspopup=""          // "menu" | "dialog" | "true"
+//   aria-keyshortcuts=""      // e.g. "M"
+//   aria-describedby=""       // ID of tooltip/description
+//   aria-label=""             // accessible name (if text content isn't enough)
+//   aria-labelledby=""        // ID of element that names this button
+//   aria-hidden=""            // "true" = remove from AT entirely
+//   aria-disabled=""          // "true" = looks disabled, still focusable
+//   aria-live=""              // "polite" | "assertive" (rare on button)
+//   aria-atomic=""            // (only with aria-live)
+//   disabled                  // boolean — removes from tab order, no events
+// >
+//   text content
+// </button>
+
+// ─── CSS PSEUDO-CLASSES (states) ────────────────────────
+// :hover          pointer over
+// :focus          focused (any method: tab, click, script)
+// :focus-visible  focused via keyboard (not mouse)
+// :active         pointer down / pressed
+// :disabled       disabled attribute set
+// :focus:not(:focus-visible)  // mouse-focus only (suppress ring)
+
+// ─── CSS PSEUDO-ELEMENTS ────────────────────────────────
+// ::before        first virtual child (L indicator: icon, checkmark)
+// ::after         last virtual child  (R indicator: chevron, shortcut)
+
+// ─── CSS PROPERTIES ─────────────────────────────────────
+// layout
+//   display, position, top, left, right, bottom, z-index
+//   width, height, min-width, max-width, min-height, max-height
+//   padding, margin, gap
+//   flex, flex-direction, align-items, justify-content
+// paint
+//   background, background-color, background-image
+//   color, font-size, font-family, font-weight, text-align
+//   border, border-radius, box-shadow, outline
+//   opacity, visibility, transform, transition
+// interaction
+//   cursor, user-select, pointer-events
+
+// ─── EVENTS ─────────────────────────────────────────────
+// pointer:  pointerdown, pointerup, pointerenter, pointerleave, pointermove
+// mouse:    mousedown, mouseup, mouseenter, mouseleave, click, dblclick
+// keyboard: keydown, keyup, focus, blur
+// other:    contextmenu, touchstart, touchend
+
+// ─── CONCEPTUAL STATES (your footnotes) ─────────────────
+// default    = TAB arrival, no JS has run (dsBtnTAB)
+// focused    = :focus, menu closed
+// hovered    = :hover, tooltip visible
+// active     = :active, pressed
+// expanded   = aria-expanded="true", list visible
+// collapsed  = aria-expanded="false", list hidden
+// disabled   = disabled attribute, not focusable
+
+// ─── JS — dsBtn (canonical: focused, collapsed) ────────
+function dsBtn() {
+  const btn = document.querySelector('#mainmenu-btn');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'mainmenulist');
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-keyshortcuts', 'M');
+  btn.setAttribute('aria-describedby', 'tip-mainmenu');
+  btn.focus();
+}
+
+// ─── FOOTNOTES (transition table) ───────────────────────
+// | state           | input       | result                        |
+// | --------------- | ----------- | ----------------------------- |
+// | focused         | ESCAPE      | unfocused                     |
+// | focused         | ENTER       | open menu, nothing selected   |
+// | focused         | ArrowDown   | open menu, focus first item   |
+// | focused         | ArrowUp     | open menu, focus last item    |
+// | hovered, unfo   | ENTER       | nothing, tooltip              |
+// | *               | TAB         | return to tab system          |
+// | *               | hotkey (M)  | open menu, nothing selected   |
+// | *               | click       | toggle (open if closed, etc)  |
+```
+
+That's the full surface. Fill in the blanks, cross out what doesn't apply, and you have the complete spec for that one element in one place. No more 5-day discovery.
+
+## ASK BRAVE previous answer
+No web search needed — this is a formatting question on what we've already established.
+
+```js
+// === MAIN MENU: BUTTON ===
+// HTML
+// <button id="mainmenu-btn" type="button"
+//   aria-expanded="false"
+//   aria-controls="mainmenulist"
+//   aria-haspopup="menu"
+//   aria-keyshortcuts="M"
+//   aria-describedby="tip-mainmenu">
+//   Menu
+// </button>
+
+// JS — dsBtn (canonical: focused, menu closed)
+function dsBtn() {
+  const btn = document.querySelector('#mainmenu-btn');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'mainmenulist');
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-keyshortcuts', 'M');
+  btn.setAttribute('aria-describedby', 'tip-mainmenu');
+  btn.focus();
+}
+
+// CSS
+// #mainmenu-btn:focus    { /* focus ring */ }
+// #mainmenu-btn:hover    { /* highlight + tooltip */ }
+// #mainmenu-btn::before  { /* L indicator: icon */ }
+// #mainmenu-btn::after   { /* R indicator: chevron or shortcut */ }
+```
+
+That's the whole button. Three sections, one block. When you're ready for the list and the container, they get their own blocks in the same format:
+
+```js
+// === MAIN MENU: LIST ===
+// HTML
+// <ul id="mainmenulist" role="menu"
+//   aria-orientation="vertical"
+//   aria-labelledby="mainmenu-btn"
+//   tabindex="-1">
+//   <li role="menuitem" tabindex="-1" data-action="SIPxXXD"
+//       aria-describedby="tip-SIPxXXD">SIPxXXD</li>
+// </ul>
+
+// JS — dsList (canonical: hidden, inert)
+function dsList() {
+  const list = document.querySelector('#mainmenulist');
+  list.style.display = 'none';
+  list.inert = true;
+}
+
+// CSS
+// #mainmenulist          { /* position, bg, border */ }
+// #mainmenulist li       { /* item padding, font */ }
+// #mainmenulist li:focus { /* focus highlight */ }
+// #mainmenulist li::before { /* L indicator */ }
+// #mainmenulist li::after  { /* R indicator: shortcut, > */ }
+```
+
+```js
+// === MAIN MENU: CONTAINER ===
+// HTML
+// <div id="mainmenu">
+//   <button ...>Menu</button>
+//   <ul ...>...</ul>
+// </div>
+
+// JS — ds (canonical: bar visible, menu closed)
+function ds() {
+  dsBtn();
+  dsList();
+  document.getElementById('mainmenu').style.display = 'flex';
+  activeMenu = null;
+  clearTimeout(mnMenuAutohide);
+}
+
+// CSS
+// #mainmenu { /* position: fixed, top, display: flex */ }
+```
+
+**Rules for the format:**
+
+- HTML comment shows the **tag as it appears in the DOM** — attributes in their final state
+- JS function is the **only writer** for that element's state
+- CSS is **stubs** until you implement them — but the selectors are pinned so you know where they go
+- One block per element. `ds()` calls the sub-functions. No duplication.
+
+When you add the context menu later, it gets its own set of blocks. The node LUT stays separate — it drives *content*, these blocks drive *state and appearance*.
+
+
+## ANALYSIS OF VIVALDI MAIN MENU BUTTON
 
 | State                       | Behaviour or Result           |
 | --------------------------- | ----------------------------- |
