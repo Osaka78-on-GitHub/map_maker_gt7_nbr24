@@ -1,6 +1,6 @@
-// version:20261221_6
+// version:20261221_7
 // codename:hitlistvivaldifix
-// changelog:multiple hitlist items done
+// changelog:mmvanis, FOOTNOTES related to DEFAULT STATES, const dsBtn
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -10,8 +10,8 @@ note:show and hide are too generic for funcnames now
 note:may as well do titles on things to get the free fall back
 note:bar is the wrong word for main menu button
 note:csssoapfix <- aka fix css for tooltips
-
-
+CHECK: //sss <- space bar??
+note: im not sure but, philosophically, i think default menu system states based on FOOTNOTES may be required to solve hitlistvivaldifix in a way that is stable and maintainable. this may simplify the relevant conditional logic. i may be persuaded to try default states, rather than the mental gymnastics coded into v20261221_6
 3.  Click Menu button — menu vanishes after first open
 4.  ArrowDown (main) — dead after first
 last
@@ -46,15 +46,38 @@ let allPendingCoords = [];
 let activeMenu = null;
 let suppressNextClick = false;
 const timeout = 34000
+// DEFAULT STATE (ds) (aka resting state)
+//ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
+const dsBtn = {
+  aria: {
+    "aria-controls":     "main-menu-list",
+    "aria-expanded":     "false",
+    "aria-haspopup":     "menu",
+    "aria-keyshortcuts": "M",
+  },
+  attr: {
+    "id":    "main-menu-button",
+    "title": "Menu (M)",
+    "type":  "button",
+  },
+  prop: {
+    "disabled": false,
+    "inert":    false,
+    "tabIndex": 0,
+  },
+};
+
 
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
+
   if (activeMenu) {
     activeMenu.style.display = 'none';
     activeMenu = null;
   }
+
   const list = document.querySelector('#mainmenulist');
   if (list) {
     list.style.display = 'none';
@@ -80,8 +103,8 @@ const nodes = [
   { ID: 1, funcname: "toggleOSM",
     tags: { 
       label: "OpenStreetMap",
-      tooltip: "Toggle OSM.",
-      info: "Split screen with OpenStreetMap and Aerial basemaps.",
+      tooltip: "Toggle OpenStreetMap.",
+      info: "Toggle split screen with OpenStreetMap and Aerial basemaps.",
     }
   },
   { ID: 2, funcname: "getAltitude",
@@ -216,13 +239,13 @@ function keyboardnavigation(e) {
     document.querySelector('#mainmenu button').focus();
     return;
   }
-
+  
   const btn = document.querySelector('#mainmenu button');
   const list = document.querySelector('#mainmenulist');
 
   // State A: button focused, menu closed
   if (document.activeElement === btn && !activeMenu) {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === 'Enter' || e.key === ' ') { //sss <- CHECK maybe space is wrong here, i dont want to account for space bar acting like ENTER key in this menu system
       e.preventDefault();
       btn.click();
       return;
@@ -266,7 +289,7 @@ function keyboardnavigation(e) {
       btn.focus();
       break;
     case 'Enter':
-    case ' ':
+    case ' ': //sss2??
       e.preventDefault();
       if (cur === -1) {
         if (list) { list.style.display = 'none'; list.inert = true; }
@@ -278,7 +301,7 @@ function keyboardnavigation(e) {
       break;
   }
 
-  // Typeahead (only when item focused)
+  // Typeahead 
   if (cur !== -1 && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const letter = e.key.toLowerCase();
     const match = items.find(el => el.textContent.toLowerCase().startsWith(letter));
@@ -290,7 +313,7 @@ document.addEventListener('keydown', keyboardnavigation);
 // KEYBOARD NAV END   
 
 
-// --- PORTAL MENU (one element, shared by both maps) ---
+// --- Context Menu ---
 const cxMenu = document.createElement('div');
 cxMenu.className = 'contextmenu';
 cxMenu.inert = true;
@@ -335,24 +358,24 @@ function mainmenu() {
   // --- autohide
   let mnMenuAutohide;
   const mnMenu = document.getElementById('mainmenu');
-  mnMenu.addEventListener('pointerenter', () => {
+  mnMenu.addEventListener('focusin', () => {
     clearTimeout(mnMenuAutohide);
 });
-  mnMenu.addEventListener('pointerleave', () => {
+  mnMenu.addEventListener('focusout', () => {
     mnMenuAutohide = setTimeout(() => {
       mnMenu.style.display = 'none';
     }, timeout);
   });   
 
+
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
       mnMenu.style.display = 'flex';
+      document.querySelector('#mainmenu button').focus();
       clearTimeout(mnMenuAutohide);
-      mnMenuAutohide = setTimeout(() => {
-        mnMenu.style.display = 'none';
-      }, timeout);
     }
   }, { capture: true });
+
 
 
   // --- dropdown
@@ -397,10 +420,13 @@ function mainmenu() {
   });
 
   const btn = document.querySelector('#mainmenu button');
+  
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'mainmenulist');
   btn.setAttribute('aria-haspopup', 'true');
   btn.setAttribute('aria-keyshortcuts', 'M');
+
+
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
@@ -412,6 +438,8 @@ function mainmenu() {
     }
   });
 
+
+
   // announce on load
   mnMenu.style.display = 'flex';
   mnMenuAutohide = setTimeout(() => {
@@ -422,7 +450,7 @@ function mainmenu() {
 
 function contextmenu(map) {
 
-  const overlay = new ol.Overlay({ element: document.createElement('div') }); // <- getAltitude needs this
+  const overlay = new ol.Overlay({ element: document.createElement('div') }); 
   overlay.getElement().classList.add('overlay');
   map.addOverlay(overlay);
 
@@ -521,6 +549,9 @@ export const menus = { mainmenu, contextmenu };
 /* FOOTNOTES
 <!-- file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/MAIN%20MENU%20BUTTON.md -->
 # MAIN MENU BUTTON
+spec:menu button pattern https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+spec:disclosure navigation menu https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+note:the above spec do not match each other. old v new things i think
 ## VIVALDI MAIN MENU BUTTON
 
 | State                       | Behaviour or Result           |
@@ -539,14 +570,19 @@ Note: *2.a Vivaldi Main Menu Button stays focused.
 
 Note: *2.b Ask Brave Button ENTER toggles menu or opens item.
 
+## VIVALDI MAIN MENU FORMATTING
+| Indicator       | Definition    | Justify |
+| --------------- | ------------- | ------- |
+| `TRIANGLE DOWN` | hint dropdown | Inline  |
+
 ## VIVALDI MAIN MENU DROPDOWN
 | KEY           | Behaviour or Result    |
 | :------------ | :----------------------|
 | ENTER         | open menu or open item |
 | LOOKAHEAD     | open item              |
 | HOME/END      | first/last item        |
-| PAGE UP/DOWN  | cycle current menu*2   |
-| ARROW UP/DOWN | cycle current menu*3   |
+| PAGE UP/DOWN  | cycle current menu*1   |
+| ARROW UP/DOWN | cycle current menu*2   |
 | ARROW RIGHT   | open menu              |
 | ARROW LEFT    | shut menu              |
 | ESCAPE        | shut menu              |
@@ -566,4 +602,21 @@ Note: *2. ARROW UP/DOWN will enter dropdown.
 | `CHECK CIRCLE`    | Switch ON (context)  | L       |
 | `ICON`            | Highlight            | L       |
 | `FAVICON`         | Website              | L       |
+
+## DEFAULT STATES
+defintion:'Default State' aka 'ds' should match resting state. As in, ON is FOCUSED. Light is switched on, light is drawing power. Every Dad loves switching lights back to default state.
+relevant:btn, mnMenu, list,
+
+for now all defualts should match FOOTNOTES above
+
+//ds     indicates notes on 'Default State(s)'
+//dsbtn  indicates notes on 'Default State of btn'
+
+## SHORTHAND
+canon  other code must conform
+??     im not sure
+//xxx  code block edges
+//sss  space bar
+//www  what im working on right now
+//!!!  warning
 */
