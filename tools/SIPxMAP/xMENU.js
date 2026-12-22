@@ -1,6 +1,6 @@
-// version:20261221_10.1
+// version:20261221_11
 // codename:hitlistvivaldifix
-// changelog:hotzone fix request anim frame on bar focus,typo
+// changelog:hotzone fix supress nextclick if conditions
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -341,7 +341,10 @@ cxMenu.addEventListener('click', (e) => {
 });
 
 document.addEventListener('click', (e) => {
-  if (suppressNextClick) { suppressNextClick = false; return; }
+  if (suppressNextClick) {
+    suppressNextClick = false; return;
+  }
+  if (e.clientY < 60) return;
 
   if (activeMenu && !activeMenu.contains(e.target)) {
     activeMenu.style.display = 'none';
