@@ -91,6 +91,138 @@ That also means your footnotes row "focused > ESCAPE → unfocused" is actually 
 
 Your light-switch analogy is the whole principle in one sentence. The CS term for it is **least privilege** — the system grants nothing by default and you pay for each capability explicitly.
 
+## OSAKA
+
+im going to set the dsBtn up as a function now
+
+
+in this format
+
+const dsBtn = {
+  key: value
+};
+
+and then derive the js functions from that programmatically
+
+how do i do all the relevant kv pairs for const dsBtn??
+## BRAVE
+No web search needed — building on what we've established.
+
+```js
+const dsBtn = {
+  attr: {
+    'aria-expanded': 'false',
+    'aria-controls': 'mainmenulist',
+    'aria-haspopup': 'menu',
+    'aria-keyshortcuts': 'M',
+    'aria-describedby': 'tip-mainmenu',
+  },
+  prop: {},
+  style: {},
+};
+```
+
+The apply function (write once, use for all three):
+
+```js
+function apply(el, ds) {
+  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
+  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
+  Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
+}
+```
+
+Then:
+
+```js
+function dsBtn() {
+  apply(document.querySelector('#mainmenu-btn'), dsBtn);
+}
+```
+
+**Why three sub-objects:**
+
+| Key | Operation | Example |
+|---|---|---|
+| `attr` | `el.setAttribute(k, v)` | ARIA, id, data-* |
+| `prop` | `el[k] = v` | `.inert`, `.disabled`, `.value` |
+| `style` | `el.style[k] = v` | `.display`, `.visibility` |
+
+For `dsBtn` only `attr` is populated — the button's resting state is all attributes. When you write `dsList` and `dsContainer`, they'll use `prop` and `style`:
+
+```js
+const dsList = {
+  attr: {},
+  prop: { inert: true },
+  style: { display: 'none' },
+};
+
+const dsContainer = {
+  attr: {},
+  prop: {},
+  style: { display: 'flex' },
+};
+```
+
+One `apply()`, three consts, three `ds*` functions. The const is the spec, the function is the apply. Change the const, the function follows.
+
+**For your button specifically:**
+
+```js
+const dsBtn = {
+  attr: {
+    // ARIA (state)
+    'aria-expanded': 'false',
+    // ARIA (relational)
+    'aria-controls': 'mainmenulist',
+    'aria-haspopup': 'menu',
+    'aria-keyshortcuts': 'M',
+    'aria-describedby': 'tip-mainmenu',
+    // ARIA (name)
+    // 'aria-label': 'Menu',       // only if text content isn't the name
+    // 'aria-labelledby': '',      // only if named by another element
+    // ARIA (visibility to AT)
+    // 'aria-hidden': 'false',     // only if something might set it true
+    // ARIA (disabled state)
+    // 'aria-disabled': 'false',   // only if you use aria-disabled
+    // Native
+    // 'title': 'Menu',            // native tooltip fallback
+    // Data
+    // 'data-state': 'resting',    // custom, if you want a JS-readable marker
+  },
+  prop: {
+    // 'disabled': false,          // if something might disable it
+    // 'inert': false,             // if something might make it inert
+    // 'tabIndex': 0,              // if something might change it
+    // 'textContent': 'Menu',      // if something might change the label
+  },
+  style: {
+    // 'display': '',              // button's own display (parent controls visibility)
+    // 'visibility': '',
+    // 'pointerEvents': '',        // if something might block interaction
+    // 'opacity': '',
+    // 'transform': '',
+    // 'zIndex': '',
+  },
+};
+```
+
+**What you actually need for `dsBtn` right now (uncommented = active):**
+
+Only the 5 `attr` entries. Everything else is commented because nothing in your current code mutates them. You uncomment a line the moment a handler starts writing to that key.
+
+**Rule:** a key goes in the const the moment a second writer appears. If only one place in the code ever sets `aria-expanded`, you don't need it in `dsBtn` — you just set it there. The moment a *second* place sets it, it goes in the const, and both places call `apply()`.
+
+That's why the table has three categories — they map to three different DOM APIs:
+
+| Key | DOM API | Drifts when |
+|---|---|---|
+| `attr` | `el.setAttribute()` | ARIA/HTML attributes are mutated by multiple handlers |
+| `prop` | `el[k] = v` | DOM properties (boolean, string) are mutated |
+| `style` | `el.style[k] = v` | Inline styles are mutated |
+
+The const is the **spec**. The `apply()` function is the **interpreter**. The three sub-objects exist because the DOM has three different write paths and you can't collapse them into one loop.
+
 
 ## OSAKA78 says
 
