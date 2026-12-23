@@ -1,6 +1,6 @@
-// version:20261223_2
+// version:20261223_3
 // codename:hitlistvivaldifix
-// changelog:add ds to close, renderMnMenu, add func apply, delete redundant, tab index list to 0, spin Escape and Enter
+// changelog:add add ifs to apply
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
@@ -62,11 +62,11 @@ const dsList = {
     "display": "none",
   },
 };
-function apply(el, ds) { //writes for ds
-  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
-  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
-  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
-  Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
+function apply(el, ds) {
+  if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
+  if (ds.attr)  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
+  if (ds.prop)  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
+  if (ds.style) Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
 }   
 function ds() {//reads default states
   apply(document.getElementById("main-menu-button"), dsBtn);
