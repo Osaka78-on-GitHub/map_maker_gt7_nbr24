@@ -1,12 +1,11 @@
-// version:20261221_13
+// version:20261223_1
 // codename:hitlistvivaldifix
-// changelog:main-menu-button to #main-menu-button
+// changelog:dsBtn title > Menu,mainmenulist > main-menu-list, aria-haspopup true > menu, begin plan to hook up dsBtn, add 2 const- dsBar, dsList, implement function ds and hook it up to closeAllMenus, offload notes to ref:x
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+// ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
+// ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
 // footnotes below
-
-
-
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
@@ -18,8 +17,22 @@ let suppressNextClick = false;
 let mnMenuAutohide;
 const timeout = 34000
 // DEFAULT STATE (ds) (aka resting state)
-//ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
-const dsBtn = {
+// ds = dsBtn
+// focused = ds + btn.focus()
+// open = ds + btn.focus() + list visible + aria-expanded "true"
+// absent = ds + mnMenu display none
+const dsBar = {
+  attr: {
+    "id": "main-menu-bar",
+  },
+  prop: {
+    "inert": false,
+  },
+  style: {
+    "display": "flex",
+  },
+};
+const dsBtn = { // <-CANON
   aria: {
     "aria-controls":     "main-menu-list",
     "aria-expanded":     "false",
@@ -28,7 +41,7 @@ const dsBtn = {
   },
   attr: {
     "id":    "main-menu-button",
-    "title": "Menu (M)",
+    "title": "Menu",
     "type":  "button",
   },
   prop: {
@@ -37,23 +50,35 @@ const dsBtn = {
     "tabIndex": 0,
   },
 };
-
-
+const dsList = {
+  aria: {
+    "aria-orientation": "vertical",
+    "aria-labelledby":  "main-menu-button",
+  },
+  attr: {
+    "id":   "main-menu-list",
+    "role": "menu",
+  },
+  prop: {
+    "inert":    true,
+    "tabIndex": 0,
+  },
+  style: {
+    "display": "none",
+  },
+};
+function ds() {
+  apply(document.getElementById("main-menu-button"), dsBtn);
+  apply(document.getElementById("main-menu-list"), dsList);
+  apply(document.getElementById("main-menu-bar"), dsBar);
+  activeMenu = null;
+  clearTimeout(mnMenuAutohide);
+}
 
 function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
-
-  if (activeMenu) {
-    activeMenu.style.display = 'none';
-    activeMenu = null;
-  }
-
-  const list = document.querySelector('#mainmenulist');
-  if (list) {
-    list.style.display = 'none';
-    list.inert = true;
-  }
+  ds();
 }
 
 
@@ -215,11 +240,11 @@ function keyboardnavigation(e) {
   }
   
   const btn = document.querySelector('#main-menu-button');
-  const list = document.querySelector('#mainmenulist');
+  const list = document.querySelector('#main-menu-list');
 
   // State A: button focused, menu closed
   if (document.activeElement === btn && !activeMenu) {
-    if (e.key === 'Enter' || e.key === ' ') { //sss <- CHECK maybe space is wrong here, i dont want to account for space bar acting like ENTER key in this menu system
+    if (e.key === 'Enter') {
       e.preventDefault();
       btn.click();
       return;
@@ -263,7 +288,6 @@ function keyboardnavigation(e) {
       btn.focus();
       break;
     case 'Enter':
-    case ' ': //sss2??
       e.preventDefault();
       if (cur === -1) {
         if (list) { list.style.display = 'none'; list.inert = true; }
@@ -359,7 +383,7 @@ function mainmenu() {
 
   // --- dropdown
   const list = document.createElement('ul');
-  list.id = 'mainmenulist';
+  list.id = 'main-menu-list';
   list.setAttribute('role', 'menu');
   list.setAttribute('aria-orientation', 'vertical');
   list.setAttribute('tabindex', '-1');
@@ -400,8 +424,8 @@ function mainmenu() {
 
   const btn = document.querySelector('#main-menu-button');
   btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-controls', 'mainmenulist');
-  btn.setAttribute('aria-haspopup', 'true');
+  btn.setAttribute('aria-controls', 'main-menu-list');
+  btn.setAttribute('aria-haspopup', 'menu');
   btn.setAttribute('aria-keyshortcuts', 'M');
 
 
@@ -415,8 +439,6 @@ function mainmenu() {
       clearTimeout(mnMenuAutohide);
     }
   });
-
-
 
   // announce on load
   mnMenu.style.display = 'flex';
@@ -525,21 +547,10 @@ contextmenu(mapOSM);
 export const menus = { mainmenu, contextmenu };   
 
 /* FOOTNOTES
-
-## DEFAULT STATES
-defintion:'Default State' aka 'ds' should match resting state. As in, ON is FOCUSED. Light is switched on, light is drawing power. Every Dad loves switching lights back to default state.
-relevant:btn, mnMenu, list,
-
-for now all defualts should match FOOTNOTES above
-
-//ds     indicates notes on 'Default State(s)'
-//dsbtn  indicates notes on 'Default State of btn'
-
 ## SHORTHAND
-canon  other code must conform
+CANON  other code must conform
 ??     im not sure
 //xxx  code block edges
-//sss  space bar
 //www  what im working on right now
 //!!!  warning
 */
