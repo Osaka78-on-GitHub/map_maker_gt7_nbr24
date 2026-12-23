@@ -74,6 +74,7 @@ If a user touches it, selects it or moves to it, it's in focus.
 - highlight follows focus.
 
 # FOOTNOTES
+TO ASK BRAVE: If you don't know, dont guess, ask OSAKA78.
 ## SPEC
 - HTML STANDARD https://html.spec.whatwg.org/multipage/interaction.html
 - SEQUENTIAL FOCUS NAVIGATION https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation-and-the-sequence-navigation-heap
