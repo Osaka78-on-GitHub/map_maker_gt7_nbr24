@@ -1,6 +1,6 @@
-// version:20261223_1
+// version:20261223_2
 // codename:hitlistvivaldifix
-// changelog:dsBtn title > Menu,mainmenulist > main-menu-list, aria-haspopup true > menu, begin plan to hook up dsBtn, add 2 const- dsBar, dsList, implement function ds and hook it up to closeAllMenus, offload notes to ref:x
+// changelog:add ds to close, renderMnMenu, add func apply, delete redundant, tab index list to 0, spin Escape and Enter
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
@@ -16,11 +16,6 @@ let activeMenu = null;
 let suppressNextClick = false;
 let mnMenuAutohide;
 const timeout = 34000
-// DEFAULT STATE (ds) (aka resting state)
-// ds = dsBtn
-// focused = ds + btn.focus()
-// open = ds + btn.focus() + list visible + aria-expanded "true"
-// absent = ds + mnMenu display none
 const dsBar = {
   attr: {
     "id": "main-menu-bar",
@@ -67,12 +62,17 @@ const dsList = {
     "display": "none",
   },
 };
-function ds() {
+function apply(el, ds) { //writes for ds
+  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
+  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
+  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
+  Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
+}   
+function ds() {//reads default states
   apply(document.getElementById("main-menu-button"), dsBtn);
   apply(document.getElementById("main-menu-list"), dsList);
   apply(document.getElementById("main-menu-bar"), dsBar);
   activeMenu = null;
-  clearTimeout(mnMenuAutohide);
 }
 
 function closeAllMenus() {
@@ -282,16 +282,14 @@ function keyboardnavigation(e) {
     case 'Home':      e.preventDefault(); items[0].focus(); break;
     case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
     case 'Escape':    e.preventDefault();
-      if (list) { list.style.display = 'none'; list.inert = true; }
-      activeMenu = null;
-      btn.setAttribute('aria-expanded', 'false');
+      ds();
       btn.focus();
       break;
     case 'Enter':
       e.preventDefault();
       if (cur === -1) {
-        if (list) { list.style.display = 'none'; list.inert = true; }
-        activeMenu = null;
+        ds();
+        btn.focus();
         btn.setAttribute('aria-expanded', 'false');
       } else {
         document.activeElement.click();
@@ -357,7 +355,7 @@ document.addEventListener('click', (e) => {
 
 function mainmenu() {
   // --- autohide
-  
+  // xxx note: mnMenu should be mnMenuBar
   const mnMenu = document.getElementById('main-menu-bar');
   mnMenu.addEventListener('focusin', () => {
     clearTimeout(mnMenuAutohide);
@@ -386,29 +384,26 @@ function mainmenu() {
   list.id = 'main-menu-list';
   list.setAttribute('role', 'menu');
   list.setAttribute('aria-orientation', 'vertical');
-  list.setAttribute('tabindex', '-1');
+  list.setAttribute('tabindex', '0'); // -1 to 0
   list.inert = true;
   mnMenu.appendChild(list);
   initTips(mnMenu);
 
 
   function renderMnMenu() {
+    ds();
     list.innerHTML = buildItems('mainmenu');
     mnMenu.querySelectorAll('.tooltip').forEach(t => t.remove());
     mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
-    list.style.display = 'block';
+    list.style.display = "block";
     list.inert = false;
     activeMenu = mnMenu;
-    btn.setAttribute('aria-expanded', 'true');
-  }
+    btn.setAttribute("aria-expanded", "true");
+  }   
 
 
   function close() {
-    list.style.display = 'none';
-    list.inert = true;
-    activeMenu = null;
-    btn.setAttribute('aria-expanded', 'false');
-    clearTimeout(mnMenuAutohide);
+    ds();
     mnMenuAutohide = setTimeout(() => {
       mnMenu.style.display = 'none';
     }, timeout);
@@ -423,16 +418,12 @@ function mainmenu() {
   });
 
   const btn = document.querySelector('#main-menu-button');
-  btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-controls', 'main-menu-list');
-  btn.setAttribute('aria-haspopup', 'menu');
-  btn.setAttribute('aria-keyshortcuts', 'M');
 
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (activeMenu === mnMenu) { close(); }
+    if (activeMenu === mnMenu) { ds(); }
     else {
       closeAllMenus();
       renderMnMenu();
