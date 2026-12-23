@@ -37,12 +37,27 @@ Sync List sorted by priority, top down.
 | focus   | in focus      |
 | show    | centre stage* |
 | hide    | hidden        |
+| open    | open/execute  |
+| shut    | close/exit    |
+| pass    | see below     |
 | HK      | hot key       |
 | HZ      | hot zone      |
 
 *?? technical name for centre stage
+
+
+### PASS
+Pass is open/shut, show/hide etc to minimal logical way. 
+
+Examples of "pass":
+- ENTER on a button > open the next thing's default state.
+- Generally, pass focus to the next whole thing.
+- You "pass" the ball to your teammate, with the expectation your teammate will make a good decision about what to do with the ball. You don't pass the ball to your teammate and try to make his decisions for him. There is such a thing in sport as a good pass.
+
+### TAB STOPS
+At all costs maintain the standard OS and Browser TAB STOP systems. Use the TAB STOPS as an ANCHOR. ALWAYS retain at least one ANCHOR for the sake of SIPxGT7's own default state. Being ANCHORED is KEY to a great PASS (See below). DO NOT ABUSE or NEGLECT the TAB STOP system in any way. 
 ### FOCUS:
-Focus follows TAB, TYPEAHEADS, ENTER, CLICK, TAP, HOTZONE, HOTKEY, TALKBACK SWIPE etc.
+Focus follows TAB, TYPEAHEADS, ENTER, CLICK, TAP, HOTZONE, HOTKEY, SWIPE etc.
 If a user touches it, selects it or moves to it, it's in focus. See INS AND OUTS for details.
 
 ### CSS:
@@ -54,11 +69,13 @@ Simple definition of various states.
 | ----- | --------- | -------------------------- |
 | ds    | TAB       | focus                      |
 | ds    | HK        | focus                      |
-| focus | ENTER     | switch open/shut           |
-| focus | ARROWDOWN | open (focus on first item) |
-| focus | ARROWUP   | open (focus on last item)  |
-| focus | ESCAPE    | ds                         |
+| focus | ESCAPE    | shut > pass focus          |
+| focus | ENTER     | open/shut > pass focus*    |
+| focus | ARROWDOWN | open > focus first item    |
+| focus | ARROWUP   | open > focus last item     |
 | focus | tab away  | ds (timer starts)          |
+
+*TBD
 
 # FOOTNOTES
 ## SPEC
