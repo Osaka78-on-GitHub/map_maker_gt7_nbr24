@@ -4,7 +4,7 @@
 <!--relevant:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
 # STATES.md
 
-The purpose of this document is to SYNC the SYNC LIST across the entirity of SIPxGT7.
+The purpose of this document is to SYNC the SYNC LIST across the entirety of SIPxGT7.
 
 ## SYNC LIST
 - TAB Stops, aka Sequential Focus Navigation
@@ -31,7 +31,7 @@ Sync List sorted by priority, top down.
 'Default State' aka 'ds' should match resting state. As in, ON is IN FOCUS. Light is switched on, light is drawing power. Every Dad loves switching lights OFF, that is OFF is back to default state.
 
 | KEYWORD | MEANING       |
-| ------- | ------------- |
+| :------ | :------------ |
 | ds      | default state |
 | CAPS    | user input    |
 | focus   | in focus      |
@@ -43,9 +43,6 @@ Sync List sorted by priority, top down.
 | HK      | hot key       |
 | HZ      | hot zone      |
 
-*?? technical name for centre stage
-
-
 ### PASS
 Pass is open/shut, show/hide etc to minimal logical way. 
 
@@ -56,26 +53,25 @@ Examples of "pass":
 
 ### TAB STOPS
 At all costs maintain the standard OS and Browser TAB STOP systems. Use the TAB STOPS as an ANCHOR. ALWAYS retain at least one ANCHOR for the sake of SIPxGT7's own default state. Being ANCHORED is KEY to a great PASS (See below). DO NOT ABUSE or NEGLECT the TAB STOP system in any way. 
-### FOCUS:
-Focus follows TAB, TYPEAHEADS, ENTER, CLICK, TAP, HOTZONE, HOTKEY, SWIPE etc.
-If a user touches it, selects it or moves to it, it's in focus. See INS AND OUTS for details.
 
+
+### FOCUS:
+Focus follows TAB, TYPEAHEADS, ENTER, CLICK, TAP, HOTZONE, HOTKEY, SWIPE etc etc.
+| From  | INPUT     | Focus            |
+| :---- | :-------- | :--------------- |
+| ds    | TAB       | pass             |
+| ds    | HOTKEY    | focus            |
+| ds    | HOTZONE   | focus            |
+| focus | ESCAPE    | shut > pass      |
+| focus | ENTER     | open/shut > pass |
+| focus | ARROWDOWN | first item       |
+| focus | ARROWUP   | last item        |
+
+If a user touches it, selects it or moves to it, it's in focus. 
+
+### AUTOHIDE
 ### CSS:
 - highlight follows focus.
-
-## INS AND OUTS
-Simple definition of various states.
-| From  | INPUT     | To                         |
-| ----- | --------- | -------------------------- |
-| ds    | TAB       | focus                      |
-| ds    | HK        | focus                      |
-| focus | ESCAPE    | shut > pass focus          |
-| focus | ENTER     | open/shut > pass focus*    |
-| focus | ARROWDOWN | open > focus first item    |
-| focus | ARROWUP   | open > focus last item     |
-| focus | tab away  | ds (timer starts)          |
-
-*TBD
 
 # FOOTNOTES
 ## SPEC
