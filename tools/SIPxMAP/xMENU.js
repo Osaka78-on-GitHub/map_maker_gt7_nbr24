@@ -1,6 +1,6 @@
-// version:20261223_3
+// version:20261224_1
 // codename:hitlistvivaldifix
-// changelog:add add ifs to apply
+// changelog:major-see footnotes
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
@@ -79,7 +79,9 @@ function closeAllMenus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
   ds();
-}
+  cxMenu.style.display = 'none';
+  cxMenu.inert = true;
+}   
 
 
 function fitViewport(el, x, y) {
@@ -158,7 +160,7 @@ function buildItems(ctx) {
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
-      return `<li role="menuitem" tabindex="-1" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
+      return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
     })
     .join('');
 }
@@ -232,7 +234,7 @@ function keyboardnavigation(e) {
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const bar = document.getElementById('main-menu-bar');
     bar.style.display = 'flex';
-    clearTimeout(mnMenuAutohide);
+    cancelAutohide();
     requestAnimationFrame(() => {
       document.querySelector('#main-menu-button').focus();
     });
@@ -290,7 +292,6 @@ function keyboardnavigation(e) {
       if (cur === -1) {
         ds();
         btn.focus();
-        btn.setAttribute('aria-expanded', 'false');
       } else {
         document.activeElement.click();
       }
@@ -331,82 +332,86 @@ cxMenu.addEventListener('click', (e) => {
     }
   }
 });
-
 document.addEventListener('click', (e) => {
   if (suppressNextClick) {
     suppressNextClick = false; return;
   }
   if (e.clientY < 60) return;
 
-  if (activeMenu && !activeMenu.contains(e.target)) {
-    activeMenu.style.display = 'none';
+  if (activeMenu === cxMenu && !cxMenu.contains(e.target)) {
+    cxMenu.style.display = 'none';
+    cxMenu.inert = true;
     activeMenu = null;
-  }   
+  }
 
   const bar = document.getElementById('main-menu-bar');
-  if (bar && bar.style.display !== 'none' && !bar.contains(e.target)) {
+  if (bar && !bar.contains(e.target)) {
+    ds();
     bar.style.display = 'none';
   }
+
   allOverlays.forEach(o => {
     if (o.getPosition() && !o.getElement().contains(e.target))
       o.setPosition(undefined);
   });
-});
+});   
+// --- autohide part a
+function startAutohide() {
+  clearTimeout(mnMenuAutohide);
+  mnMenuAutohide = setTimeout(() => {
+    document.getElementById('main-menu-bar').style.display = 'none';
+  }, timeout);
+}
 
+function cancelAutohide() {
+  clearTimeout(mnMenuAutohide);
+}   
 function mainmenu() {
-  // --- autohide
-  // xxx note: mnMenu should be mnMenuBar
-  const mnMenu = document.getElementById('main-menu-bar');
-  mnMenu.addEventListener('focusin', () => {
-    clearTimeout(mnMenuAutohide);
-});
-  mnMenu.addEventListener('focusout', () => {
-    mnMenuAutohide = setTimeout(() => {
-      mnMenu.style.display = 'none';
-    }, timeout);
-  });   
 
+// --- autohide partb
+  const mnMenuBar = document.getElementById('main-menu-bar');
+
+  
+
+  mnMenuBar.addEventListener('focusin', cancelAutohide);
+  mnMenuBar.addEventListener('focusout', startAutohide);
 
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
-      mnMenu.style.display = 'flex';
+      mnMenuBar.style.display = 'flex';
       requestAnimationFrame(() => {
         document.querySelector('#main-menu-button').focus();
       });
-      clearTimeout(mnMenuAutohide);
+      cancelAutohide();
     }
-  }, { capture: true });
-
-
+  }, { capture: true });   
 
   // --- dropdown
   const list = document.createElement('ul');
   list.id = 'main-menu-list';
   list.setAttribute('role', 'menu');
   list.setAttribute('aria-orientation', 'vertical');
-  list.setAttribute('tabindex', '0'); // -1 to 0
+  list.setAttribute('tabindex', '0');
   list.inert = true;
-  mnMenu.appendChild(list);
-  initTips(mnMenu);
+  mnMenuBar.appendChild(list);
+  initTips(mnMenuBar);
 
 
   function renderMnMenu() {
     ds();
     list.innerHTML = buildItems('mainmenu');
-    mnMenu.querySelectorAll('.tooltip').forEach(t => t.remove());
-    mnMenu.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
+    mnMenuBar.querySelectorAll('.tooltip').forEach(t => t.remove());
+    mnMenuBar.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
     list.style.display = "block";
     list.inert = false;
-    activeMenu = mnMenu;
+    activeMenu = mnMenuBar;
     btn.setAttribute("aria-expanded", "true");
   }   
 
 
   function close() {
     ds();
-    mnMenuAutohide = setTimeout(() => {
-      mnMenu.style.display = 'none';
-    }, timeout);
+    startAutohide();
   }
 
   list.addEventListener('click', (e) => {
@@ -423,19 +428,17 @@ function mainmenu() {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (activeMenu === mnMenu) { ds(); }
+    if (activeMenu === mnMenuBar) { ds(); }
     else {
       closeAllMenus();
       renderMnMenu();
-      clearTimeout(mnMenuAutohide);
+      cancelAutohide();
     }
   });
 
   // announce on load
-  mnMenu.style.display = 'flex';
-  mnMenuAutohide = setTimeout(() => {
-    mnMenu.style.display = 'none';
-  }, timeout);
+  mnMenuBar.style.display = 'flex';
+  startAutohide();
 }
 // MAIN MENU END
 
@@ -452,7 +455,7 @@ function contextmenu(map) {
   const ctx = map.getTargetElement().id;
 
 function renderCxMenu(x, y) {
-  cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="-1">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
+  cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
 
   cxMenu.style.display = 'block';
   fitViewport(cxMenu, x, y);
@@ -544,4 +547,12 @@ CANON  other code must conform
 //xxx  code block edges
 //www  what im working on right now
 //!!!  warning
+*/
+/*changelog
+
+Delete `btn.setAttribute('aria-expanded', 'false')`
+fix `document.addEventListener('click', ...)`
+Autohide consolidation — 10 sites → 2 functions
+`mnMenu` → `mnMenuBar`
+`tabindex="-1"` → `"0"` on `li`
 */
