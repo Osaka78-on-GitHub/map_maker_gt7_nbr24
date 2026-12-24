@@ -26,6 +26,7 @@ TAB SYSTEM is SIPxGT7's fundamental way to understand:
 I am treating TAB SYSTEM as the foundation for every other UI.
 For the simple reason that if TAB SYSTEM works perfect,
 it is probably a simple step to translate that perfection into the next UI.
+
 TAB SYSTEM is critical to this project.
 
 ## OSAKA says
