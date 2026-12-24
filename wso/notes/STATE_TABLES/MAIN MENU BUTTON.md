@@ -1,26 +1,50 @@
-| From      | Mechanism            | Current Behaviour                                 | correct? |
-| --------- | -------------------- | ------------------------------------------------- | -------- |
-| ds        | F5                   | bar show, startAutohide, no autofocus             | y        |
-| ds        | HOTZONE              | bar show, btn focus, cancelAutohide               | y        |
-| ds        | M key                | bar show, btn focus, cancelAutohide               |          |
-| show      | focusin (bar)        | cancelAutohide                                    |          |
-| show      | focusout (bar)       | startAutohide                                     |          |
-| show      | autohide timeout     | bar hide                                          |          |
-| show      | CLICK                | shut everything else & open main menu list        |          |
-| show      | TAB to button        | btn focus, cancelAutohide                         |
-| show      | btn focus, ENTER     | shut everything else & open main menu list        |
-| show      | btn focus, ARROWDN   | btn.click() → row 7, then items[0].focus()        |
-| show      | btn focus, ARROWUP   | btn.click() → row 7, then items[last].focus()     |
-| open      | CLICK                | shut everything else & focus button               |
-| show/open | TAB                  | pointer advances, no handler fires                |
-| show/open | SHIFT+TAB            | pointer retreats, no handler fires                |
-| show/open | CLICK NOT HOTZONE    | ds, bar hide                                      |
-| open      | ESCAPE               | ds, btn.focus()                                   |
-| open      | ENTER on ul (cur=-1) | closeAllMenus, btn.focus()                        |
-| open      | ENTER on li (cur≥0)  | li.click() → dispatch, close (ds + startAutohide) |
-| open      | ARROWDN              | cur=-1 → items[0].focus(); else next(1)           |
-| open      | ARROWUP              | cur=-1 → items[last].focus(); else next(-1)       |
-| open      | HOME                 | items[0].focus()                                  |
-| open      | END                  | items[last].focus()                               |
-| open      | TYPEAHEAD            | nothing                                           |
-| open      | CLICK line           | dispatch, close (ds + startAutohide)              |
+<!--version:20261225_1-->
+<!--codename:perfectbutton-->
+<!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md-->
+<!--relevant:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
+<!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
+
+# STATE TABLE
+## MAIN MENU BUTTON
+This document is a simple, canonical state to state table for the MAIN MENU BUTTON on SIPxGT7. It touches Main Menu Bar, Button and List.
+
+| Key   | Description             |
+| :---- | :---------------------- |
+| >     | sequence of events      |
+| AH    | autohide button         |
+| CLICK | CLICK = ENTER = TAP     |
+| ds    | default state of button |
+| exec  | execute                 |
+| focus | focus on button         |
+| HZ    | hot zone                |
+| HK    | hot key                 |
+| item  | list item               |
+| list  | list open               |
+| pass  | pass focus              |
+| show  | show button             |
+
+## SIMPLE STATE TABLE
+| State      | Input        | Resulting State         |
+| ---------- | ------------ | ----------------------- |
+| ds         | F5           | show > AH               |
+| ds         | CLICK HZ     | focus                   |
+| ds         | HK           | focus                   |
+| focus      | CLICK button | list                    |
+| focus      | ARROWDOWN    | list > first item       |
+| focus      | ARROWUP      | list > last item        |
+| focus/show | TYPEAHEAD    | item > exec > show > AH |
+| show       | CLICK button | list                    |
+| show       | focus in     | AH stop                 |
+| show       | focus out    | AH start                |
+| show       | TAB          | focus                   |
+| show       | AH           | timeout > hide          |
+| show/list  | CLICK NOT HZ | hide                    |
+| show/list  | TAB          | pass                    |
+| list       | ESCAPE       | focus > shut list       |
+| list       | CLICK button | focus > shut list       |
+| list       | CLICK item   | exec > show > AH        |
+| list       | TYPEAHEAD    | exec > show > AH        |
+| list       | ARROWDOWN    | next item               |
+| list       | ARROWUP      | prev item               |
+| list       | HOME         | first item              |
+| list       | END          | last item               |
