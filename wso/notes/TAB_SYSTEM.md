@@ -4,21 +4,25 @@
 <!--ref:-->
 # TAB SYSTEM
 codename:thereandback
+
 definition: TAB SYSTEM "there and back" system. 
+
 TAB SYSTEM is a navigation system, aka way to get there and back, which is:
 - basicly free
 - built in
 - defualt
 - practically universal
 - extremely useful
+
 TAB SYSTEM is SIPxGT7's fundamental way to understand:
 - heirachy
 - order
 - stops
 - sequence
 - priority
-- act accordingly
-- sync
+- acting accordingly
+- sync to user
+
 I am treating TAB SYSTEM as the foundation for every other UI.
 For the simple reason that if TAB SYSTEM works perfect,
 it is probably a simple step to translate that perfection into the next UI.
