@@ -1,6 +1,6 @@
-// version:20261225_5
+// version:20261225_6
 // codename:vivaldihitlist
-// changelog:focus workaround fail revert, fix tabindex
+// changelog:basemap focus workaround, fix tabindex
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -31,7 +31,7 @@ export const mapOSM = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
-document.getElementById('mapOSM').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
+
 // --- Map 2: WMS aerial ---
 const attributionNBR = new ol.control.Attribution({
   collapsible: false,
@@ -53,6 +53,7 @@ export const mapAerial = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
+document.getElementById('mapOSM').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
 document.getElementById('mapAerial').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
 
 
