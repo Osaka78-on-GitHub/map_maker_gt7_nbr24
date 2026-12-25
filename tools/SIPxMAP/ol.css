@@ -19,7 +19,14 @@ END LICENCE */
 :host {
   --ol-brand-color: #00AAFF;
 /* OL BG Colors */
+  /*trying to get focus ring*/
+  /*backup/
   --ol-background-color: var(--color_min);
+  /*backup*/
+  /*testing*/
+  --ol-background-color: transparent;
+  /*testing*/
+  /*trying to get focus ring*/
   --ol-partial-background-color: 
     alpha(from var(--color_min)/calc(5/8*100%));
   --ol-subtle-background-color: 
