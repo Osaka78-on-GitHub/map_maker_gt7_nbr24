@@ -51,11 +51,16 @@ A trying to get focus ring*/
   clip-path: fill-box inset(4px);
 }   
 /*B trying to get focus ring*/
-/*C trying to get focus ring*/
+/*C trying to get focus ring/
 #mapAerial {
   clip-path: fill-box inset(4px);
 }   
-/*C trying to get focus ring*/
+/*C*/
+/*D trying to get focus ring*/
+#mapAerial {
+  clip-path: inset(4px);
+}   
+/*D*/
 
 
 
