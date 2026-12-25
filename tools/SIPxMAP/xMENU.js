@@ -1,6 +1,6 @@
-// version:20261225_3
+// version:20261225_4
 // codename:hitlistvivaldifix
-// changelog:working on KEYNAV logic, trying to make it positive rather than negative
+// changelog:fix logic for button click dropdown list toggle
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
@@ -249,6 +249,7 @@ function KEYNAV(e) {
   // TYPEAHEAD
   if (activeMenu && activeMenu.contains(document.activeElement)
     && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];   
     const letter = e.key.toLowerCase();
     const match  = items.find(el => el.textContent.toLowerCase().startsWith(letter));
     if (match) { e.preventDefault(); match.click(); }
@@ -422,7 +423,7 @@ function mainmenu() {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (activeMenu === bar) { ds(); }
+    if (!list.inert) { ds(); }
     else {
       closeAllMenus();
       renderMnMenu();
