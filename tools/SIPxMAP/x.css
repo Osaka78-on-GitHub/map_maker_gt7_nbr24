@@ -48,7 +48,7 @@ body {
 A trying to get focus ring*/
 /*B trying to get focus ring*/
 #mapAerial: {
-  clip-path: margin-box inset(4px);
+  clip-path: inset(4px);
 /*B trying to get focus ring*/
 }   
 
