@@ -1,6 +1,6 @@
-// version:20261225_5
+// version:20261225_6
 // codename:hitlistvivaldifix
-// changelog:fix hotzone bounding box and func hotzone
+// changelog:fibonacci hotzone
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
@@ -313,8 +313,7 @@ document.addEventListener('keydown', KEYNAV);
 // KEYBOARD NAVIGATION END
 // HOTZONE
 function hotzone(e) {
-  const r = bar.getBoundingClientRect();
-  return e.clientY < r.bottom && e.clientX < r.right;
+  return e.clientY < 89 && e.clientX < 89;
 }
 
 // --- Context Menu ---
