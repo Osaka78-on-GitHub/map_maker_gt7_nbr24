@@ -1,6 +1,6 @@
-// version:20261225_3
+// version:20261225_4
 // codename:vivaldihitlist
-// changelog:basemap focus workaround develop
+// changelog:switch off basemap focus workaround develop
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -66,7 +66,7 @@ function basemapFocus() {
     });
   });
 }
-basemapFocus();
+//basemapFocus();
 // --- Sync ---
 let mapLOCK = false;
 function mapSYNC(from, to) {
