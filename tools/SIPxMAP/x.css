@@ -1,6 +1,6 @@
 /*version:20261225_2*/
 /*codename:vivaldihitlist*/
-/*changelog:reverting failed browser focus ring on basemaps*/
+/*changelog:testing shadow for browser focus ring on basemaps*/
 body {
   margin: 0;
   height: 100dvh;
@@ -28,4 +28,7 @@ body {
   max-height: 100vh;
   overflow-y: auto;
   z-index: 1;
+}
+.basemap:focus {
+  box-shadow: inset 0 0 0 4px var(--color_max) !important;
 }
