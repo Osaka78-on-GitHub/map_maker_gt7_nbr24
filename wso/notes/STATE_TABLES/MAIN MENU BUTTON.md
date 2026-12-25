@@ -1,6 +1,6 @@
-<!--version:20261225_2-->
+<!--version:20261225_3-->
 <!--codename:perfectbutton-->
-<!--changelog:polish-->
+<!--changelog:add state 'focus|ESCAPE|show>AH'-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md-->
 <!--relevant:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
@@ -30,6 +30,7 @@ This document is a simple, canonical state to state table for the MAIN MENU BUTT
 | ds         | F5           | show > AH               |
 | ds         | CLICK HZ     | focus                   |
 | ds         | HK           | focus                   |
+| focus      | ESCAPE       | show > AH               |
 | focus      | CLICK button | list                    |
 | focus      | ARROWDOWN    | list > first item       |
 | focus      | ARROWUP      | list > last item        |
