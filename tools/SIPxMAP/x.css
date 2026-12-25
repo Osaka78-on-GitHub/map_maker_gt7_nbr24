@@ -1,6 +1,6 @@
-/*version:20261219_2*/
-/*codename:x*/
-/*changelog:reverting osm darkmode test fail*/
+/*version:20261225_1*/
+/*codename:vivaldihitlist*/
+/*changelog:trying for browser focus ring on basemaps*/
 body {
   margin: 0;
   height: 100dvh;
@@ -28,4 +28,7 @@ body {
   max-height: 100vh;
   overflow-y: auto;
   z-index: 1;
+}
+.basemap:focus {
+  outline-offset: -4px;
 }
