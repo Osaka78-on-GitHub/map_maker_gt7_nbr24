@@ -1,6 +1,6 @@
-// version:20261225_2
+// version:20261225_3
 // codename:hitlistvivaldifix
-// changelog:add ref:MAIN MENU BUTTON.md, add ESCAPE to main menu button keynav, const btn and bar now available to entire script, polish bar,
+// changelog:working on KEYNAV logic, trying to make it positive rather than negative
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
@@ -18,7 +18,7 @@ let activeMenu = null;
 let suppressNextClick = false;
 let mnMenuAutohide;
 const timeout = 34000
-const bar = document.getElementById('main-menu-bar'); //www1
+const bar = document.getElementById('main-menu-bar');
 const btn = document.querySelector('#main-menu-button');
 const dsBar = {
   attr: {
@@ -234,8 +234,11 @@ function dispatch(fn, pool) {
 
 // --- KEYBOARD NAVIGATION ---
 function KEYNAV(e) {
+  // KEYNAV CONSTANTS
+  const list = document.querySelector('#main-menu-list');
   // HOTKEY aka HK
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    activeMenu = bar;
     bar.style.display = 'flex';
     cancelAutohide();
     requestAnimationFrame(() => {
@@ -247,13 +250,11 @@ function KEYNAV(e) {
   if (activeMenu && activeMenu.contains(document.activeElement)
     && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const letter = e.key.toLowerCase();
-    const match  = items.find(el => el.textContent.toLowerCase().startsWith(letter)); //www
+    const match  = items.find(el => el.textContent.toLowerCase().startsWith(letter));
     if (match) { e.preventDefault(); match.click(); }
-  // KEYNAV CONSTANTS
-  const list = document.querySelector('#main-menu-list'); //www
   }   
   // STATE A: button in focus and list shut
-  if (document.activeElement === btn && !activeMenu) {
+  if (document.activeElement === btn && list.inert) {
     if (e.key === 'Escape') {
       e.preventDefault();
       btn.blur();
@@ -277,7 +278,7 @@ function KEYNAV(e) {
     return;
   }
   // STATE B: list in focus
-  if (!activeMenu) return;
+  if (list.inert) return;
   const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
   const cur   = items.indexOf(document.activeElement);
   const next  = (d) => items[(cur + d + items.length) % items.length].focus();
