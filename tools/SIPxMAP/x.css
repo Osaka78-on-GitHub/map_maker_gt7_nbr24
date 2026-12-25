@@ -1,4 +1,4 @@
-/*version:20261225_3*/
+/*version:20261225_4*/
 /*codename:vivaldihitlist*/
 /*changelog:testing default ol focus css for accesibility for browser focus ring on basemaps*/
 body {
@@ -29,12 +29,11 @@ body {
   overflow-y: auto;
   z-index: 1;
 }
-#mapOSM:focus { 
-  outline: #4A74A8 solid 0.15em; 
-}
-#mapAerial:focus { 
-  outline: #4A74A8 solid 0.15em; 
-}
+#mapOSM    .ol-viewport:focus,
+#mapAerial .ol-viewport:focus {
+  outline: #4A74A8 solid 0.15em;
+  outline-offset: -0.15em;
+}   
 
 
 
