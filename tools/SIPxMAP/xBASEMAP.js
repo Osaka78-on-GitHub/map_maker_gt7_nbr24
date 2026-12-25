@@ -1,6 +1,6 @@
-// version:20261225_1
+// version:20261225_2
 // codename:vivaldihitlist
-// changelog:basemap focus workaround
+// changelog:basemap focus workaround develop
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -56,8 +56,9 @@ export const mapAerial = new ol.Map({
 // ---Focus Paint workaround ---
 function basemapFocus() {
   document.querySelectorAll('.basemap').forEach(el => {
+    el.style.boxSizing = 'border-box';
     el.addEventListener('focusin', () => {
-      el.style.padding = '4px';
+      el.style.padding = '3px';
     });
     el.addEventListener('focusout', () => {
       el.style.padding = '';
