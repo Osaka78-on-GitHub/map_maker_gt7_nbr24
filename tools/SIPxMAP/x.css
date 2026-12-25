@@ -42,8 +42,8 @@ body {
 #mapOSM    .ol-viewport:focus::before,
 #mapAerial .ol-viewport:focus::before {
   opacity: 1;
-  outline: 0.15em solid var(--color_min);
-  outline-offset: -0.15em;
+  outline: calc(5/8*1em) solid var(--color_min);
+  outline-offset: calc(-5/8*1em);
 }
 /*trying to get focus ring*/
 
