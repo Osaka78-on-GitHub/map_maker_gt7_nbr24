@@ -1,6 +1,6 @@
-// version:20261221_2
-// codename:hitlist
-// changelog:add hitlist
+// version:20261225_1
+// codename:vivaldihitlist
+// changelog:basemap focus workaround
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -10,6 +10,7 @@
     for 40+ basemaps (currently 2 consts, no factory)
 3.  Sync only wired for mapOSM↔mapAerial — no generic
     sync for future basemaps
+4.  Add OSM and Aerial basemaps to the tabindex 0
 */   
 
 // --- Setup ---
@@ -52,7 +53,18 @@ export const mapAerial = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
-
+// ---Focus Paint workaround ---
+function basemapFocus() {
+  document.querySelectorAll('.basemap').forEach(el => {
+    el.addEventListener('focusin', () => {
+      el.style.padding = '4px';
+    });
+    el.addEventListener('focusout', () => {
+      el.style.padding = '';
+    });
+  });
+}
+basemapFocus();
 // --- Sync ---
 let mapLOCK = false;
 function mapSYNC(from, to) {
