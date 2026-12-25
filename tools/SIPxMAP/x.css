@@ -47,7 +47,7 @@ body {
 }
 A trying to get focus ring*/
 /*B trying to get focus ring*/
-.basemap:focus canvas {
+#mapAerial: {
   clip-path: margin-box inset(4px);
 /*B trying to get focus ring*/
 }   
