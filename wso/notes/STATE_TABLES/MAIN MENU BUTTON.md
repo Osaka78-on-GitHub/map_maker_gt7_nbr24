@@ -48,3 +48,9 @@ This document is a simple, canonical state to state table for the MAIN MENU BUTT
 | list       | ARROWUP      | prev item               |
 | list       | HOME         | first item              |
 | list       | END          | last item               |
+
+## FOOTNOTES
+### RELEVANT
+MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
+
+STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
