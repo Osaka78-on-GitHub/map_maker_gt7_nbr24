@@ -1,6 +1,6 @@
-// version:20261225_4
+// version:20261225_5
 // codename:hitlistvivaldifix
-// changelog:fix logic for button click dropdown list toggle
+// changelog:fix hotzone bounding box and func hotzone
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
@@ -311,7 +311,11 @@ function KEYNAV(e) {
 // KEYNAV LISTENER
 document.addEventListener('keydown', KEYNAV);
 // KEYBOARD NAVIGATION END
-
+// HOTZONE
+function hotzone(e) {
+  const r = bar.getBoundingClientRect();
+  return e.clientY < r.bottom && e.clientX < r.right;
+}
 
 // --- Context Menu ---
 const cxMenu = document.createElement('div');
@@ -339,7 +343,7 @@ document.addEventListener('click', (e) => {
   if (suppressNextClick) {
     suppressNextClick = false; return;
   }
-  if (e.clientY < 60) return;
+  if (hotzone(e)) return;
 
   if (activeMenu === cxMenu && !cxMenu.contains(e.target)) {
     cxMenu.style.display = 'none';
@@ -375,7 +379,7 @@ function mainmenu() {
   bar.addEventListener('focusout', startAutohide);
 
   document.addEventListener('pointerdown', (e) => {
-    if (e.clientY < 60) {
+    if (hotzone(e)) {
       bar.style.display = 'flex';
       requestAnimationFrame(() => {
         document.querySelector('#main-menu-button').focus();
