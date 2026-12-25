@@ -47,7 +47,7 @@ body {
 }
 A trying to get focus ring*/
 /*B trying to get focus ring*/
-#mapAerial: {
+#mapAerial: .ol-viewport {
   clip-path: fill-box inset(4px);
 /*B trying to get focus ring*/
 }   
