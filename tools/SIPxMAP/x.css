@@ -1,6 +1,6 @@
 /*version:20261225_6*/
 /*codename:vivaldihitlist*/
-/*changelog:testing offset ol focus css for accesibility for browser focus ring on basemaps*/
+/*changelog:testing clippath ol focus css for accesibility for browser focus ring on basemaps*/
 body {
   margin: 0;
   height: 100dvh;
@@ -29,7 +29,7 @@ body {
   overflow-y: auto;
   z-index: 1;
 }
-/*trying to get focus ring*/
+/*A trying to get focus ring
 #mapOSM    .ol-viewport::before,
 #mapAerial .ol-viewport::before {
   content: "";
@@ -45,7 +45,13 @@ body {
   outline: calc(5/8*1em) solid var(--color_min);
   outline-offset: calc(-5/8*1em);
 }
-/*trying to get focus ring*/
+A trying to get focus ring*/
+/*B trying to get focus ring*/
+.basemap:focus canvas {
+  clip-path: inset(4px);
+/*B trying to get focus ring*/
+}   
+
 
 
 
