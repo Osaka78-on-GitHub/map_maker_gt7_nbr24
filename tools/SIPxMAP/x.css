@@ -46,11 +46,17 @@ body {
   outline-offset: calc(-5/8*1em);
 }
 A trying to get focus ring*/
-/*B trying to get focus ring*/
+/*B trying to get focus ring/
 #mapAerial .ol-viewport {
   clip-path: fill-box inset(4px);
-/*B trying to get focus ring*/
 }   
+/*B trying to get focus ring*/
+/*C trying to get focus ring*/
+#mapAerial {
+  clip-path: fill-box inset(4px);
+}   
+/*C trying to get focus ring*/
+
 
 
 
