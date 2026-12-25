@@ -1,6 +1,6 @@
-// version:20261225_4
+// version:20261225_5
 // codename:vivaldihitlist
-// changelog:switch off basemap focus workaround develop
+// changelog:focus workaround fail revert, fix tabindex
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
@@ -31,7 +31,7 @@ export const mapOSM = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionOSM]),
 });
-
+document.getElementById('mapOSM').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
 // --- Map 2: WMS aerial ---
 const attributionNBR = new ol.control.Attribution({
   collapsible: false,
@@ -53,20 +53,9 @@ export const mapAerial = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
-// ---Focus Paint workaround ---
-function basemapFocus() {
-  document.querySelectorAll('.basemap').forEach(el => {
-    el.style.boxSizing = 'border-box';
-    el.style.overflow = 'hidden';
-    el.addEventListener('focusin', () => {
-      el.style.padding = '3px';
-    });
-    el.addEventListener('focusout', () => {
-      el.style.padding = '';
-    });
-  });
-}
-//basemapFocus();
+document.getElementById('mapAerial').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
+
+
 // --- Sync ---
 let mapLOCK = false;
 function mapSYNC(from, to) {
