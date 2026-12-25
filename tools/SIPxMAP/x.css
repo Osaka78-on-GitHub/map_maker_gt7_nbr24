@@ -1,6 +1,6 @@
-/*version:20261225_2*/
+/*version:20261225_3*/
 /*codename:vivaldihitlist*/
-/*changelog:testing shadow for browser focus ring on basemaps*/
+/*changelog:testing default ol focus css for accesibility for browser focus ring on basemaps*/
 body {
   margin: 0;
   height: 100dvh;
@@ -29,6 +29,13 @@ body {
   overflow-y: auto;
   z-index: 1;
 }
-.basemap:focus {
-  box-shadow: inset 0 0 0 4px var(--color_max) !important;
+#mapOSM:focus { 
+  outline: #4A74A8 solid 0.15em; 
 }
+#mapAerial:focus { 
+  outline: #4A74A8 solid 0.15em; 
+}
+
+
+
+
