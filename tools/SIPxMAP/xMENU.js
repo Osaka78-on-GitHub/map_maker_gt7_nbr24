@@ -1,8 +1,9 @@
-// version:20261225_1
+// version:20261225_2
 // codename:hitlistvivaldifix
-// changelog:fix typeahead and polish func KEYNAV
+// changelog:add ref:MAIN MENU BUTTON.md, add ESCAPE to main menu button keynav, const btn and bar now available to entire script, polish bar,
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+// ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
 // ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
 // ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
 // ref:TABINDEX.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/TABINDEX.md
@@ -17,6 +18,8 @@ let activeMenu = null;
 let suppressNextClick = false;
 let mnMenuAutohide;
 const timeout = 34000
+const bar = document.getElementById('main-menu-bar'); //www1
+const btn = document.querySelector('#main-menu-button');
 const dsBar = {
   attr: {
     "id": "main-menu-bar",
@@ -233,7 +236,6 @@ function dispatch(fn, pool) {
 function KEYNAV(e) {
   // HOTKEY aka HK
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const bar = document.getElementById('main-menu-bar');
     bar.style.display = 'flex';
     cancelAutohide();
     requestAnimationFrame(() => {
@@ -245,14 +247,18 @@ function KEYNAV(e) {
   if (activeMenu && activeMenu.contains(document.activeElement)
     && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const letter = e.key.toLowerCase();
-    const match  = items.find(el => el.textContent.toLowerCase().startsWith(letter));
+    const match  = items.find(el => el.textContent.toLowerCase().startsWith(letter)); //www
     if (match) { e.preventDefault(); match.click(); }
   // KEYNAV CONSTANTS
-  const btn  = document.querySelector('#main-menu-button');
-  const list = document.querySelector('#main-menu-list');
+  const list = document.querySelector('#main-menu-list'); //www
   }   
   // STATE A: button in focus and list shut
   if (document.activeElement === btn && !activeMenu) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      btn.blur();
+      return;
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       btn.click();
@@ -339,7 +345,6 @@ document.addEventListener('click', (e) => {
     activeMenu = null;
   }
 
-  const bar = document.getElementById('main-menu-bar');
   if (bar && !bar.contains(e.target)) {
     ds();
     bar.style.display = 'none';
@@ -354,7 +359,7 @@ document.addEventListener('click', (e) => {
 function startAutohide() {
   clearTimeout(mnMenuAutohide);
   mnMenuAutohide = setTimeout(() => {
-    document.getElementById('main-menu-bar').style.display = 'none';
+    bar.style.display = 'none';
   }, timeout);
 }
 
@@ -364,16 +369,12 @@ function cancelAutohide() {
 function mainmenu() {
 
 // --- autohide partb
-  const mnMenuBar = document.getElementById('main-menu-bar');
-
-  
-
-  mnMenuBar.addEventListener('focusin', cancelAutohide);
-  mnMenuBar.addEventListener('focusout', startAutohide);
+  bar.addEventListener('focusin', cancelAutohide);
+  bar.addEventListener('focusout', startAutohide);
 
   document.addEventListener('pointerdown', (e) => {
     if (e.clientY < 60) {
-      mnMenuBar.style.display = 'flex';
+      bar.style.display = 'flex';
       requestAnimationFrame(() => {
         document.querySelector('#main-menu-button').focus();
       });
@@ -388,18 +389,18 @@ function mainmenu() {
   list.setAttribute('aria-orientation', 'vertical');
   list.setAttribute('tabindex', '0');
   list.inert = true;
-  mnMenuBar.appendChild(list);
-  initTips(mnMenuBar);
+  bar.appendChild(list);
+  initTips(bar);
 
 
   function renderMnMenu() {
     ds();
     list.innerHTML = buildItems('mainmenu');
-    mnMenuBar.querySelectorAll('.tooltip').forEach(t => t.remove());
-    mnMenuBar.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
+    bar.querySelectorAll('.tooltip').forEach(t => t.remove());
+    bar.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
     list.style.display = "block";
     list.inert = false;
-    activeMenu = mnMenuBar;
+    activeMenu = bar;
     btn.setAttribute("aria-expanded", "true");
   }   
 
@@ -417,13 +418,10 @@ function mainmenu() {
     close();
   });
 
-  const btn = document.querySelector('#main-menu-button');
-
-
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (activeMenu === mnMenuBar) { ds(); }
+    if (activeMenu === bar) { ds(); }
     else {
       closeAllMenus();
       renderMnMenu();
@@ -432,7 +430,7 @@ function mainmenu() {
   });
 
   // announce on load
-  mnMenuBar.style.display = 'flex';
+  bar.style.display = 'flex';
   startAutohide();
 }
 // MAIN MENU END
@@ -542,12 +540,4 @@ CANON  other code must conform
 //xxx  code block edges
 //www  what im working on right now
 //!!!  warning
-*/
-/*changelog
-
-Delete `btn.setAttribute('aria-expanded', 'false')`
-fix `document.addEventListener('click', ...)`
-Autohide consolidation — 10 sites → 2 functions
-`mnMenu` → `mnMenuBar`
-`tabindex="-1"` → `"0"` on `li`
 */
