@@ -1,6 +1,6 @@
-/*version:20261225_1*/
+/*version:20261225_2*/
 /*codename:vivaldihitlist*/
-/*changelog:trying for browser focus ring on basemaps*/
+/*changelog:reverting failed browser focus ring on basemaps*/
 body {
   margin: 0;
   height: 100dvh;
@@ -28,7 +28,4 @@ body {
   max-height: 100vh;
   overflow-y: auto;
   z-index: 1;
-}
-.basemap:focus {
-  outline-offset: -4px;
 }
