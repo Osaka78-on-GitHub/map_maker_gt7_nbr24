@@ -1,10 +1,11 @@
-// version:20261224_1
+// version:20261225_1
 // codename:hitlistvivaldifix
-// changelog:major-see footnotes
+// changelog:fix typeahead and polish func KEYNAV
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
 // ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
+// ref:TABINDEX.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/TABINDEX.md
 // footnotes below
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -228,9 +229,9 @@ function dispatch(fn, pool) {
   if (actions[fn]) actions[fn](...a);
 }
 
-// --- KEYBOARD NAV (one system, reads activeMenu) ---
-
-function keyboardnavigation(e) {
+// --- KEYBOARD NAVIGATION ---
+function KEYNAV(e) {
+  // HOTKEY aka HK
   if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const bar = document.getElementById('main-menu-bar');
     bar.style.display = 'flex';
@@ -240,11 +241,17 @@ function keyboardnavigation(e) {
     });
     return;
   }
-  
-  const btn = document.querySelector('#main-menu-button');
+  // TYPEAHEAD
+  if (activeMenu && activeMenu.contains(document.activeElement)
+    && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const letter = e.key.toLowerCase();
+    const match  = items.find(el => el.textContent.toLowerCase().startsWith(letter));
+    if (match) { e.preventDefault(); match.click(); }
+  // KEYNAV CONSTANTS
+  const btn  = document.querySelector('#main-menu-button');
   const list = document.querySelector('#main-menu-list');
-
-  // State A: button focused, menu closed
+  }   
+  // STATE A: button in focus and list shut
   if (document.activeElement === btn && !activeMenu) {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -263,32 +270,27 @@ function keyboardnavigation(e) {
     }
     return;
   }
-
-  // State B/C: menu open
+  // STATE B: list in focus
   if (!activeMenu) return;
   const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
-  const cur = items.indexOf(document.activeElement);
-  const next = (d) => items[(cur + d + items.length) % items.length].focus();
-
+  const cur   = items.indexOf(document.activeElement);
+  const next  = (d) => items[(cur + d + items.length) % items.length].focus();
   switch (e.key) {
-    case 'ArrowDown':
-      e.preventDefault();
+    case 'ArrowDown': e.preventDefault();
       if (cur === -1) items[0].focus();
       else next(1);
       break;
-    case 'ArrowUp':
-      e.preventDefault();
+    case 'ArrowUp': e.preventDefault();
       if (cur === -1) items[items.length - 1].focus();
       else next(-1);
       break;
-    case 'Home':      e.preventDefault(); items[0].focus(); break;
-    case 'End':       e.preventDefault(); items[items.length - 1].focus(); break;
-    case 'Escape':    e.preventDefault();
+    case 'Home':   e.preventDefault(); items[0].focus(); break;
+    case 'End':    e.preventDefault(); items[items.length - 1].focus(); break;
+    case 'Escape': e.preventDefault();
       ds();
       btn.focus();
       break;
-    case 'Enter':
-      e.preventDefault();
+    case 'Enter': e.preventDefault();
       if (cur === -1) {
         ds();
         btn.focus();
@@ -297,17 +299,10 @@ function keyboardnavigation(e) {
       }
       break;
   }
-
-  // Typeahead 
-  if (cur !== -1 && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const letter = e.key.toLowerCase();
-    const match = items.find(el => el.textContent.toLowerCase().startsWith(letter));
-    if (match) { e.preventDefault(); match.focus(); }
-  }
 }
-
-document.addEventListener('keydown', keyboardnavigation);
-// KEYBOARD NAV END   
+// KEYNAV LISTENER
+document.addEventListener('keydown', KEYNAV);
+// KEYBOARD NAVIGATION END
 
 
 // --- Context Menu ---
