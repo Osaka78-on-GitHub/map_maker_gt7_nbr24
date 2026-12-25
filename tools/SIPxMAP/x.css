@@ -1,6 +1,6 @@
-/*version:20261225_5*/
+/*version:20261225_6*/
 /*codename:vivaldihitlist*/
-/*changelog:testing default ol focus css for accesibility for browser focus ring on basemaps*/
+/*changelog:testing offset ol focus css for accesibility for browser focus ring on basemaps*/
 body {
   margin: 0;
   height: 100dvh;
@@ -43,7 +43,7 @@ body {
 #mapAerial .ol-viewport:focus::before {
   opacity: 1;
   outline: 0.15em solid #4A74A8;
-  outline-offset: -0.15em; 
+  /* outline-offset: -0.15em; */
 }
 /*trying to get focus ring*/
 
