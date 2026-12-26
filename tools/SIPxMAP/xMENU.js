@@ -1,12 +1,13 @@
-// version:20261226_1
+// version:20261226_2
 // codename:hitlistvivaldifix
-// changelog:first attempt to implement HOTKEY LUT
+// changelog:Get Open Layers overlays on the TabIndex 0 in a fundamental and meaningful way, added const dsOverlay and apply to overlay section of contextmenu
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
 // ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
 // ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
 // ref:TABINDEX.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/TABINDEX.md
+// ref:OPEN LAYERS OVERLAY.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/new/main/wso/notes/STATE_TABLES/OPEN%20LAYERS%20OVERLAY.md
 // footnotes below
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -66,6 +67,14 @@ const dsList = {
     "display": "none",
   },
 };
+const dsOverlay = {
+  attr: {
+    "contenteditable": "plaintext-only",
+  },
+  prop: {
+    "tabIndex": 0,
+  },
+};
 function apply(el, ds) {
   if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
   if (ds.attr)  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
@@ -120,7 +129,7 @@ const nodes = [
   { ID: 3, funcname: "SIPxXXD",
     tags: { 
       label: "SIPxXXD",
-      tooltip: "SIP dump on live WebRTC datachannel.",
+      tooltip: "SIP dump on WebRTC datachannel.",
       info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
     }
   },
@@ -233,7 +242,6 @@ function dispatch(fn, pool) {
 }
 
 // --- KEYBOARD NAVIGATION ---
-//xxx
 // KEYNAV
 let items, cur, next;
 const HOTKEY_LUT = {
@@ -295,7 +303,6 @@ function KEYNAV(e) {
   action();
 }
 // KEYNAV END
-//xxx
 // KEYNAV LISTENER
 document.addEventListener('keydown', KEYNAV);
 // KEYBOARD NAVIGATION END
@@ -429,11 +436,18 @@ function mainmenu() {
 // MAIN MENU END
 
 function contextmenu(map) {
+//xxx
+  // Overlay for OPEN LAYERS
 
   const overlay = new ol.Overlay({ element: document.createElement('div') }); 
   overlay.getElement().classList.add('overlay');
   map.addOverlay(overlay);
+  apply(overlay.getElement(), dsOverlay);
+  overlay.getElement().addEventListener(
+    'beforeinput', e => e.preventDefault()
+  );
 
+//xxx
   const idx = allOverlays.length;
   allOverlays.push(overlay);
   allPendingCoords.push(null);
