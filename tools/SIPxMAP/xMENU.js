@@ -1,6 +1,6 @@
-// version:20261226_2
+// version:20261226_3
 // codename:hitlistvivaldifix
-// changelog:Get Open Layers overlays on the TabIndex 0 in a fundamental and meaningful way, added const dsOverlay and apply to overlay section of contextmenu
+// changelog:style to tooltips, consolidate TOOLTIPS code
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
@@ -177,7 +177,8 @@ function buildItems(ctx) {
     })
     .join('');
 }
-
+//xxx
+// TOOLTIPS
 function buildTips(ctx) {
   return getItemsFor(ctx)
     .map(fn => {
@@ -192,33 +193,42 @@ function buildTips(ctx) {
 function initTips(container) {
   let activeTip = null;
 
-
-function show(li) {
-  if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
-  const tipId = li.getAttribute('aria-describedby');
-  if (!tipId) return;
-  const tip = container.querySelector('#' + tipId);
-  if (!tip) return;
-  const r = li.getBoundingClientRect();
-  const cr = container.getBoundingClientRect();
-  const tw = tip.offsetWidth;
-  const x = (cr.right + tw <= window.innerWidth)
-    ? cr.width
-    : -tw;
-  const y = r.top - cr.top;
-  tip.style.left = x + 'px';
-  tip.style.top  = y + 'px';
-  fitViewport(tip, x, y);
-  tip.style.visibility = 'visible';
-  activeTip = tip;
-}
+  function show(li, mx, my) {
+    if (activeTip) {
+      activeTip.style.visibility = 'hidden';
+      activeTip = null;
+    }
+    const tipId = li.getAttribute('aria-describedby');
+    if (!tipId) return;
+    const tip = container.querySelector('#' + tipId);
+    if (!tip) return;
+    let x, y;
+    if (mx !== undefined) {
+      x = mx; y = my;
+    } else {
+      const r = li.getBoundingClientRect();
+      const cr = container.getBoundingClientRect();
+      const tw = tip.offsetWidth;
+      x = (cr.right + tw <= window.innerWidth)
+        ? cr.right
+        : cr.left - tw;
+      y = r.top;
+    }
+    fitViewport(tip, x, y);
+    tip.style.visibility = 'visible';
+    activeTip = tip;
+  }
 
   function hide() {
-    if (activeTip) { activeTip.style.visibility = 'hidden'; activeTip = null; }
+    if (activeTip) {
+      activeTip.style.visibility = 'hidden';
+      activeTip = null;
+    }
   }
+
   container.addEventListener('mouseover', (e) => {
     const li = e.target.closest('[role="menuitem"]');
-    if (li) show(li);
+    if (li) show(li, e.clientX, e.clientY);
   });
   container.addEventListener('mouseout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
@@ -233,7 +243,9 @@ function show(li) {
     if (li) hide();
   });
 }
-
+// END TOOLTIPS   
+// END TOOLTIPS
+//xxx
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
