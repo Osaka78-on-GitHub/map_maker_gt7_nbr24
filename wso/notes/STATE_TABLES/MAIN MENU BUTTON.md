@@ -7,7 +7,9 @@
 
 # STATE TABLE
 ## MAIN MENU BUTTON
-This document is a simple, canonical state to state table for the MAIN MENU BUTTON on SIPxGT7. It touches Main Menu Bar, Button and List.
+This document is a simple, canonical state to state table for 
+the MAIN MENU BUTTON on SIPxGT7. 
+It touches Main Menu Bar, Button and List.
 
 | Key   | Description             |
 | :---- | :---------------------- |
