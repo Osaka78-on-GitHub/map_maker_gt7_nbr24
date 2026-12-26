@@ -18,6 +18,23 @@ may be because of focus logic developed during
 vivaldihitlist fix
 
 very unfortunate
+## POTENTIAL FIXES
+### convert list items to buttons
+Suggested by: ASK BRAVE
+
+**The fix** is to make the items natively interactive. One option:
+
+```js
+// buildItems() — change the template
+`<li role="menuitem" tabindex="0" data-action="${fn}">${getLabel(fn)}</li>`
+// to
+`<button role="menuitem" tabindex="0" data-action="${fn}">${getLabel(fn)}</button>`
+```
+
+`<button>` is natively interactive. One tap = click. No focus-first dance. Same ARIA role. Same `data-action`. The click handler doesn't change — `e.target.closest('[data-action]')` still finds it
+
+
+## BUG HUNTING NOTES
 ## OSAKA
 hi buddy, i havent forgotten about you.
 
@@ -59,7 +76,9 @@ Yes. That's the whole problem.
 | `<li tabindex="0">` | focuses it (no click) | fires `click` (done) |
 
 Two taps per item. On a touch device, that's the "almost impossible" feeling. You tap, nothing happens (it focused), you tap again, it works.
-
+## OSAKA says
+Brave suggests POTENTIAL FIX here:
+## BRAVE
 **The fix** is to make the items natively interactive. One option:
 
 ```js
