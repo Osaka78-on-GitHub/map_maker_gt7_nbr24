@@ -1,7 +1,7 @@
 /* styles.css
-version:20261221_5
+version:20261226_1
 codename:hitlist
-changelog:fix wromg name main-menu-button button to main-menu-button
+changelog:style tooltips
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -77,10 +77,12 @@ log {
 .overlay {
   overflow: hidden;
 }
+/*A test move to role=tooltip*/
 .tooltip {
   position: absolute;
   visibility: hidden;
 }
+/*A*/
 [role="menu"] {
   background: var(--color_min);
   margin: 0;
@@ -98,6 +100,15 @@ log {
 }
 [role="menuitem"]::first-letter {
   text-decoration: underline;
+}
+[role="tooltip"] {
+  background: var(--color_min);
+  font-size: 13px;
+  color:inherit;
+  margin: 0;
+  padding: 0;
+  max-width: 13ch;
+  overflow-wrap: break-word;
 }
 #main-menu-bar {
   position: fixed;
