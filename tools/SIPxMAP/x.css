@@ -1,6 +1,6 @@
-/*version:20261225_6*/
+/*version:20261226_1*/
 /*codename:vivaldihitlist*/
-/*changelog:testing clippath ol focus css for accesibility for browser focus ring on basemaps*/
+/*changelog:successful testing and implementation of basemap focus ring*/
 body {
   margin: 0;
   height: 100dvh;
@@ -29,7 +29,11 @@ body {
   overflow-y: auto;
   z-index: 1;
 }
-/*ENABLE ANY BASEMAP TO RECIEVE FOCUS RING*/
+/*ENABLE ANY BASEMAP CLIP ON FOCUS*/
+.basemap .ol-viewport:focus canvas {
+  clip-path: inset(8px);
+}
+/*ENABLE ANY BASEMAP FOCUS RING*/
 .basemap:focus-within {
   z-index: 1;
 } 
