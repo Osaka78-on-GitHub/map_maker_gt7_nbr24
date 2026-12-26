@@ -1,9 +1,9 @@
-<!--version:20261226_1-->
+<!--version:20261227_1-->
 <!--codename:perfectoverlay-->
-<!--changelog:-->
+<!--changelog:add relevant links-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/new/main/wso/notes/STATE_TABLES/OPEN%20LAYERS%20OVERLAY.md-->
+<!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
-<!--relevant:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
 # STATE TABLE
 ## OPEN LAYERS OVERLAY
 This document is a simple, canonical state to state table for 
@@ -37,7 +37,7 @@ It touches Overlays, Menus, Basemaps.
 
 STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
 
-MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
+STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/
 
 ## OSAKA says
 
