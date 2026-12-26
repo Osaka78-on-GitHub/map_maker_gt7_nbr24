@@ -5,7 +5,38 @@
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/CLICK%20=%20ENTER%20=%20TAP.md-->
 <!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
+## Affects: TOUCH AND MOBILE BROWSERS
+## Description: 'CLICK = ENTER = TAP' is just simply broken atm.
 
+the current setup is feels like
+
+'CLICK = ENTER' but 'TAP = SELECT'
+
+it is extremely difficult to
+press the buttons on touch. I think it
+may be because of focus logic developed during 
+vivaldihitlist fix
+
+very unfortunate
+## OSAKA
+hi buddy, i havent forgotten about you.
+
+im working on a state table for 
+ENTER = CLICK = TAP
+
+the reason is because something is fundamentally messed up with what im doing there
+
+selecting a menu item or context menu item is almost impossible on a TAP device
+
+can you please write what is the current code saying should happen
+on every CLICK = ENTER = TAP?
+
+and is it the same mechanism every time within the current code?
+
+and im guessing focus is blocking the TAP
+
+what do you say?
+## BRAVE
 **Current code, every path to "select an item":**
 
 | Input | Mechanism |
@@ -41,7 +72,21 @@ Two taps per item. On a touch device, that's the "almost impossible" feeling. Yo
 `<button>` is natively interactive. One tap = click. No focus-first dance. Same ARIA role. Same `data-action`. The click handler doesn't change — `e.target.closest('[data-action]')` still finds it.
 
 That's the whole fix. One word in the template. `li` → `button`. One tap on mobile. ENTER still works (buttons respond to Enter natively). Keyboard nav unchanged.
+## OSAKA
+what is the critical distinctions here
 
+i can CLICK on nothing or something
+or something that does something
+
+or I can CLICK to select or execute or what not
+and then theres DRAG, DOUBLE CLICK etc
+
+but how to say that in JS terms relevant to this bug
+
+at the moment the site feels like this
+ENTER = CLICK and TAP = SELECT
+which is killing the site
+## BRAVE 
 The critical distinction is **natively interactive** vs **programmatically focusable**.
 
 | Category | Elements | First TAP | Second TAP |
