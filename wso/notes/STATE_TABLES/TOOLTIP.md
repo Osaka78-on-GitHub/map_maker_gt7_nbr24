@@ -1,8 +1,8 @@
-<!--version:20261226_1-->
+<!--version:20261227_1-->
 <!--codename:perfecttooltip-->
 <!--changelog:drafted document-->
-<!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/edit/main/wso/notes/STATE_TABLES/TOOLTIP.md-->
-<!--relevant:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
+<!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/TOOLTIP.md-->
+<!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
 # STATE TABLE
 ## MAIN MENU BUTTON
@@ -35,7 +35,7 @@ It touches Tooltips, Main Menu Bar/Button/List, Context Menu, Info and more.
 
 ## FOOTNOTES
 ### RELEVANT
-MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
+STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/
 
 STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
 
