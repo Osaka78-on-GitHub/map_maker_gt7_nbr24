@@ -17,13 +17,30 @@ It touches everything where the user makes a selection.
 This is because syncronization of funtionality for 
 standard desktop and mobile browsers is only achievable when:
 
-'CLICK === ENTER === TAP'.
+| From the user's perspective   |
+| ----------------------------- |
+| `CLICK` === `ENTER` === `TAP` |
 
 Any variation from this ethos will probably result in fatal bugs, such as:
 
 'CLICK = ENTER' but 'TAP = SELECT'
 
 Bugs of this nature are catastrophic to this endeavour.
+
+## CRITICAL DISTINCTION
+The critical distinction is **natively interactive** vs **programmatically focusable**.
+| Natively Interactive (NI)                     |
+| --------------------------------------------- |
+| `<button>`, `<a href>`, `<input>`, `<select>` |
+
+| Programmatically Focusable (PF)               |
+| --------------------------------------------- |
+| anything with `tabindex="0"`                  |
+
+| Distinction | First TAP     | Second TAP    |
+| ----------- | ------------- | ------------- |
+| NI          | `click` fires | N/A           |
+| PF          | `focus` fires | `click` fires |
 
 # TEMPLATE
 
@@ -68,6 +85,8 @@ Bugs of this nature are catastrophic to this endeavour.
 | list       | ARROWUP      | prev item               |
 | list       | HOME         | first item              |
 | list       | END          | last item               |
+
+
 
 ## FOOTNOTES
 ### RELEVANT
