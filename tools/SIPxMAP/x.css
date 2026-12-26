@@ -29,15 +29,19 @@ body {
   overflow-y: auto;
   z-index: 1;
 }
-/*ENABLE ANY BASEMAP CLIP ON FOCUS*/
+/*BASEMAP FOCUS RING*/
+/*order matters to render, always on top scenario in play*/
+/*A BASEMAP CLIP ON FOCUS*/
 .basemap .ol-viewport:focus canvas {
   clip-path: inset(8px);
 }
-/*ENABLE ANY BASEMAP FOCUS RING*/
+/*A*/
+/*B BASEMAP FOCUS RING*/
 .basemap:focus-within {
   z-index: 1;
-} 
-*/
+}
+/*B*/
+/*BASEMAP FOCUS RING*/
 
 
 
