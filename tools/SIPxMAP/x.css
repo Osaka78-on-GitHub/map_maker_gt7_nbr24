@@ -29,39 +29,11 @@ body {
   overflow-y: auto;
   z-index: 1;
 }
-/*A trying to get focus ring
-#mapOSM    .ol-viewport::before,
-#mapAerial .ol-viewport::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/*ENABLE ANY BASEMAP TO RECIEVE FOCUS RING*/
+.basemap:focus-within {
   z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-}
-#mapOSM    .ol-viewport:focus::before,
-#mapAerial .ol-viewport:focus::before {
-  opacity: 1;
-  outline: calc(5/8*1em) solid var(--color_min);
-  outline-offset: calc(-5/8*1em);
-}
-A trying to get focus ring*/
-/*B trying to get focus ring/
-#mapAerial .ol-viewport {
-  clip-path: fill-box inset(4px);
-}   
-/*B trying to get focus ring*/
-/*C trying to get focus ring/
-#mapAerial {
-  clip-path: fill-box inset(4px);
-}   
-/*C*/
-/*D trying to get focus ring*/
-#mapAerial {
-  clip-path: inset(3px);
-}   
-/*D*/
-
+} 
+*/
 
 
 
