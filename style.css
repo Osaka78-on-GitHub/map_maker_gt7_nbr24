@@ -1,7 +1,7 @@
 /* styles.css
-version:20261226_1
+version:20261226_2
 codename:hitlist
-changelog:style tooltips
+changelog:style tooltips consolidate to one section
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -77,12 +77,6 @@ log {
 .overlay {
   overflow: hidden;
 }
-/*A test move to role=tooltip*/
-.tooltip {
-  position: absolute;
-  visibility: hidden;
-}
-/*A*/
 [role="menu"] {
   background: var(--color_min);
   margin: 0;
@@ -107,8 +101,11 @@ log {
   color:inherit;
   margin: 0;
   padding: 0;
-  max-width: 13ch;
+  width: max-content;
+  max-width: 55ch;
   overflow-wrap: break-word;
+  position: absolute;
+  visibility: hidden;
 }
 #main-menu-bar {
   position: fixed;
