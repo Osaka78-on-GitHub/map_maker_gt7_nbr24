@@ -10,6 +10,6 @@ the current setup is feels like
 it is extremely difficult to
 press the buttons on touch. I think it
 may be because of focus logic developed during 
-vivaldihitlist fix 
+vivaldihitlist fix
 
 very unfortunate
