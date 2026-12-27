@@ -26,6 +26,7 @@ It touches Overlays, Menus, Basemaps.
 | ---------- | ------------ | ----------- |
 | ds         | func         | focus       |
 | focus      | TAB          | show > pass |
+| focus      | ESCAPE       | show > pass |
 | focus      | COPY         | focus       |
 | focus/show | CLICK OL     | focus       |
 | show       | TAB          | focus       |
