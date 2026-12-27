@@ -1,6 +1,6 @@
-// version:20261227_6
+// version:20261227_7
 // codename:hitlistvivaldifix
-// changelog:reverting function buildItems to original list items method, before further testing on bugnum 1 perfectselection aka 'CLICK = ENTER' but 'TAP = SELECT'
+// changelog:testing lipolite bugfix, see "bug:http..."
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -421,8 +421,15 @@ function mainmenu() {
     ds();
     startAutohide();
   }
-
-  list.addEventListener('click', (e) => {
+// list Event Listener
+// www
+// testing for bugfix lipolite
+// AA x original code
+  // AA list.addEventListener('click', (e) => {
+// BB x lipolite v1
+  list.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+// www
     const li = e.target.closest('[data-action]');
     if (!li) return;
     const fn = li.dataset.action;
