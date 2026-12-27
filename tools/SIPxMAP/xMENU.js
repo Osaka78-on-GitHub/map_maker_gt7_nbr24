@@ -1,6 +1,6 @@
-// version:20261227_8
+// version:20261227_9
 // codename:hitlistvivaldifix
-// changelog:testing lipolite bugfix, see "bug:http..."
+// changelog:semi bloody stable, ready to figure out next
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -421,8 +421,10 @@ function mainmenu() {
     startAutohide();
   }
 // list Event Listener
-// www
-// testing for bugfix lipolite
+
+  list.addEventListener('click', (e) => {
+    clickList(e);
+  });
 
   function clickList(e) {
     const li = e.target.closest('[data-action]');
@@ -431,15 +433,9 @@ function mainmenu() {
     dispatch(fn, {});
     close();
   }
-// AA click 
-  list.addEventListener('click', (e) => {clickList(e);});
 
-// BB x lipolite v2
-  list.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'touch') return;
-    clickList(e);
-  });
-// www
+
+
   
 
   btn.addEventListener('click', (e) => {
