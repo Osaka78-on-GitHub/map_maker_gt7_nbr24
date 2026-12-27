@@ -18,8 +18,9 @@ may be because of focus logic developed during
 vivaldihitlist fix
 
 very unfortunate
-## POTENTIAL FIXES
+## POTENTIAL FIX 1
 ### convert list items to buttons
+codename:buttmenu
 Suggested by: ASK BRAVE
 
 **The fix** is to make the items natively interactive. One option:
@@ -32,6 +33,45 @@ Suggested by: ASK BRAVE
 ```
 
 `<button>` is natively interactive. One tap = click. No focus-first dance. Same ARIA role. Same `data-action`. The click handler doesn't change — `e.target.closest('[data-action]')` still finds it
+
+## POTENTIAL FIX 2
+### Handshake with mouse or touch
+codename:lipolite
+Yeah, here's an alternative that keeps the `<li>` entirely.
+
+**Bind the action to `pointerdown` for touch, keep `click` for mouse/keyboard.**
+
+```js
+list.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch') return;
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  e.preventDefault();
+  const fn = el.dataset.action;
+  dispatch(fn, {});
+  close();
+});
+```
+
+**Why this works:**
+
+- `pointerdown` fires on first physical contact with the screen, regardless of whether the element is NI or PF. No focus-first dance.
+- `e.preventDefault()` on `pointerdown` suppresses the compatibility mouse events (mousedown, mouseup) that would otherwise trigger the browser's "first tap = focus" behavior.
+- `e.pointerType !== 'touch'` guard means mouse and keyboard paths are completely untouched — the existing `click` handler and KEYNAV LUT keep working exactly as they do now.
+
+**Tradeoff:** `pointerdown` fires before the finger lifts. If a user touches a menu item and then drags away, it still triggers. For a menu that's probably fine — you don't want to scroll from a menu item anyway.
+
+**What this means for the state table:**
+
+| Input | Mechanism |
+|-------|-----------|
+| CLICK (mouse) | `click` handler → `dispatch()` → `close()` |
+| ENTER (keyboard) | `document.activeElement.click()` → same |
+| TAP (touch) | `pointerdown` handler → `dispatch()` → `close()` |
+
+All three still converge on `dispatch()`. The state table holds. The `<li>` stays. No DOM changes, no CSS changes, no nesting bugs.
+
+I'm not 100% certain this will behave identically across all mobile browsers (WebKit vs Blink have subtle differences in what `preventDefault()` on `pointerdown` suppresses). Worth a quick test on your target device.
 
 
 ## BUG HUNTING NOTES
