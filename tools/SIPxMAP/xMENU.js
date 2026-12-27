@@ -1,4 +1,4 @@
-// version:20261227_7
+// version:20261227_8
 // codename:hitlistvivaldifix
 // changelog:testing lipolite bugfix, see "bug:http..."
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
@@ -175,7 +175,6 @@ function buildItems(ctx) {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
       return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
-//www
     })
     .join('');
 }
@@ -424,18 +423,24 @@ function mainmenu() {
 // list Event Listener
 // www
 // testing for bugfix lipolite
-// AA x original code
-  // AA list.addEventListener('click', (e) => {
-// BB x lipolite v1
-  list.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'touch') return;
-// www
+
+  function clickList(e) {
     const li = e.target.closest('[data-action]');
     if (!li) return;
     const fn = li.dataset.action;
     dispatch(fn, {});
     close();
+  }
+// AA click 
+  list.addEventListener('click', (e) => {clickList();});
+
+// BB x lipolite v2
+  list.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    clickList();
   });
+// www
+  
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
