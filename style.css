@@ -1,7 +1,7 @@
 /* styles.css
-version:20261226_2
+version:20261226_3
 codename:hitlist
-changelog:tooltips position changed from absolute to fixed
+changelog:tooltips pointer-events to none
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/styles.css
 live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 */
@@ -106,6 +106,7 @@ log {
   overflow-wrap: break-word;
   position: fixed;
   visibility: hidden;
+  pointer-events: none;
 }
 #main-menu-bar {
   position: fixed;
