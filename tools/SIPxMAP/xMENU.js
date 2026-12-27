@@ -1,13 +1,10 @@
-// version:20261226_3
+// version:20261226_4
 // codename:hitlistvivaldifix
-// changelog:style to tooltips, consolidate TOOLTIPS code
+// changelog:testing bugfix codename buttlist on func buildItems, update refs
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
-// ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
-// ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
-// ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
-// ref:TABINDEX.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/TABINDEX.md
-// ref:OPEN LAYERS OVERLAY.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/new/main/wso/notes/STATE_TABLES/OPEN%20LAYERS%20OVERLAY.md
+// bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
+// ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/tree/main/wso/notes/STATE_TABLES
 // footnotes below
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -173,11 +170,16 @@ function buildItems(ctx) {
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
-      return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
+      return `<li<button
+        role="menuitem"
+        tabindex="0"
+        data-action="${fn}"${describedBy}
+                    >${getLabel(fn)}
+      </button></li>`; //www
     })
     .join('');
 }
-//xxx
+
 // TOOLTIPS
 function buildTips(ctx) {
   return getItemsFor(ctx)
@@ -243,9 +245,8 @@ function initTips(container) {
     if (li) hide();
   });
 }
-// END TOOLTIPS   
 // END TOOLTIPS
-//xxx
+
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
@@ -258,7 +259,7 @@ function dispatch(fn, pool) {
 let items, cur, next;
 const HOTKEY_LUT = {
   "m": showBar,
-  "o": toggleOSM,
+  "o": toggleOSM, //wip
 };
 const KEYNAV_LUT = {
   btn: {
@@ -272,8 +273,8 @@ const KEYNAV_LUT = {
     "Enter":     () => { cur === -1 ? (ds(), btn.focus()) : document.activeElement.click(); },
     "ArrowDown": () => { cur === -1 ? items[0].focus() : next(1); },
     "ArrowUp":   () => { cur === -1 ? items[items.length - 1].focus() : next(-1); },
-    //"ArrowRight": "", //www dont remove
-    //"ArrowLeft" : "", //www dont remove
+    //"ArrowRight": "", //wip
+    //"ArrowLeft" : "", //wip
     "Home":      () => items[0].focus(),
     "End":       () => items[items.length - 1].focus(),
   },
@@ -314,7 +315,6 @@ function KEYNAV(e) {
   e.preventDefault();
   action();
 }
-// KEYNAV END
 // KEYNAV LISTENER
 document.addEventListener('keydown', KEYNAV);
 // KEYBOARD NAVIGATION END
@@ -448,7 +448,7 @@ function mainmenu() {
 // MAIN MENU END
 
 function contextmenu(map) {
-//xxx
+
   // Overlay for OPEN LAYERS
 
   const overlay = new ol.Overlay({ element: document.createElement('div') }); 
@@ -459,7 +459,7 @@ function contextmenu(map) {
     'beforeinput', e => e.preventDefault()
   );
 
-//xxx
+
   const idx = allOverlays.length;
   allOverlays.push(overlay);
   allPendingCoords.push(null);
@@ -557,6 +557,7 @@ export const menus = { mainmenu, contextmenu };
 CANON  other code must conform
 ??     im not sure
 //xxx  code block edges
+//wip  work in progress
 //www  what im working on right now
 //!!!  warning
 */
