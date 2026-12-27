@@ -1,6 +1,6 @@
-// version:20261227_2
+// version:20261227_3
 // codename:hitlistvivaldifix
-// changelog:testing bugfix codename buttlist on func buildItems
+// changelog:testing bugfix codename buttlist on func buildItems, testing if splitline on buttlist is messing with the code
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -174,12 +174,7 @@ function buildItems(ctx) {
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
-      return `<li<button
-        role="menuitem"
-        tabindex="0"
-        data-action="${fn}"${describedBy}
-                    >${getLabel(fn)}
-      </button></li>`; //www
+      return `<li<button role="menuitem" tabindex="0" data-action="${fn}"${describedBy} >${getLabel(fn)}</button></li>`; //www
     })
     .join('');
 }
