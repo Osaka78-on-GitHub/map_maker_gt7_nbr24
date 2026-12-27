@@ -34,7 +34,7 @@ Suggested by: ASK BRAVE
 
 `<button>` is natively interactive. One tap = click. No focus-first dance. Same ARIA role. Same `data-action`. The click handler doesn't change — `e.target.closest('[data-action]')` still finds it
 
-#### TESTED
+#### TESTED but failed
 ```js
 function buildItems(ctx) {
   return getItemsFor(ctx)
