@@ -21,6 +21,7 @@ very unfortunate
 ## POTENTIAL FIX 1
 ### convert list items to buttons
 codename:buttmenu
+
 Suggested by: ASK BRAVE
 
 **The fix** is to make the items natively interactive. One option:
@@ -56,6 +57,7 @@ function buildItems(ctx) {
 ## POTENTIAL FIX 2
 ### Handshake with mouse or touch
 codename:lipolite
+
 Yeah, here's an alternative that keeps the `<li>` entirely.
 
 **Bind the action to `pointerdown` for touch, keep `click` for mouse/keyboard.**
