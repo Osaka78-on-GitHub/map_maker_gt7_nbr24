@@ -1,4 +1,4 @@
-// version:20261227_10
+// version:20261227_11
 // codename:hitlistvivaldifix
 // changelog:conform tooltips section more to tooltips state table, add controllable delay and fibonacci px distance for tooltip show
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
@@ -207,7 +207,7 @@ function initTips(container) {
     if (!tip) return;
     let x, y;
     if (mx !== undefined) {
-      x = mx; y = my + 21; // 21 px below cursor
+      x = mx; y = my + 5; // 5 px below cursor
     } else {
       const r = li.getBoundingClientRect();
       const cr = container.getBoundingClientRect();
