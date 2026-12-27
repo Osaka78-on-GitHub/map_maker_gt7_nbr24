@@ -40,6 +40,17 @@ STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso
 
 STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/
 
+## CODE STATUS 20261227 WIP OVERLAY
+| State table row               | Status                             |
+| ----------------------------- | ---------------------------------- |
+| ds → func → **focus**         | ✗ — no `.focus()` after populating |
+| focus → TAB → show > pass     | ✗ — no COPY button                 |
+| focus → ESCAPE → show > pass  | ✗ — no ESCAPE handler              |
+| focus → COPY → focus          | ✗ — no COPY button                 |
+| focus/show → CLICK OL → focus | ✓                                  |
+| show → TAB → focus            | ✗ — no handling                    |
+| show → CLICK NOT OL → func    | ✓                                  |
+
 ## OSAKA says
 
 One thing that would be useful to know:
