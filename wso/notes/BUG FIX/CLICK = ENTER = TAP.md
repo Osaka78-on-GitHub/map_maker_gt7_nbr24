@@ -34,6 +34,25 @@ Suggested by: ASK BRAVE
 
 `<button>` is natively interactive. One tap = click. No focus-first dance. Same ARIA role. Same `data-action`. The click handler doesn't change — `e.target.closest('[data-action]')` still finds it
 
+#### TESTED
+```js
+function buildItems(ctx) {
+  return getItemsFor(ctx)
+    .map(fn => {
+      const t = nodeIndex[fn].tags;
+      const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
+//www testing variations on this return for bug buttmenu
+      //AA x original code 
+      // AA return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
+      // BB x button
+      // BB return `<button role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</button>`;
+      // CC x tabindex redundant on button maybe
+      return `<button role="menuitem" data-action="${fn}"${describedBy}>${getLabel(fn)}</button>`;
+//www
+    })
+    .join('');
+}
+```
 ## POTENTIAL FIX 2
 ### Handshake with mouse or touch
 codename:lipolite
