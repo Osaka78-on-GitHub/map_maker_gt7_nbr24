@@ -1,10 +1,14 @@
-// version:20261226_4
+// version:20261227_2
 // codename:hitlistvivaldifix
-// changelog:testing bugfix codename buttlist on func buildItems, update refs
+// changelog:testing bugfix codename buttlist on func buildItems
+// bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
-// bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
-// ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/tree/main/wso/notes/STATE_TABLES
+// ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
+// ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
+// ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
+// ref:TABINDEX.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/TABINDEX.md
+// ref:OPEN LAYERS OVERLAY.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/new/main/wso/notes/STATE_TABLES/OPEN%20LAYERS%20OVERLAY.md
 // footnotes below
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -302,6 +306,9 @@ function KEYNAV(e) {
   }
   // resolve
   items = [...(activeMenu || list).querySelectorAll('[role="menuitem"]')];
+  // www AA bugfixing safe to delete
+  console.log(items.map(el => el.textContent), document.activeElement.tagName);
+  // www AA bugfixing safe to delete
   cur   = items.indexOf(document.activeElement);
   next  = (d) => items[(cur + d + items.length) % items.length].focus();
 
