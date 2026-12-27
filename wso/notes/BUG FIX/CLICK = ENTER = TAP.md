@@ -94,6 +94,30 @@ All three still converge on `dispatch()`. The state table holds. The `<li>` stay
 
 I'm not 100% certain this will behave identically across all mobile browsers (WebKit vs Blink have subtle differences in what `preventDefault()` on `pointerdown` suppresses). Worth a quick test on your target device.
 
+### tested but failed
+```js
+// list Event Listener
+// www
+// testing for bugfix lipolite
+
+  function clickList(e) {
+    const li = e.target.closest('[data-action]');
+    if (!li) return;
+    const fn = li.dataset.action;
+    dispatch(fn, {});
+    close();
+  }
+// AA click 
+  list.addEventListener('click', (e) => {clickList();});
+
+// BB x lipolite v2
+  list.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    clickList();
+  });
+// www
+```
+
 ## Potential fix 3
 codename:amiexecuting
 ### OSAKA
