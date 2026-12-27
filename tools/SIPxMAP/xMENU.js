@@ -1,6 +1,6 @@
 // version:20261227_9
 // codename:hitlistvivaldifix
-// changelog:semi bloody stable, ready to figure out next
+// changelog:conform tooltips section more to tooltips state table
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -178,7 +178,8 @@ function buildItems(ctx) {
     })
     .join('');
 }
-
+//xxx
+//xxx
 // TOOLTIPS
 function buildTips(ctx) {
   return getItemsFor(ctx)
@@ -193,6 +194,7 @@ function buildTips(ctx) {
 
 function initTips(container) {
   let activeTip = null;
+  let ttTimer = null;
 
   function show(li, mx, my) {
     if (activeTip) {
@@ -221,6 +223,7 @@ function initTips(container) {
   }
 
   function hide() {
+    clearTimeout(ttTimer);
     if (activeTip) {
       activeTip.style.visibility = 'hidden';
       activeTip = null;
@@ -229,7 +232,9 @@ function initTips(container) {
 
   container.addEventListener('mouseover', (e) => {
     const li = e.target.closest('[role="menuitem"]');
-    if (li) show(li, e.clientX, e.clientY);
+    if (!li) return;
+    clearTimeout(ttTimer);
+    ttTimer = setTimeout(() => show(li, e.clientX, e.clientY), 400);
   });
   container.addEventListener('mouseout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
@@ -237,7 +242,9 @@ function initTips(container) {
   });
   container.addEventListener('focusin', (e) => {
     const li = e.target.closest('[role="menuitem"]');
-    if (li) show(li);
+    if (!li) return;
+    clearTimeout(ttTimer);
+    ttTimer = setTimeout(() => show(li), 400);
   });
   container.addEventListener('focusout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
@@ -245,7 +252,8 @@ function initTips(container) {
   });
 }
 // END TOOLTIPS
-
+//xxx   
+//xxx
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
