@@ -29,9 +29,9 @@ Bugs of this nature are catastrophic to this endeavour.
 
 ## CRITICAL DISTINCTION
 The critical distinction is **natively interactive** vs **programmatically focusable**.
-| Natively Interactive (NI)                     |
-| --------------------------------------------- |
-| `<button>`, `<a href>`, `<input>`, `<select>` |
+| Natively Interactive (NI) (definition below) |
+| -------------------------------------------- |
+| `<button>`, `<a href>`, `<input>`, etc       |
 
 | Programmatically Focusable (PF)               |
 | --------------------------------------------- |
@@ -95,3 +95,50 @@ STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/
 MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
 
 STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
+
+## DEFINITION: Natively Interactive (NI)
+
+| Element           | Default on 1st JS `click`   |
+| ----------------- | --------------------------- |
+| `<button>`        | click                       |
+| `<a href>`        | click (navigate)            |
+| `<input>`*        | click                       |
+| `<select>`        | click (open dropdown)       |
+| `<textarea>`      | click                       |
+| `<summary>`*      | click (toggle)              |
+| `contenteditable` | click (place cursor)        |
+| `<label>`         | click (activates a control) |
+
+- NI is default tabindex 0 (except <label> — interactive but not focusable)
+- * `<input>`   (except `type="hidden"`)
+- * `<summary>` (first child of `<details>`)
+
+## SOLUTION
+Anything you want to be single TAP to execute MUST be
+one of the Natively Interactive elements.
+
+## PITFALLS
+┌─────────────────────────────────┐
+│  Programmatically focusable     │
+│  ┌───────────────────────────┐  │
+│  │ Natively interactive      |  |
+|  | button, a, input, select, │  │
+│  │ textarea, summary, label, │  │
+│  │ contenteditable           │  │
+│  └───────────────────────────┘  │
+│  <li tabindex="0"> lives here.  │
+│  Focusable. Not interactive.    │
+└─────────────────────────────────┘
+
+## SPECIFICATIONS
+WHATWG HTML — User Interaction https://html.spec.whatwg.org/multipage/interaction.html
+
+WHATWG Blog — Focusing on focus https://blog.whatwg.org/focusing-on-focus
+
+MDN — tabindex global attribute https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex
+
+web.dev — Focus https://web.dev/learn/html/focus
+
+MDN — HTMLElement.tabIndex property https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/tabIndex
+
+
