@@ -5,8 +5,8 @@
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/CLICK%20=%20ENTER%20=%20TAP.md-->
 <!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
-## Affects: TOUCH AND MOBILE BROWSERS
 ## Description: 'CLICK = ENTER = TAP' is just simply broken atm.
+## Affects: TOUCH AND MOBILE BROWSERS
 
 the current setup is feels like
 
@@ -92,8 +92,138 @@ All three still converge on `dispatch()`. The state table holds. The `<li>` stay
 
 I'm not 100% certain this will behave identically across all mobile browsers (WebKit vs Blink have subtle differences in what `preventDefault()` on `pointerdown` suppresses). Worth a quick test on your target device.
 
+## Potential fix 3
+codename:amiexecuting
+### OSAKA
+ive got a feeling it was clean
+
+but something is happening
+
+on mobile
+
+like this
+
+first tap to focus
+
+long tap to select
+
+once selected can click
+
+does that make sense from the code
+
+what should happen is some sort of focus handler
+
+which checks
+
+am i an execution point ?
+
+yes execute
+
+no focus
+#### BRAVE
+Yes, your mental model is exactly right. That's the PF behavior:
+
+| Tap | What happens |
+|-----|-------------|
+| 1st | `focus` fires (browser's native PF behavior) |
+| 2nd | `click` fires (element is now focused, browser activates) |
+
+And your proposed fix is clean: **use `focusin` as the execution trigger for touch.** The browser already does the "first tap = focus" part for you. You just intercept that focus and say "this is an execution point, run it."
+
+The one thing you need to solve: **distinguish touch-focus from keyboard-focus.** Otherwise arrow keys would execute every item they pass through.
+
+The standard pattern (confirmed by the `what-input` library and the `keyboard-focus` pattern):
+
+```js
+let touchFocus = false;
+
+document.addEventListener('pointerdown', (e) => {
+  touchFocus = (e.pointerType === 'touch');
+}, { capture: true });
+
+list.addEventListener('focusin', (e) => {
+  if (!touchFocus) return; // keyboard or mouse — let it just focus
+  touchFocus = false;
+  const li = e.target.closest('[data-action]');
+  if (!li) return;
+  const fn = li.dataset.action;
+  dispatch(fn, {});
+  close();
+});
+```
+
+**Event chain per input:**
+
+| Input | Sequence |
+|-------|----------|
+| TAP | `pointerdown` (sets flag) → `focusin` (sees flag, executes) |
+| ArrowDown | `focusin` (no flag, just focuses) → KEYNAV handles |
+| ENTER | `document.activeElement.click()` → `click` handler |
+| Mouse CLICK | `pointerdown` (flag = false) → `click` handler |
+
+**Why this is better than the pointerdown-dispatch approach:**
+
+- No `preventDefault()` needed — you're not fighting the browser
+- No double-fire risk — `focusin` fires once per focus change
+- No `justDispatched` flag or timing hacks
+- The existing `click` handler stays untouched for mouse + Enter
+- Keyboard nav is completely unaffected
+
+**State table update:**
+
+| State | Input | State |
+|-------|-------|-------|
+| show | TAP (→ focus) | execute |
+| focus | CLICK | execute |
+| focus | ENTER | execute |
+
+`CLICK = ENTER = TAP` still holds. TAP just arrives via `focusin` instead of `click` because the browser's PF pipeline routes it there first.
+
+This keeps `<li tabindex="0">` as-is. No DOM changes, no CSS changes, no button nesting.
+
 
 ## BUG HUNTING NOTES
+## OSAKA
+can you find me an example in js specification or some docs
+
+how to do this
+
+im getting absolutely sick of these guessing games
+
+## BRAVE
+Here are the exact spec/doc statements that answer your question:
+
+## MDN — `click` event
+
+> "Any user interaction that is equivalent to a click, such as pressing the Space key or Enter key while the element is focused. **Note that this only applies to elements with a default key event handler, and therefore, excludes other elements that have been made focusable by setting the tabindex attribute.**"
+
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
+
+## MDN — ARIA `button` role
+
+> "For native HTML `<button>` elements, the button's onclick event fires for mouse clicks and when the user presses Space or Enter while the button has focus. **But if another tag is used to create a button, the onclick event only fires when clicked by the mouse cursor, even if role='button' is used.** Because of this, separate key event handlers must be added to the element so that the button can be triggered when the Space or Enter key is pressed."
+
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role
+
+## W3C Pointer Events spec
+
+> "Calling `preventDefault` during a pointer event **MUST NOT** have an effect on whether `click`, `auxclick`, or `contextmenu` are fired or not."
+
+Source: https://www.w3.org/TR/pointerevents3/
+
+---
+
+**What this means for your situation:**
+
+The spec is unambiguous. A `<li tabindex="0">` has **no activation behavior**. It's focusable, but the browser has no native "activate on tap" logic for it. The `click` event fires after the browser's internal focus-then-click sequence, which on touch is two physical taps.
+
+The documented solution for "I want a non-button element to behave like a button" is: use a `<button>`. The MDN ARIA doc says it plainly — if you don't use `<button>`, you must write your own keydown handlers, and the touch behavior is left to you to solve.
+
+There is no spec-blessed way to make `<li tabindex="0">` single-tap-execute. The pointerdown hack is a workaround, not a spec pattern. The `<button>` is the spec pattern.
+
+So the question isn't "how do I make the li work" — it's "why did the button nesting happen, and can we get it working cleanly?" That's the actual bug to solve.
+
+
 ## OSAKA
 hi buddy, i havent forgotten about you.
 
