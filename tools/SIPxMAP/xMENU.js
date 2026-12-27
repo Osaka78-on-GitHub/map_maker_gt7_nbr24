@@ -1,6 +1,6 @@
-// version:20261227_3
+// version:20261227_4
 // codename:hitlistvivaldifix
-// changelog:testing bugfix codename buttlist on func buildItems, testing if splitline on buttlist is messing with the code
+// changelog:testing bugfix codename buttlist on func buildItems, testing if removing li does anything
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -174,7 +174,7 @@ function buildItems(ctx) {
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
-      return `<li<button role="menuitem" tabindex="0" data-action="${fn}"${describedBy} >${getLabel(fn)}</button></li>`; //www
+      return `<button role="menuitem" tabindex="0" data-action="${fn}"${describedBy} >${getLabel(fn)}</button>`; //www
     })
     .join('');
 }
@@ -301,9 +301,6 @@ function KEYNAV(e) {
   }
   // resolve
   items = [...(activeMenu || list).querySelectorAll('[role="menuitem"]')];
-  // www AA bugfixing safe to delete
-  console.log(items.map(el => el.textContent), document.activeElement.tagName);
-  // www AA bugfixing safe to delete
   cur   = items.indexOf(document.activeElement);
   next  = (d) => items[(cur + d + items.length) % items.length].focus();
 
