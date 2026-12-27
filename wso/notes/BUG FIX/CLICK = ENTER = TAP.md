@@ -5,6 +5,8 @@
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/CLICK%20=%20ENTER%20=%20TAP.md-->
 <!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
+## bugnum:1
+## codename:perfectselection
 ## Affects: TOUCH AND MOBILE BROWSERS
 ## Description: 'CLICK = ENTER = TAP' is just simply broken atm.
 
@@ -20,6 +22,7 @@ vivaldihitlist fix
 very unfortunate
 ## POTENTIAL FIXES
 ### convert list items to buttons
+codename:buttlist
 Suggested by: ASK BRAVE
 
 **The fix** is to make the items natively interactive. One option:
