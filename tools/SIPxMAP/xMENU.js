@@ -1,14 +1,10 @@
-// version:20261227_12
+// version:20261227_13
 // codename:hitlistvivaldifix
-// changelog:ASK BRAVE renamed funcnames and constnames from old new list
+// changelog:typos, const ds_cxdiv and cxlist, and wired to get_ds, set_ds
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
-// ref:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
-// ref:Main Menu Button.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md
-// ref:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md
-// ref:TABINDEX.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/TABINDEX.md
-// ref:OPEN LAYERS OVERLAY.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/new/main/wso/notes/STATE_TABLES/OPEN%20LAYERS%20OVERLAY.md
+// ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // MAIN MENU START
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -22,6 +18,25 @@ let autohide_mxmenu;
 const autohide_ms = 34000
 const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
+const ds_cxdiv = {
+  prop: {
+    "inert": true,
+  },
+  style: {
+    "display": "none",
+  },
+};
+const ds_cxlist = {
+  aria: {
+    "aria-orientation": "vertical",
+  },
+  attr: {
+    "role": "menu",
+  },
+  prop: {
+    "tabIndex": 0,
+  },
+};
 const ds_mxbar = {
   attr: {
     "id": "main-menu-bar",
@@ -33,7 +48,7 @@ const ds_mxbar = {
     "display": "flex",
   },
 };
-const ds_mxbtn = { // <-CANON
+const ds_mxbtn = {
   aria: {
     "aria-controls":     "main-menu-list",
     "aria-expanded":     "false",
@@ -82,10 +97,11 @@ function set_ds(el, ds) {
   if (ds.prop)  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
   if (ds.style) Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
 }   
-function get_ds() {//reads default states
+function get_ds() {
   set_ds(document.getElementById("main-menu-button"), ds_mxbtn);
   set_ds(document.getElementById("main-menu-list"), ds_mxlist);
   set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
+  set_ds(cxdiv, ds_cxdiv);
   activeMenu = null;
 }
 
@@ -93,8 +109,6 @@ function hide_menus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
   get_ds();
-  cxdiv.style.display = 'none';
-  cxdiv.inert = true;
 }   
 
 
@@ -158,19 +172,19 @@ const relations = [
     tags: { type: "menu", mainmenu: true } },
 ];
 // NODES/RELATIONS END
-// const actions is 1 to 1 with NODES funcname
+// xpool is 1:1 with nodes funcname
 const xpool = { toggleOSM, getAltitude, SIPxXXD };
 
-function getItems(ctx) {
-  const rel = relations.find(r => r.tags[ctx]);
+function getItems(cx) {
+  const rel = relations.find(r => r.tags[cx]);
   return rel ? rel.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
 }
 function getLabel(fn) {
   return nodeIndex[fn]?.tags?.label || fn;
 }
 
-function makeItems(ctx) {
-  return getItems(ctx)
+function makeItems(cx) {
+  return getItems(cx)
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="TT-${fn}"` : '';
@@ -181,8 +195,8 @@ function makeItems(ctx) {
 //xxx
 //xxx
 // TOOLTIPS (TT)
-function makeTT(ctx) {
-  return getItems(ctx)
+function makeTT(cx) {
+  return getItems(cx)
     .map(fn => {
       const t = nodeIndex[fn].tags;
       return t.tooltip
@@ -207,7 +221,7 @@ function initTT(container) {
     if (!TT) return;
     let x, y;
     if (mx !== undefined) {
-      x = mx; y = my + 5; // 5 px below cursor
+      x = mx; y = my + 8; // tooltip 8 px below cursor
     } else {
       const r = li.getBoundingClientRect();
       const cr = container.getBoundingClientRect();
@@ -480,10 +494,10 @@ function cxmenu(map) {
   allOverlays.push(overlay);
   allPendingCoords.push(null);
 
-  const ctx = map.getTargetElement().id;
+  const cx = map.getTargetElement().id;
 
-function show_cxList(x, y) {
-  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(ctx)}</ul>${makeTT(ctx)}`;
+function show_cxlist(x, y) {
+  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(cx)}</ul>${makeTT(cx)}`;
 
   cxdiv.style.display = 'block';
   fit(cxdiv, x, y);
@@ -497,7 +511,7 @@ function show_cxList(x, y) {
     suppressNextClick = true;
     hide_menus();
     allPendingCoords[idx] = e.coordinate;
-    show_cxList(e.originalEvent.clientX, e.originalEvent.clientY);
+    show_cxlist(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
   map.on('contextmenu', on_cxmenu);
