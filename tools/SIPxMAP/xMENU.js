@@ -432,12 +432,12 @@ function mainmenu() {
     close();
   }
 // AA click 
-  list.addEventListener('click', (e) => {clickList();});
+  list.addEventListener('click', (e) => {clickList(e);});
 
 // BB x lipolite v2
   list.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch') return;
-    clickList();
+    clickList(e);
   });
 // www
   
