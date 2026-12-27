@@ -1,6 +1,6 @@
-// version:20261227_11
+// version:20261227_12
 // codename:hitlistvivaldifix
-// changelog:conform tooltips section more to tooltips state table, add controllable delay and fibonacci px distance for tooltip show
+// changelog:ASK BRAVE renamed funcnames and constnames from old new list
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -18,11 +18,11 @@ let allOverlays = [];
 let allPendingCoords = [];
 let activeMenu = null;
 let suppressNextClick = false;
-let mnMenuAutohide;
-const timeout = 34000
-const bar = document.getElementById('main-menu-bar');
-const btn = document.querySelector('#main-menu-button');
-const dsBar = {
+let autohide_mxmenu;
+const autohide_ms = 34000
+const mxbar = document.getElementById('main-menu-bar');
+const mxbtn = document.querySelector('#main-menu-button');
+const ds_mxbar = {
   attr: {
     "id": "main-menu-bar",
   },
@@ -33,7 +33,7 @@ const dsBar = {
     "display": "flex",
   },
 };
-const dsBtn = { // <-CANON
+const ds_mxbtn = { // <-CANON
   aria: {
     "aria-controls":     "main-menu-list",
     "aria-expanded":     "false",
@@ -51,7 +51,7 @@ const dsBtn = { // <-CANON
     "tabIndex": 0,
   },
 };
-const dsList = {
+const ds_mxlist = {
   aria: {
     "aria-orientation": "vertical",
     "aria-labelledby":  "main-menu-button",
@@ -68,7 +68,7 @@ const dsList = {
     "display": "none",
   },
 };
-const dsOverlay = {
+const ds_overlay = {
   attr: {
     "contenteditable": "plaintext-only",
   },
@@ -76,29 +76,29 @@ const dsOverlay = {
     "tabIndex": 0,
   },
 };
-function apply(el, ds) {
+function set_ds(el, ds) {
   if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
   if (ds.attr)  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
   if (ds.prop)  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
   if (ds.style) Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
 }   
-function ds() {//reads default states
-  apply(document.getElementById("main-menu-button"), dsBtn);
-  apply(document.getElementById("main-menu-list"), dsList);
-  apply(document.getElementById("main-menu-bar"), dsBar);
+function get_ds() {//reads default states
+  set_ds(document.getElementById("main-menu-button"), ds_mxbtn);
+  set_ds(document.getElementById("main-menu-list"), ds_mxlist);
+  set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
   activeMenu = null;
 }
 
-function closeAllMenus() {
+function hide_menus() {
   allOverlays.forEach(o => o.setPosition(undefined));
   allPendingCoords.fill(null);
-  ds();
-  cxMenu.style.display = 'none';
-  cxMenu.inert = true;
+  get_ds();
+  cxdiv.style.display = 'none';
+  cxdiv.inert = true;
 }   
 
 
-function fitViewport(el, x, y) {
+function fit(el, x, y) {
   el.style.left = x + 'px';
   el.style.top  = y + 'px';
   const r = el.getBoundingClientRect();
@@ -159,9 +159,9 @@ const relations = [
 ];
 // NODES/RELATIONS END
 // const actions is 1 to 1 with NODES funcname
-const actions = { toggleOSM, getAltitude, SIPxXXD };
+const xpool = { toggleOSM, getAltitude, SIPxXXD };
 
-function getItemsFor(ctx) {
+function getItems(ctx) {
   const rel = relations.find(r => r.tags[ctx]);
   return rel ? rel.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
 }
@@ -169,11 +169,11 @@ function getLabel(fn) {
   return nodeIndex[fn]?.tags?.label || fn;
 }
 
-function buildItems(ctx) {
-  return getItemsFor(ctx)
+function makeItems(ctx) {
+  return getItems(ctx)
     .map(fn => {
       const t = nodeIndex[fn].tags;
-      const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
+      const describedBy = t.tooltip ? ` aria-describedby="TT-${fn}"` : '';
       return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
     })
     .join('');
@@ -181,74 +181,74 @@ function buildItems(ctx) {
 //xxx
 //xxx
 // TOOLTIPS (TT)
-function buildTips(ctx) {
-  return getItemsFor(ctx)
+function makeTT(ctx) {
+  return getItems(ctx)
     .map(fn => {
       const t = nodeIndex[fn].tags;
       return t.tooltip
-        ? `<span id="tip-${fn}" role="tooltip" class="tooltip">${t.tooltip}</span>`
+        ? `<span id="TT-${fn}" role="tooltip" class="tooltip">${t.tooltip}</span>`
         : '';
     })
     .join('');
 }
 
-function initTips(container) {
-  let activeTip = null;
-  let ttTimer = null;
-  const DELAY = 1000;
-  function show(li, mx, my) {
-    if (activeTip) {
-      activeTip.style.visibility = 'hidden';
-      activeTip = null;
+function initTT(container) {
+  let activeTT = null;
+  let timeoutTT = null;
+  const TTms = 1000;
+  function showTT(li, mx, my) {
+    if (activeTT) {
+      activeTT.style.visibility = 'hidden';
+      activeTT = null;
     }
-    const tipId = li.getAttribute('aria-describedby');
-    if (!tipId) return;
-    const tip = container.querySelector('#' + tipId);
-    if (!tip) return;
+    const TTdesc = li.getAttribute('aria-describedby');
+    if (!TTdesc) return;
+    const TT = container.querySelector('#' + TTdesc);
+    if (!TT) return;
     let x, y;
     if (mx !== undefined) {
       x = mx; y = my + 5; // 5 px below cursor
     } else {
       const r = li.getBoundingClientRect();
       const cr = container.getBoundingClientRect();
-      const tw = tip.offsetWidth;
+      const tw = TT.offsetWidth;
       x = (cr.right + tw <= window.innerWidth)
         ? cr.right
         : cr.left - tw;
       y = r.top;
     }
-    fitViewport(tip, x, y);
-    tip.style.visibility = 'visible';
-    activeTip = tip;
+    fit(TT, x, y);
+    TT.style.visibility = 'visible';
+    activeTT = TT;
   }
 
-  function hide() {
-    clearTimeout(ttTimer);
-    if (activeTip) {
-      activeTip.style.visibility = 'hidden';
-      activeTip = null;
+  function hideTT() {
+    clearTimeout(timeoutTT);
+    if (activeTT) {
+      activeTT.style.visibility = 'hidden';
+      activeTT = null;
     }
   }
 
   container.addEventListener('mouseover', (e) => {
     const li = e.target.closest('[role="menuitem"]');
     if (!li) return;
-    clearTimeout(ttTimer);
-    ttTimer = setTimeout(() => show(li, e.clientX, e.clientY), DELAY);
+    clearTimeout(timeoutTT);
+    timeoutTT = setTimeout(() => showTT(li, e.clientX, e.clientY), TTms);
   });
   container.addEventListener('mouseout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
-    if (li && !li.contains(e.relatedTarget)) hide();
+    if (li && !li.contains(e.relatedTarget)) hideTT();
   });
   container.addEventListener('focusin', (e) => {
     const li = e.target.closest('[role="menuitem"]');
     if (!li) return;
-    clearTimeout(ttTimer);
-    ttTimer = setTimeout(() => show(li), DELAY);
+    clearTimeout(timeoutTT);
+    timeoutTT = setTimeout(() => showTT(li), TTms);
   });
   container.addEventListener('focusout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
-    if (li) hide();
+    if (li) hideTT();
   });
 }
 // END TOOLTIPS
@@ -258,26 +258,26 @@ function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
   const a = args ? args.split(",").map(k => pool[k.trim()]) : [];
-  if (actions[fn]) actions[fn](...a);
+  if (xpool[fn]) xpool[fn](...a);
 }
 
 // --- KEYBOARD NAVIGATION ---
 // KEYNAV
 let items, cur, next;
-const HOTKEY_LUT = {
-  "m": showBar,
+const hotkey_LUT = {
+  "m": show_mxBar,
   "o": toggleOSM, //wip
 };
-const KEYNAV_LUT = {
+const keynav_LUT = {
   btn: {
-    "Escape":    () => btn.blur(),
-    "Enter":     () => btn.click(),
-    "ArrowDown": () => { btn.click(); items[0].focus(); },
-    "ArrowUp":   () => { btn.click(); items[items.length - 1].focus(); },
+    "Escape":    () => mxbtn.blur(),
+    "Enter":     () => mxbtn.click(),
+    "ArrowDown": () => { mxbtn.click(); items[0].focus(); },
+    "ArrowUp":   () => { mxbtn.click(); items[items.length - 1].focus(); },
   },
   list: {
-    "Escape":    () => { ds(); btn.focus(); },
-    "Enter":     () => { cur === -1 ? (ds(), btn.focus()) : document.activeElement.click(); },
+    "Escape":    () => { get_ds(); mxbtn.focus(); },
+    "Enter":     () => { cur === -1 ? (get_ds(), mxbtn.focus()) : document.activeElement.click(); },
     "ArrowDown": () => { cur === -1 ? items[0].focus() : next(1); },
     "ArrowUp":   () => { cur === -1 ? items[items.length - 1].focus() : next(-1); },
     //"ArrowRight": "", //wip
@@ -286,18 +286,18 @@ const KEYNAV_LUT = {
     "End":       () => items[items.length - 1].focus(),
   },
 };
-function showBar() {
-  activeMenu = bar;
-  bar.style.display = 'flex';
-  cancelAutohide();
+function show_mxBar() {
+  activeMenu = mxbar;
+  mxbar.style.display = 'flex';
+  autohide_off();
   requestAnimationFrame(() => {
-    btn.focus();
+    mxbtn.focus();
   });
 }
-function KEYNAV(e) {
+function keynav(e) {
   // hotkey (any state)
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-    const hk = HOTKEY_LUT[e.key];
+    const hk = hotkey_LUT[e.key];
     if (hk) { hk(); return; }
   }
   // typeahead (any state, inside active menu)
@@ -308,22 +308,22 @@ function KEYNAV(e) {
     if (match) { e.preventDefault(); match.click(); return; }
   }
   // resolve
-  items = [...(activeMenu || list).querySelectorAll('[role="menuitem"]')];
+  items = [...(activeMenu || mxlist).querySelectorAll('[role="menuitem"]')];
   cur   = items.indexOf(document.activeElement);
   next  = (d) => items[(cur + d + items.length) % items.length].focus();
 
   // where am i
-  const activeList = activeMenu ? activeMenu.querySelector('[role="menu"]') : list;
+  const activeList = activeMenu ? activeMenu.querySelector('[role="menu"]') : mxlist;
   const state = !activeList.inert ? 'list'
-              : (document.activeElement === btn ? 'btn' : null);
-  const action = state && KEYNAV_LUT[state]?.[e.key];
+              : (document.activeElement === mxbtn ? 'btn' : null);
+  const action = state && keynav_LUT[state]?.[e.key];
   if (!action) return;
 
   e.preventDefault();
   action();
 }
 // KEYNAV LISTENER
-document.addEventListener('keydown', KEYNAV);
+document.addEventListener('keydown', keynav);
 // KEYBOARD NAVIGATION END
 // HOTZONE
 function hotzone(e) {
@@ -331,15 +331,15 @@ function hotzone(e) {
 }
 
 // --- Context Menu ---
-const cxMenu = document.createElement('div');
-cxMenu.className = 'contextmenu';
-cxMenu.inert = true;
+const cxdiv = document.createElement('div');
+cxdiv.className = 'contextmenu';
+cxdiv.inert = true;
 
-document.body.appendChild(cxMenu);
-initTips(cxMenu);
+document.body.appendChild(cxdiv);
+initTT(cxdiv);
 
 // --- SINGLE shared listeners (registered once) ---
-cxMenu.addEventListener('click', (e) => {
+cxdiv.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
   const fn = el.dataset.action;
@@ -347,7 +347,7 @@ cxMenu.addEventListener('click', (e) => {
     if (allPendingCoords[i] !== null) {
       const pool = { coord: allPendingCoords[i], overlay: allOverlays[i] };
       dispatch(fn, pool);
-      closeAllMenus();
+      hide_menus();
       return;
     }
   }
@@ -358,15 +358,15 @@ document.addEventListener('click', (e) => {
   }
   if (hotzone(e)) return;
 
-  if (activeMenu === cxMenu && !cxMenu.contains(e.target)) {
-    cxMenu.style.display = 'none';
-    cxMenu.inert = true;
+  if (activeMenu === cxdiv && !cxdiv.contains(e.target)) {
+    cxdiv.style.display = 'none';
+    cxdiv.inert = true;
     activeMenu = null;
   }
 
-  if (bar && !bar.contains(e.target)) {
-    ds();
-    bar.style.display = 'none';
+  if (mxbar && !mxbar.contains(e.target)) {
+    get_ds();
+    mxbar.style.display = 'none';
   }
 
   allOverlays.forEach(o => {
@@ -375,62 +375,62 @@ document.addEventListener('click', (e) => {
   });
 });   
 // --- autohide part a
-function startAutohide() {
-  clearTimeout(mnMenuAutohide);
-  mnMenuAutohide = setTimeout(() => {
-    bar.style.display = 'none';
-  }, timeout);
+function autohide_on() {
+  clearTimeout(autohide_mxmenu);
+  autohide_mxmenu = setTimeout(() => {
+    mxbar.style.display = 'none';
+  }, autohide_ms);
 }
 
-function cancelAutohide() {
-  clearTimeout(mnMenuAutohide);
+function autohide_off() {
+  clearTimeout(autohide_mxmenu);
 }   
-function mainmenu() {
+function mxmenu() {
 
 // --- autohide partb
-  bar.addEventListener('focusin', cancelAutohide);
-  bar.addEventListener('focusout', startAutohide);
+  mxbar.addEventListener('focusin', autohide_off);
+  mxbar.addEventListener('focusout', autohide_on);
 
   document.addEventListener('pointerdown', (e) => {
     if (hotzone(e)) {
-      bar.style.display = 'flex';
+      mxbar.style.display = 'flex';
       requestAnimationFrame(() => {
         document.querySelector('#main-menu-button').focus();
       });
-      cancelAutohide();
+      autohide_off();
     }
   }, { capture: true });   
 
   // --- dropdown
-  const list = document.createElement('ul');
-  list.id = 'main-menu-list';
-  list.setAttribute('role', 'menu');
-  list.setAttribute('aria-orientation', 'vertical');
-  list.setAttribute('tabindex', '0');
-  list.inert = true;
-  bar.appendChild(list);
-  initTips(bar);
+  const mxlist = document.createElement('ul');
+  mxlist.id = 'main-menu-list';
+  mxlist.setAttribute('role', 'menu');
+  mxlist.setAttribute('aria-orientation', 'vertical');
+  mxlist.setAttribute('tabindex', '0');
+  mxlist.inert = true;
+  mxbar.appendChild(mxlist);
+  initTT(mxbar);
 
 
-  function renderMnMenu() {
-    ds();
-    list.innerHTML = buildItems('mainmenu');
-    bar.querySelectorAll('.tooltip').forEach(t => t.remove());
-    bar.insertAdjacentHTML('beforeend', buildTips('mainmenu'));
-    list.style.display = "block";
-    list.inert = false;
-    activeMenu = bar;
-    btn.setAttribute("aria-expanded", "true");
+  function show_mxList() {
+    get_ds();
+    mxlist.innerHTML = makeItems('mainmenu');
+    mxbar.querySelectorAll('.tooltip').forEach(t => t.remove());
+    mxbar.insertAdjacentHTML('beforeend', makeTT('mainmenu'));
+    mxlist.style.display = "block";
+    mxlist.inert = false;
+    activeMenu = mxbar;
+    mxbtn.setAttribute("aria-expanded", "true");
   }   
 
 
   function close() {
-    ds();
-    startAutohide();
+    get_ds();
+    autohide_on();
   }
 // list Event Listener
 
-  list.addEventListener('click', (e) => {
+  mxlist.addEventListener('click', (e) => {
     clickList(e);
   });
 
@@ -446,31 +446,31 @@ function mainmenu() {
 
   
 
-  btn.addEventListener('click', (e) => {
+  mxbtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (suppressNextClick) { suppressNextClick = false; return; }
-    if (!list.inert) { ds(); }
+    if (!mxlist.inert) { get_ds(); }
     else {
-      closeAllMenus();
-      renderMnMenu();
-      cancelAutohide();
+      hide_menus();
+      show_mxList();
+      autohide_off();
     }
   });
 
   // announce on load
-  bar.style.display = 'flex';
-  startAutohide();
+  mxbar.style.display = 'flex';
+  autohide_on();
 }
 // MAIN MENU END
 
-function contextmenu(map) {
+function cxmenu(map) {
 
   // Overlay for OPEN LAYERS
 
   const overlay = new ol.Overlay({ element: document.createElement('div') }); 
   overlay.getElement().classList.add('overlay');
   map.addOverlay(overlay);
-  apply(overlay.getElement(), dsOverlay);
+  set_ds(overlay.getElement(), ds_overlay);
   overlay.getElement().addEventListener(
     'beforeinput', e => e.preventDefault()
   );
@@ -482,25 +482,25 @@ function contextmenu(map) {
 
   const ctx = map.getTargetElement().id;
 
-function renderCxMenu(x, y) {
-  cxMenu.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${buildItems(ctx)}</ul>${buildTips(ctx)}`;
+function show_cxList(x, y) {
+  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(ctx)}</ul>${makeTT(ctx)}`;
 
-  cxMenu.style.display = 'block';
-  fitViewport(cxMenu, x, y);
+  cxdiv.style.display = 'block';
+  fit(cxdiv, x, y);
 
-  cxMenu.inert = false;
-  activeMenu = cxMenu;
-  cxMenu.querySelector('[role="menu"]').focus();
+  cxdiv.inert = false;
+  activeMenu = cxdiv;
+  cxdiv.querySelector('[role="menu"]').focus();
 }
-  function onContextMenu(e) {
+  function on_cxmenu(e) {
     e.preventDefault();
     suppressNextClick = true;
-    closeAllMenus();
+    hide_menus();
     allPendingCoords[idx] = e.coordinate;
-    renderCxMenu(e.originalEvent.clientX, e.originalEvent.clientY);
+    show_cxList(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
-  map.on('contextmenu', onContextMenu);
+  map.on('contextmenu', on_cxmenu);
 
   let pdX, pdY;
   map.on('pointerdown', (e) => {
@@ -563,10 +563,10 @@ function toggleOSM() {
   }
 }
 // EXPORT
-mainmenu();
-contextmenu(mapAerial);
-contextmenu(mapOSM);
-export const menus = { mainmenu, contextmenu };   
+mxmenu();
+cxmenu(mapAerial);
+cxmenu(mapOSM);
+export const menus = { mxmenu, cxmenu };   
 
 /* FOOTNOTES
 ## SHORTHAND
@@ -576,4 +576,4 @@ CANON  other code must conform
 //wip  work in progress
 //www  what im working on right now
 //!!!  warning
-*/
+*/   
