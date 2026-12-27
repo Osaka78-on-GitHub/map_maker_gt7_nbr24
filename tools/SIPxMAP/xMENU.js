@@ -1,6 +1,6 @@
-// version:20261227_13
+// version:20261227_14
 // codename:hitlistvivaldifix
-// changelog:typos, const ds_cxdiv and cxlist, and wired to get_ds, set_ds
+// changelog:slow down tooltip timing and try stabilize tooltip timing logic
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -193,7 +193,6 @@ function makeItems(cx) {
     .join('');
 }
 //xxx
-//xxx
 // TOOLTIPS (TT)
 function makeTT(cx) {
   return getItems(cx)
@@ -209,7 +208,7 @@ function makeTT(cx) {
 function initTT(container) {
   let activeTT = null;
   let timeoutTT = null;
-  const TTms = 1000;
+  const TTms = 2000;
   function showTT(li, mx, my) {
     if (activeTT) {
       activeTT.style.visibility = 'hidden';
@@ -221,7 +220,7 @@ function initTT(container) {
     if (!TT) return;
     let x, y;
     if (mx !== undefined) {
-      x = mx; y = my + 8; // tooltip 8 px below cursor
+      x = mx; y = my + 13; // tooltip 13 px below cursor
     } else {
       const r = li.getBoundingClientRect();
       const cr = container.getBoundingClientRect();
@@ -250,6 +249,14 @@ function initTT(container) {
     clearTimeout(timeoutTT);
     timeoutTT = setTimeout(() => showTT(li, e.clientX, e.clientY), TTms);
   });
+//xxx
+  container.addEventListener('mousemove', (e) => {
+    const li = e.target.closest('[role="menuitem"]');
+    if (!li) return;
+    clearTimeout(timeoutTT);
+    timeoutTT = setTimeout(() => showTT(li, e.clientX, e.clientY), TTms);
+  });
+//xxx
   container.addEventListener('mouseout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
     if (li && !li.contains(e.relatedTarget)) hideTT();
@@ -267,7 +274,7 @@ function initTT(container) {
 }
 // END TOOLTIPS
 //xxx   
-//xxx
+//xxx   
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
