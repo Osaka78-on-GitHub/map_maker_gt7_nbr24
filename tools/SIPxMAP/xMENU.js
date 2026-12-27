@@ -1,6 +1,6 @@
-// version:20261227_9
+// version:20261227_10
 // codename:hitlistvivaldifix
-// changelog:conform tooltips section more to tooltips state table
+// changelog:conform tooltips section more to tooltips state table, add controllable delay and fibonacci px distance for tooltip show
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -180,7 +180,7 @@ function buildItems(ctx) {
 }
 //xxx
 //xxx
-// TOOLTIPS
+// TOOLTIPS (TT)
 function buildTips(ctx) {
   return getItemsFor(ctx)
     .map(fn => {
@@ -195,7 +195,7 @@ function buildTips(ctx) {
 function initTips(container) {
   let activeTip = null;
   let ttTimer = null;
-
+  const DELAY = 1000;
   function show(li, mx, my) {
     if (activeTip) {
       activeTip.style.visibility = 'hidden';
@@ -207,7 +207,7 @@ function initTips(container) {
     if (!tip) return;
     let x, y;
     if (mx !== undefined) {
-      x = mx; y = my;
+      x = mx; y = my + 21; // 21 px below cursor
     } else {
       const r = li.getBoundingClientRect();
       const cr = container.getBoundingClientRect();
@@ -234,7 +234,7 @@ function initTips(container) {
     const li = e.target.closest('[role="menuitem"]');
     if (!li) return;
     clearTimeout(ttTimer);
-    ttTimer = setTimeout(() => show(li, e.clientX, e.clientY), 400);
+    ttTimer = setTimeout(() => show(li, e.clientX, e.clientY), DELAY);
   });
   container.addEventListener('mouseout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
@@ -244,7 +244,7 @@ function initTips(container) {
     const li = e.target.closest('[role="menuitem"]');
     if (!li) return;
     clearTimeout(ttTimer);
-    ttTimer = setTimeout(() => show(li), 400);
+    ttTimer = setTimeout(() => show(li), DELAY);
   });
   container.addEventListener('focusout', (e) => {
     const li = e.target.closest('[role="menuitem"]');
