@@ -210,6 +210,36 @@ This keeps `<li tabindex="0">` as-is. No DOM changes, no CSS changes, no button 
 
 ## BUG HUNTING NOTES
 ## OSAKA
+i mean tell me this then
+
+
+what else stops taps reaching execute
+
+other than focus
+
+on the mobile context menu
+
+name the entire list of possibilities
+## BRAVE
+Here's the full list, in order of likelihood for your context menu specifically:
+
+| # | Blocker | Why it eats the tap |
+|---|---------|-------------------|
+| 1 | `map.on('pointerdown')` | Fires on **any** touch over the map. Closes the menu (`display: none`, `inert: true`) **before** the tap resolves to a click or focusin on the item. The menu is gone by the time the browser would fire `click`. |
+| 2 | `suppressNextClick` | Set by `onContextMenu` (intentional) and by `map.on('pointerup')` when finger moves > 5px. If stuck `true` from a previous interaction, the document click handler bails immediately. |
+| 3 | `inert = true` | If the menu is `inert` at the moment the tap's `click`/`focusin` fires, the element is unclickable. Set by `closeAllMenus()`, `map.on('pointerdown')`, and the outside-click handler. |
+| 4 | `display: none` | Same effect as inert for hit-testing. If the menu is hidden before the tap resolves, `e.target` is whatever is underneath (the map). |
+| 5 | `allPendingCoords[i] === null` | The cxMenu click handler loops over overlays and only dispatches if `allPendingCoords[i] !== null`. If `closeAllMenus()` ran (which does `.fill(null)`), the loop finds nothing and silently does nothing. |
+| 6 | `hotzone(e)` | `e.clientY < 89 && e.clientX < 89`. If the context menu renders in that top-left corner, the document click handler swallows it. |
+| 7 | OpenLayers gesture interception | The map treats pointerdown+pointerup as a potential pan/zoom. If it "wins" the gesture, the event may not propagate to the menu element normally. |
+| 8 | `z-index` / stacking context | Context menu is `z-index: 8`. If an overlay or map element creates a higher stacking context above it, the tap hits that element instead. |
+
+**The big one is #1.** Your context menu is positioned over the map. Every tap on it also fires `map.on('pointerdown')`, which closes the menu. That's a race between "the map closes the menu" and "the browser fires click/focusin on the item." The map wins because `pointerdown` fires before `click` or `focusin`.
+
+That's why the main menu works (it's in a fixed bar, not over the map) and the context menu doesn't.
+
+
+## OSAKA
 can you find me an example in js specification or some docs
 
 how to do this
