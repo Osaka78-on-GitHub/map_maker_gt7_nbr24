@@ -1,6 +1,6 @@
-// version:20261227_5
+// version:20261227_6
 // codename:hitlistvivaldifix
-// changelog:testing variations on buttmenu bugfix: redundent tabindex on button?
+// changelog:reverting function buildItems to original list items method, before further testing on bugnum 1 perfectselection aka 'CLICK = ENTER' but 'TAP = SELECT'
 // bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
@@ -174,13 +174,7 @@ function buildItems(ctx) {
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="tip-${fn}"` : '';
-//www testing variations on this return for bug buttmenu
-      //AA x original code 
-      // AA return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
-      // BB x button
-      // BB return `<button role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</button>`;
-      // CC x tabindex redundant on button maybe
-      return `<button role="menuitem" data-action="${fn}"${describedBy}>${getLabel(fn)}</button>`;
+      return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
 //www
     })
     .join('');
