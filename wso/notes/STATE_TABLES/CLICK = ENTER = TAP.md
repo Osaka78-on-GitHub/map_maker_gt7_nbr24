@@ -42,49 +42,6 @@ The critical distinction is **natively interactive** vs **programmatically focus
 | NI          | `click` fires | N/A           |
 | PF          | `focus` fires | `click` fires |
 
-# TEMPLATE
-
-| Key   | Description             |
-| :---- | :---------------------- |
-| >     | sequence of events      |
-| AH    | autohide button         |
-| CLICK | CLICK = ENTER = TAP     |
-| ds    | default state of button |
-| exec  | execute                 |
-| focus | focus on button         |
-| HZ    | hot zone                |
-| HK    | hot key                 |
-| item  | list item               |
-| list  | list open               |
-| pass  | pass focus              |
-| show  | show button             |
-
-## SIMPLE STATE TABLE
-| State      | Input        | Resulting State         |
-| ---------- | ------------ | ----------------------- |
-| ds         | F5           | show > AH               |
-| ds         | CLICK HZ     | focus                   |
-| ds         | HK           | focus                   |
-| focus      | ESCAPE       | show > AH               |
-| focus      | CLICK button | list                    |
-| focus      | ARROWDOWN    | list > first item       |
-| focus      | ARROWUP      | list > last item        |
-| focus/show | TYPEAHEAD    | item > exec > show > AH |
-| show       | CLICK button | list                    |
-| show       | focus in     | AH stop                 |
-| show       | focus out    | AH start                |
-| show       | TAB          | focus                   |
-| show       | AH           | timeout > hide          |
-| show/list  | CLICK NOT HZ | hide                    |
-| show/list  | TAB          | pass                    |
-| list       | ESCAPE       | focus > shut list       |
-| list       | CLICK button | focus > shut list       |
-| list       | CLICK item   | exec > show > AH        |
-| list       | TYPEAHEAD    | exec > show > AH        |
-| list       | ARROWDOWN    | next item               |
-| list       | ARROWUP      | prev item               |
-| list       | HOME         | first item              |
-| list       | END          | last item               |
 
 
 
@@ -109,9 +66,9 @@ STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso
 | `contenteditable` | click (place cursor)        |
 | `<label>`         | click (activates a control) |
 
-- NI is default tabindex 0 (except <label> — interactive but not focusable)
-- * `<input>`   (except `type="hidden"`)
-- * `<summary>` (first child of `<details>`)
+- NI is default `tabindex=0` (except <label> — interactive but not focusable)
+- `<input>`*    (except `type="hidden"`)
+- `<summary>`*  (first child of `<details>`)
 
 ## SOLUTION
 Anything you want to be single TAP to execute MUST be
