@@ -1,6 +1,6 @@
-// version:20261228_7
+// version:20261228_8
 // codename:modprep
-// changelog:const cx moved down to be under map
+// changelog:add cx to call here show_cxlist(... cx) and func here function show_cxlist(x, y, cx)
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -212,7 +212,7 @@ function show_mxlist() {
   activeMenu = mxbar;
   mxbtn.setAttribute("aria-expanded", "true");
 }
-function show_cxlist(x, y) {
+function show_cxlist(x, y, cx) {
   cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(cx)}</ul>${TTmake(cx)}`;
 
   cxdiv.style.display = 'block';
@@ -502,7 +502,7 @@ function cxmenu(map) {
     clickSuppressNext = true;
     hide_menus();
     allCoords[idx] = e.coordinate;
-    show_cxlist(e.originalEvent.clientX, e.originalEvent.clientY);
+    show_cxlist(e.originalEvent.clientX, e.originalEvent.clientY, cx);
   }
   map.on('contextmenu', on_cxmenu);
   let pdX, pdY;
