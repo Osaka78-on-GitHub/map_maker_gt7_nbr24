@@ -6,11 +6,12 @@ will forever save everyone mountains of time.
 
 GOOD LUCK WITH IT
 ```js
-// version:20261228_3
+// version:20261228_4
 // codename:wordshavemeaning
-// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
+// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.m
 // language:Java Script
 // purpose:illustrationonly
+// order:top feeds bottom
 // footnotes below
 
 // TOP LEVEL SCOPE
@@ -22,49 +23,49 @@ let autohide_id
 
 // xDS // TOP LEVEL SCOPE
 const autohide_ms
+const cxdiv
 const mxbar
 const mxbtn
-const cxdiv
+const ds_overlay
 const ds_cxdiv
 const ds_cxlist
 const ds_mxbar
 const ds_mxbtn
 const ds_mxlist
-const ds_overlay
 const nodes
 const nodeIndex
 const noderelations
 const nodepool
 
 // xDO
-function SIPxXXD
 function getAltitude
 function toggleOSM
+function SIPxXXD
 
 // xSHOW
-function getItems
-  const NR
-function getLabel
-function set_ds
-function get_ds
-function hide_menus
-function fit
-function makeItems
-function TTmake
 function TTinit
+function TTmake
   let TTactive
   let TTtimeout
   const TTms
-  function TTshow
   function TThide
+  function TTshow
 function show_mxbar
 function show_mxlist
 function show_cxlist
+function hide_menus
+function fit
+function get_ds
+function set_ds
+function getLabel
+function makeItems
+function getItems
+  const NR
 
 // xEXEC
+function close
 function dispatch
 function clickLI
-function close
 
 // xKEYNAV
 let items
@@ -75,20 +76,20 @@ const LUT_keynav
 function keynav
 
 // xEVENT
-function hotzone
-function autohide_on
 function autohide_off
+function autohide_on
+function hotzone
 function on_cxmenu
-  let pdX
-  let pdY
 
 // xMENU
 function mxmenu
   const mxlist
 function cxmenu
-  const overlay
-  const idx
   const cx
+  const idx
+  const overlay
+  let pdX
+  let pdY
 
 // import/export
 import { mapOSM, mapAerial } from xBASEMAP
@@ -115,5 +116,4 @@ XX not xx:      signifies acronym
 // A if something in this file is TOP LEVEL SCOPE it still needs to be organised under headings, by one of the // xNAMES. the reasoning is that this file is a preparation file for total modulation split. the resulting files will likely follow 'filename = xNAME'
 // B if an entire xNAME is TOP LEVEL state it like so, for eg. '// xDS // TOP LEVEL SCOPE'
 // QUESTIONS
-// if something doesnt make sense why, ASK   
-```
+// if something doesnt make sense why, ASK   ```
