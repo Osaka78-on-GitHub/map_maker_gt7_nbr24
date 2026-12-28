@@ -1,9 +1,9 @@
-// version:20261227_14
+// version:20261228_1
 // codename:hitlistvivaldifix
-// changelog:slow down tooltip timing and try stabilize tooltip timing logic
-// bug:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20=%20ENTER%20=%20TAP.md
+// changelog:working on OL overlay, updating NAMES for MODPREP
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+// ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // MAIN MENU START
@@ -11,10 +11,10 @@ import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker
 
 // --- SHARED MENU STATE ---
 let allOverlays = [];
-let allPendingCoords = [];
+let allCoords = [];
 let activeMenu = null;
-let suppressNextClick = false;
-let autohide_mxmenu;
+let clickSuppressNext = false;
+let autohide_id;
 const autohide_ms = 34000
 const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
@@ -107,7 +107,7 @@ function get_ds() {
 
 function hide_menus() {
   allOverlays.forEach(o => o.setPosition(undefined));
-  allPendingCoords.fill(null);
+  allCoords.fill(null);
   get_ds();
 }   
 
@@ -152,7 +152,7 @@ const nodes = [
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
 // RELATIONS
-const relations = [
+const noderelations = [
   { ID: 1,
     members: [
       { type: "fn", ref: 1, role: "item" },
@@ -172,12 +172,12 @@ const relations = [
     tags: { type: "menu", mainmenu: true } },
 ];
 // NODES/RELATIONS END
-// xpool is 1:1 with nodes funcname
-const xpool = { toggleOSM, getAltitude, SIPxXXD };
+// nodepool is 1:1 with nodes funcname
+const nodepool = { toggleOSM, getAltitude, SIPxXXD };
 
 function getItems(cx) {
-  const rel = relations.find(r => r.tags[cx]);
-  return rel ? rel.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
+  const NR = noderelations.find(r => r.tags[cx]);
+  return NR ? NR.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
 }
 function getLabel(fn) {
   return nodeIndex[fn]?.tags?.label || fn;
@@ -188,13 +188,13 @@ function makeItems(cx) {
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="TT-${fn}"` : '';
-      return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
+      return `<LI role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</LI>`;
     })
     .join('');
 }
-//xxx
+
 // TOOLTIPS (TT)
-function makeTT(cx) {
+function TTmake(cx) {
   return getItems(cx)
     .map(fn => {
       const t = nodeIndex[fn].tags;
@@ -205,91 +205,92 @@ function makeTT(cx) {
     .join('');
 }
 
-function initTT(container) {
-  let activeTT = null;
-  let timeoutTT = null;
+function TTinit(container) {
+  let TTactive = null;
+  let TTtimeout = null;
   const TTms = 2000;
-  function showTT(li, mx, my) {
-    if (activeTT) {
-      activeTT.style.visibility = 'hidden';
-      activeTT = null;
+  function TTshow(LI, mX, mY) {
+    if (TTactive) {
+      TTactive.style.visibility = 'hidden';
+      TTactive = null;
     }
-    const TTdesc = li.getAttribute('aria-describedby');
+    const TTdesc = LI.getAttribute('aria-describedby');
     if (!TTdesc) return;
     const TT = container.querySelector('#' + TTdesc);
     if (!TT) return;
-    let x, y;
-    if (mx !== undefined) {
-      x = mx; y = my + 13; // tooltip 13 px below cursor
+    let X, Y;
+    if (mX !== undefined) {
+      X = mX; Y = mY + 13; // tooltip 13 px below cursor
     } else {
-      const r = li.getBoundingClientRect();
+      const r = LI.getBoundingClientRect();
       const cr = container.getBoundingClientRect();
       const tw = TT.offsetWidth;
-      x = (cr.right + tw <= window.innerWidth)
+      X = (cr.right + tw <= window.innerWidth)
         ? cr.right
         : cr.left - tw;
-      y = r.top;
+      Y = r.top;
     }
-    fit(TT, x, y);
+    fit(TT, X, Y);
     TT.style.visibility = 'visible';
-    activeTT = TT;
+    TTactive = TT;
   }
 
-  function hideTT() {
-    clearTimeout(timeoutTT);
-    if (activeTT) {
-      activeTT.style.visibility = 'hidden';
-      activeTT = null;
+  function TThide() {
+    clearTimeout(TTtimeout);
+    if (TTactive) {
+      TTactive.style.visibility = 'hidden';
+      TTactive = null;
     }
   }
 
   container.addEventListener('mouseover', (e) => {
-    const li = e.target.closest('[role="menuitem"]');
-    if (!li) return;
-    clearTimeout(timeoutTT);
-    timeoutTT = setTimeout(() => showTT(li, e.clientX, e.clientY), TTms);
+    const LI = e.target.closest('[role="menuitem"]');
+    if (!LI) return;
+    clearTimeout(TTtimeout);
+    TTtimeout = setTimeout(() => TTshow(LI, e.clientX, e.clientY), TTms);
   });
-//xxx
+
   container.addEventListener('mousemove', (e) => {
-    const li = e.target.closest('[role="menuitem"]');
-    if (!li) return;
-    clearTimeout(timeoutTT);
-    timeoutTT = setTimeout(() => showTT(li, e.clientX, e.clientY), TTms);
+    const LI = e.target.closest('[role="menuitem"]');
+    if (!LI) return;
+    clearTimeout(TTtimeout);
+    TTtimeout = setTimeout(() => TTshow(LI, e.clientX, e.clientY), TTms);
   });
-//xxx
+
   container.addEventListener('mouseout', (e) => {
-    const li = e.target.closest('[role="menuitem"]');
-    if (li && !li.contains(e.relatedTarget)) hideTT();
+    const LI = e.target.closest('[role="menuitem"]');
+    if (LI && !LI.contains(e.relatedTarget)) TThide();
   });
   container.addEventListener('focusin', (e) => {
-    const li = e.target.closest('[role="menuitem"]');
-    if (!li) return;
-    clearTimeout(timeoutTT);
-    timeoutTT = setTimeout(() => showTT(li), TTms);
+    const LI = e.target.closest('[role="menuitem"]');
+    if (!LI) return;
+    clearTimeout(TTtimeout);
+    TTtimeout = setTimeout(() => TTshow(LI), TTms);
   });
   container.addEventListener('focusout', (e) => {
-    const li = e.target.closest('[role="menuitem"]');
-    if (li) hideTT();
+    const LI = e.target.closest('[role="menuitem"]');
+    if (LI) TThide();
   });
 }
 // END TOOLTIPS
-//xxx   
-//xxx   
+
+
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
   const a = args ? args.split(",").map(k => pool[k.trim()]) : [];
-  if (xpool[fn]) xpool[fn](...a);
+  if (nodepool[fn]) nodepool[fn](...a);
 }
 
 // --- KEYBOARD NAVIGATION ---
 // KEYNAV
+
 let items, cur, next;
-const hotkey_LUT = {
-  "m": show_mxBar,
+const LUT_hotkey = {
+  "m": show_mxbar,
   "o": toggleOSM, //wip
 };
-const keynav_LUT = {
+const LUT_keynav = {
   btn: {
     "Escape":    () => mxbtn.blur(),
     "Enter":     () => mxbtn.click(),
@@ -307,7 +308,7 @@ const keynav_LUT = {
     "End":       () => items[items.length - 1].focus(),
   },
 };
-function show_mxBar() {
+function show_mxbar() {
   activeMenu = mxbar;
   mxbar.style.display = 'flex';
   autohide_off();
@@ -318,7 +319,7 @@ function show_mxBar() {
 function keynav(e) {
   // hotkey (any state)
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-    const hk = hotkey_LUT[e.key];
+    const hk = LUT_hotkey[e.key];
     if (hk) { hk(); return; }
   }
   // typeahead (any state, inside active menu)
@@ -337,7 +338,7 @@ function keynav(e) {
   const activeList = activeMenu ? activeMenu.querySelector('[role="menu"]') : mxlist;
   const state = !activeList.inert ? 'list'
               : (document.activeElement === mxbtn ? 'btn' : null);
-  const action = state && keynav_LUT[state]?.[e.key];
+  const action = state && LUT_keynav[state]?.[e.key];
   if (!action) return;
 
   e.preventDefault();
@@ -357,7 +358,7 @@ cxdiv.className = 'contextmenu';
 cxdiv.inert = true;
 
 document.body.appendChild(cxdiv);
-initTT(cxdiv);
+TTinit(cxdiv);
 
 // --- SINGLE shared listeners (registered once) ---
 cxdiv.addEventListener('click', (e) => {
@@ -365,8 +366,8 @@ cxdiv.addEventListener('click', (e) => {
   if (!el) return;
   const fn = el.dataset.action;
   for (let i = 0; i < allOverlays.length; i++) {
-    if (allPendingCoords[i] !== null) {
-      const pool = { coord: allPendingCoords[i], overlay: allOverlays[i] };
+    if (allCoords[i] !== null) {
+      const pool = { coord: allCoords[i], overlay: allOverlays[i] };
       dispatch(fn, pool);
       hide_menus();
       return;
@@ -374,8 +375,8 @@ cxdiv.addEventListener('click', (e) => {
   }
 });
 document.addEventListener('click', (e) => {
-  if (suppressNextClick) {
-    suppressNextClick = false; return;
+  if (clickSuppressNext) {
+    clickSuppressNext = false; return;
   }
   if (hotzone(e)) return;
 
@@ -397,14 +398,14 @@ document.addEventListener('click', (e) => {
 });   
 // --- autohide part a
 function autohide_on() {
-  clearTimeout(autohide_mxmenu);
-  autohide_mxmenu = setTimeout(() => {
+  clearTimeout(autohide_id);
+  autohide_id = setTimeout(() => {
     mxbar.style.display = 'none';
   }, autohide_ms);
 }
 
 function autohide_off() {
-  clearTimeout(autohide_mxmenu);
+  clearTimeout(autohide_id);
 }   
 function mxmenu() {
 
@@ -430,14 +431,14 @@ function mxmenu() {
   mxlist.setAttribute('tabindex', '0');
   mxlist.inert = true;
   mxbar.appendChild(mxlist);
-  initTT(mxbar);
+  TTinit(mxbar);
 
 
-  function show_mxList() {
+  function show_mxlist() {
     get_ds();
     mxlist.innerHTML = makeItems('mainmenu');
     mxbar.querySelectorAll('.tooltip').forEach(t => t.remove());
-    mxbar.insertAdjacentHTML('beforeend', makeTT('mainmenu'));
+    mxbar.insertAdjacentHTML('beforeend', TTmake('mainmenu'));
     mxlist.style.display = "block";
     mxlist.inert = false;
     activeMenu = mxbar;
@@ -449,16 +450,16 @@ function mxmenu() {
     get_ds();
     autohide_on();
   }
-// list Event Listener
+// LI Event Listener
 
   mxlist.addEventListener('click', (e) => {
-    clickList(e);
+    clickLI(e);
   });
 
-  function clickList(e) {
-    const li = e.target.closest('[data-action]');
-    if (!li) return;
-    const fn = li.dataset.action;
+  function clickLI(e) {
+    const LI = e.target.closest('[data-action]');
+    if (!LI) return;
+    const fn = LI.dataset.action;
     dispatch(fn, {});
     close();
   }
@@ -469,11 +470,11 @@ function mxmenu() {
 
   mxbtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (suppressNextClick) { suppressNextClick = false; return; }
+    if (clickSuppressNext) { clickSuppressNext = false; return; }
     if (!mxlist.inert) { get_ds(); }
     else {
       hide_menus();
-      show_mxList();
+      show_mxlist();
       autohide_off();
     }
   });
@@ -499,12 +500,12 @@ function cxmenu(map) {
 
   const idx = allOverlays.length;
   allOverlays.push(overlay);
-  allPendingCoords.push(null);
+  allCoords.push(null);
 
   const cx = map.getTargetElement().id;
 
 function show_cxlist(x, y) {
-  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(cx)}</ul>${makeTT(cx)}`;
+  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(cx)}</ul>${TTmake(cx)}`;
 
   cxdiv.style.display = 'block';
   fit(cxdiv, x, y);
@@ -515,9 +516,9 @@ function show_cxlist(x, y) {
 }
   function on_cxmenu(e) {
     e.preventDefault();
-    suppressNextClick = true;
+    clickSuppressNext = true;
     hide_menus();
-    allPendingCoords[idx] = e.coordinate;
+    allCoords[idx] = e.coordinate;
     show_cxlist(e.originalEvent.clientX, e.originalEvent.clientY);
   }
 
@@ -534,9 +535,9 @@ function show_cxlist(x, y) {
     pdY = e.originalEvent.clientY;
   });
   map.on('pointerup', (e) => {
-    const dx = e.originalEvent.clientX - pdX;
-    const dy = e.originalEvent.clientY - pdY;
-    if (Math.hypot(dx, dy) > 5) suppressNextClick = true;
+    const pX = e.originalEvent.clientX - pdX;
+    const pY = e.originalEvent.clientY - pdY;
+    if (Math.hypot(pX, pY) > 5) clickSuppressNext = true;
   }); 
 }  
 // END CONTEXTMENU
@@ -549,9 +550,11 @@ function SIPxXXD() {
 function getAltitude(coord, overlay) {
   const idx = allOverlays.indexOf(overlay);
   const [lng, lat] = ol.proj.toLonLat(coord);
-  const sources = [
-    { label: 'Open-Meteo: DEM90', url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`, parse: d => d.elevation[0] },
-  ];
+  const sources = [ {
+    label: 'Open-Meteo: DEM90',
+    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`,
+    parse: d => d.elevation[0]
+  }, ];
   Promise.allSettled(
     sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
   ).then(results => {
@@ -560,9 +563,10 @@ function getAltitude(coord, overlay) {
         ? `<span aria-hidden="true">⛰️</span> ${r.value.toFixed(1)} meters<br>${sources[i].label}`
         : `? ${sources[i].label}`
     ).join('<br>');
-    allPendingCoords[idx] = coord;
+    allCoords[idx] = coord;
     overlay.setPosition(coord);
     overlay.getElement().innerHTML = `<div aria-live="polite">${lines}</div>`;
+    overlay.getElement().focus();
   });
 }
 
@@ -597,4 +601,4 @@ CANON  other code must conform
 //wip  work in progress
 //www  what im working on right now
 //!!!  warning
-*/   
+*/
