@@ -6,7 +6,7 @@ will forever save everyone mountains of time.
 
 GOOD LUCK WITH IT
 ```js
-// version:20261228_5
+// version:20261228_6
 // codename:wordshavemeaning
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.m
 // language:Java Script
@@ -14,7 +14,7 @@ GOOD LUCK WITH IT
 // order:top feeds bottom
 // footnotes below
 // concepts from abc to xyz is passed to MODPREP.LIVE
-// MODPREP.LIVE attempts to conform the last working live version:20261228_1 of xMENU.js to the concepts laid out in this doc.
+// MODPREP.LIVE attempts to conform the last working live xMENU.js to the concepts and orders laid out in this doc.
 abc
 // FILE ID
 // IMPORTS
@@ -25,34 +25,30 @@ let allCoords
 let activeMenu
 let clickSuppressNext
 let autohide_id
-// xDS // TOP LEVEL SCOPE
 const autohide_ms
-const cxdiv
-const mxbar
-const mxbtn
-const ds_overlay
-const ds_cxdiv
-const ds_cxlist
+// xDS // TOP LEVEL SCOPE
 const ds_mxbar
 const ds_mxbtn
 const ds_mxlist
+const ds_cxdiv
+const ds_cxlist
+const ds_overlay
 const nodes
 const nodeIndex
 const noderelations
 const nodepool
 // xDO
-function getAltitude
 function toggleOSM
+function getAltitude
+  const idx //ddd
+  // wip function overlayformat
+  // wip function overlayrender
 function SIPxXXD
 // xSHOW
-function TTinit
-function TTmake
-  let TTactive
-  let TTtimeout
-  const TTms
-  const TToffset
-  function TThide
-  function TTshow
+const mxbar
+const mxbtn
+const mxlist
+const cxdiv
 function show_mxbar
 function show_mxlist
 function show_cxlist
@@ -61,42 +57,66 @@ function fit
 function get_ds
 function set_ds
 function getLabel
-function makeItems
 function getItems
   const NR
+function makeItems
+function TTinit
+  let TTactive
+  let TTtimeout
+  const TTms
+  const TToffset
+  function TThide
+  function TTshow
+  function MIfind
+  EL mouseover
+  EL mousemove
+  EL mouseout
+  EL focusin
+  EL focusout
+function TTmake
 // xEXEC
-function close
 function dispatch
-function clickLI
+function close
+function findDA
+function clickrunner
+EL click cxdiv
 // xKEYNAV
-let items
-let cur
-let next
+let items, cur, next
 const LUT_hotkey
 const LUT_keynav
 function keynav
+EL keydown document
 // xEVENT
-function autohide_off
 function autohide_on
+function autohide_off
 function hotzone
-function on_cxmenu
+EL click document
 // xMENU
 function mxmenu
-  const mxlist
+  EL focusin     mxbar
+  EL focusout    mxbar
+  EL pointerdown document
+  EL click       mxlist
+  EL click       mxbtn
 function cxmenu
-  const cx
-  const idx
   const overlay
-  let pdX
-  let pdY
+  EL beforeinput overlay
+  const idx //ddd
+  const cx
+  function on_cxmenu
+  EL contextmenu map
+  let pdX, pdY
+  EL pointerdown map
+  EL pointerup   map
 // EXPORT
 export const menus = { mxmenu, cxmenu }
 // FOOTNOTES
 xyz
 /* FOOTNOTES
 // ABBREVIATIONS
-e     event
-LI    list item
+ddd   duplicated
+EL    event listener
+MI    menu item
 X,Y   co-ordinates
 x,y,z throwaway names
 // SHORTHAND
