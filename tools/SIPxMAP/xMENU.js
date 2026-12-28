@@ -1,6 +1,6 @@
-// version:20261228_6
+// version:20261228_7
 // codename:modprep
-// changelog:const cx moved up to feed below
+// changelog:const cx moved down to be under map
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -188,7 +188,6 @@ const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
 const mxlist = document.createElement('ul');
 const cxdiv = document.createElement('div');
-const cx = map.getTargetElement().id;
 set_ds(mxlist, ds_mxlist);
 set_ds(cxdiv, ds_cxdiv);
 mxbar.appendChild(mxlist);
@@ -495,6 +494,7 @@ function cxmenu(map) {
     'beforeinput', e => e.preventDefault()
   );
   const idx = allOverlays.length;
+  const cx = map.getTargetElement().id;
   allOverlays.push(overlay);
   allCoords.push(null);
   function on_cxmenu(e) {
