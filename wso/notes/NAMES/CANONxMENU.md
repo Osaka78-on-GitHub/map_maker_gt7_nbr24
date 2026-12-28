@@ -56,10 +56,10 @@ function hide_menus
 function fit
 function get_ds
 function set_ds
-function getLabel
+function makeItems
 function getItems
   const NR
-function makeItems
+function getLabel
 function TTinit
   let TTactive
   let TTtimeout
