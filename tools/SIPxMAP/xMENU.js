@@ -1,6 +1,6 @@
-// version:20261228_5
+// version:20261228_6
 // codename:modprep
-// changelog:conforming layout order to CANONXMENU, updated ds_cxdiv to take advantage of set_ds, added function findDA and findMI, change name clickLI to clickrunner
+// changelog:const cx moved up to feed below
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -188,6 +188,7 @@ const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
 const mxlist = document.createElement('ul');
 const cxdiv = document.createElement('div');
+const cx = map.getTargetElement().id;
 set_ds(mxlist, ds_mxlist);
 set_ds(cxdiv, ds_cxdiv);
 mxbar.appendChild(mxlist);
@@ -496,7 +497,6 @@ function cxmenu(map) {
   const idx = allOverlays.length;
   allOverlays.push(overlay);
   allCoords.push(null);
-  const cx = map.getTargetElement().id;
   function on_cxmenu(e) {
     e.preventDefault();
     clickSuppressNext = true;
