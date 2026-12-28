@@ -95,7 +95,7 @@ function cxmenu
 import { mapOSM, mapAerial } from xBASEMAP
 export const menus = { mxmenu, cxmenu }
 
-// FOOTNOTES
+/* FOOTNOTES
 // ABBREVIATIONS
 e     event
 LI    list item
@@ -116,4 +116,6 @@ XX not xx:      signifies acronym
 // A if something in this file is TOP LEVEL SCOPE it still needs to be organised under headings, by one of the // xNAMES. the reasoning is that this file is a preparation file for total modulation split. the resulting files will likely follow 'filename = xNAME'
 // B if an entire xNAME is TOP LEVEL state it like so, for eg. '// xDS // TOP LEVEL SCOPE'
 // QUESTIONS
-// if something doesnt make sense why, ASK   ```
+// if something doesnt make sense why, ASK
+*/
+```
