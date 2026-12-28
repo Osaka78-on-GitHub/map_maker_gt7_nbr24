@@ -1,6 +1,6 @@
-// version:20261228_8
+// version:20261228_9
 // codename:modprep
-// changelog:add cx to call here show_cxlist(... cx) and func here function show_cxlist(x, y, cx)
+// changelog:variable names xy as coords to XY
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -212,11 +212,11 @@ function show_mxlist() {
   activeMenu = mxbar;
   mxbtn.setAttribute("aria-expanded", "true");
 }
-function show_cxlist(x, y, cx) {
+function show_cxlist(X, Y, cx) {
   cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(cx)}</ul>${TTmake(cx)}`;
 
   cxdiv.style.display = 'block';
-  fit(cxdiv, x, y);
+  fit(cxdiv, X, Y);
 
   cxdiv.inert = false;
   activeMenu = cxdiv;
@@ -227,15 +227,15 @@ function hide_menus() {
   allCoords.fill(null);
   get_ds();
 }
-function fit(el, x, y) {
-  el.style.left = x + 'px';
-  el.style.top  = y + 'px';
+function fit(el, X, Y) {
+  el.style.left = X + 'px';
+  el.style.top  = Y + 'px';
   const r = el.getBoundingClientRect();
   if (r.right > window.innerWidth) {
-    el.style.left = (x - (r.right - window.innerWidth)) + 'px';
+    el.style.left = (X - (r.right - window.innerWidth)) + 'px';
   }
   if (r.bottom > window.innerHeight) {
-    el.style.top = (y - (r.bottom - window.innerHeight)) + 'px';
+    el.style.top = (Y - (r.bottom - window.innerHeight)) + 'px';
   }
 }
 function get_ds() {
