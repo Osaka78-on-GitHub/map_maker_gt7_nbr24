@@ -1,6 +1,6 @@
-// version:20261228_2
+// version:20261228_3
 // codename:modprep
-// changelog:removed heading style comments,
+// changelog:removed heading style comments, prep for MODPREP.LIVE
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -151,7 +151,7 @@ const nodes = [
 ];
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
-// RELATIONS
+
 const noderelations = [
   { ID: 1,
     members: [
