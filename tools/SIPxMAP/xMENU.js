@@ -1,23 +1,32 @@
-// version:20261228_3
+// version:20261228_4
 // codename:modprep
-// changelog:removed heading style comments, prep for MODPREP.LIVE
+// changelog:OSAKA:going for changeover to MODPREP.LIVE
+// changelog:BRAVE:reordered to CANON layout, added section headers, ANON markers
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 
+// ===== IMPORTS =====
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 
-
+// ===== TOP LEVEL SCOPE =====
 let allOverlays = [];
 let allCoords = [];
 let activeMenu = null;
 let clickSuppressNext = false;
 let autohide_id;
+
+// ===== xDS =====
 const autohide_ms = 34000
 const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
+const cxdiv = document.createElement('div');
+cxdiv.className = 'contextmenu';
+cxdiv.inert = true;
+document.body.appendChild(cxdiv);
+
 const ds_cxdiv = {
   prop: {
     "inert": true,
@@ -48,7 +57,7 @@ const ds_mxbar = {
     "display": "flex",
   },
 };
-const ds_mxbtn = {
+const ds_mxbtn = { // <-CANON
   aria: {
     "aria-controls":     "main-menu-list",
     "aria-expanded":     "false",
@@ -91,40 +100,6 @@ const ds_overlay = {
     "tabIndex": 0,
   },
 };
-function set_ds(el, ds) {
-  if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
-  if (ds.attr)  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
-  if (ds.prop)  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
-  if (ds.style) Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
-}   
-function get_ds() {
-  set_ds(document.getElementById("main-menu-button"), ds_mxbtn);
-  set_ds(document.getElementById("main-menu-list"), ds_mxlist);
-  set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
-  set_ds(cxdiv, ds_cxdiv);
-  activeMenu = null;
-}
-
-function hide_menus() {
-  allOverlays.forEach(o => o.setPosition(undefined));
-  allCoords.fill(null);
-  get_ds();
-}   
-
-
-function fit(el, x, y) {
-  el.style.left = x + 'px';
-  el.style.top  = y + 'px';
-  const r = el.getBoundingClientRect();
-  if (r.right > window.innerWidth) {
-    el.style.left = (x - (r.right - window.innerWidth)) + 'px';
-  }
-  if (r.bottom > window.innerHeight) {
-    el.style.top = (y - (r.bottom - window.innerHeight)) + 'px';
-  }
-}
-
-
 const nodes = [
   { ID: 1, funcname: "toggleOSM",
     tags: { 
@@ -151,7 +126,6 @@ const nodes = [
 ];
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
-
 const noderelations = [
   { ID: 1,
     members: [
@@ -171,9 +145,88 @@ const noderelations = [
     ],
     tags: { type: "menu", mainmenu: true } },
 ];
-
-
 const nodepool = { toggleOSM, getAltitude, SIPxXXD };
+
+// ===== xDO =====
+function SIPxXXD() {
+  // stub
+}
+
+function getAltitude(coord, overlay) {
+  const idx = allOverlays.indexOf(overlay);
+  const [lng, lat] = ol.proj.toLonLat(coord);
+  const sources = [ {
+    label: 'Open-Meteo: DEM90',
+    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`,
+    parse: d => d.elevation[0]
+  }, ];
+// www AAA ANON
+  Promise.allSettled(
+    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
+  ).then(results => {
+    const lines = results.map((r, i) =>
+      r.status === 'fulfilled'
+        ? `<span aria-hidden="true">⛰️</span> ${r.value.toFixed(1)} meters<br>${sources[i].label}`
+        : `? ${sources[i].label}`
+    ).join('<br>');
+    allCoords[idx] = coord;
+    overlay.setPosition(coord);
+    overlay.getElement().innerHTML = `<div aria-live="polite">${lines}</div>`;
+    overlay.getElement().focus();
+  });
+// www AAA ANON
+}
+
+function toggleOSM() {
+  const mOSM = document.getElementById('mapOSM');
+  const visible = getComputedStyle(mOSM).display !== 'none';
+  if (!visible) {
+    mOSM.style.display = 'block';
+    mOSM.style.flex = '1';
+    requestAnimationFrame(() => {
+      mapOSM.updateSize();
+      const mAER = mapAerial.getView();
+      mapOSM.getView().setCenter(mAER.getCenter());
+      mapOSM.getView().setZoom(mAER.getZoom());
+    });
+  } else {
+    mOSM.style.display = 'none';
+    mapAerial.updateSize();
+  }
+}
+
+// ===== xSHOW =====
+function set_ds(el, ds) {
+  if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
+  if (ds.attr)  Object.entries(ds.attr).forEach(([k, v]) => el.setAttribute(k, v));
+  if (ds.prop)  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
+  if (ds.style) Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
+}   
+function get_ds() {
+  set_ds(document.getElementById("main-menu-button"), ds_mxbtn);
+  set_ds(document.getElementById("main-menu-list"), ds_mxlist);
+  set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
+  set_ds(cxdiv, ds_cxdiv);
+  activeMenu = null;
+}
+
+function hide_menus() {
+  allOverlays.forEach(o => o.setPosition(undefined));
+  allCoords.fill(null);
+  get_ds();
+}   
+
+function fit(el, x, y) {
+  el.style.left = x + 'px';
+  el.style.top  = y + 'px';
+  const r = el.getBoundingClientRect();
+  if (r.right > window.innerWidth) {
+    el.style.left = (x - (r.right - window.innerWidth)) + 'px';
+  }
+  if (r.bottom > window.innerHeight) {
+    el.style.top = (y - (r.bottom - window.innerHeight)) + 'px';
+  }
+}
 
 function getItems(cx) {
   const NR = noderelations.find(r => r.tags[cx]);
@@ -192,7 +245,6 @@ function makeItems(cx) {
     })
     .join('');
 }
-
 
 function TTmake(cx) {
   return getItems(cx)
@@ -273,9 +325,18 @@ function TTinit(container) {
     if (LI) TThide();
   });
 }
+TTinit(cxdiv);
 
+function show_mxbar() {
+  activeMenu = mxbar;
+  mxbar.style.display = 'flex';
+  autohide_off();
+  requestAnimationFrame(() => {
+    mxbtn.focus();
+  });
+}
 
-
+// ===== xEXEC =====
 function dispatch(fn, pool) {
   const node = nodeIndex[fn];
   const args = node?.tags?.args;
@@ -283,8 +344,23 @@ function dispatch(fn, pool) {
   if (nodepool[fn]) nodepool[fn](...a);
 }
 
+// www AAA ANON
+cxdiv.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const fn = el.dataset.action;
+  for (let i = 0; i < allOverlays.length; i++) {
+    if (allCoords[i] !== null) {
+      const pool = { coord: allCoords[i], overlay: allOverlays[i] };
+      dispatch(fn, pool);
+      hide_menus();
+      return;
+    }
+  }
+});
+// www AAA ANON
 
-
+// ===== xKEYNAV =====
 let items, cur, next;
 const LUT_hotkey = {
   "m": show_mxbar,
@@ -308,14 +384,6 @@ const LUT_keynav = {
     "End":       () => items[items.length - 1].focus(),
   },
 };
-function show_mxbar() {
-  activeMenu = mxbar;
-  mxbar.style.display = 'flex';
-  autohide_off();
-  requestAnimationFrame(() => {
-    mxbtn.focus();
-  });
-}
 function keynav(e) {
 
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -344,36 +412,25 @@ function keynav(e) {
   e.preventDefault();
   action();
 }
-
 document.addEventListener('keydown', keynav);
 
+// ===== xEVENT =====
+function autohide_on() {
+  clearTimeout(autohide_id);
+  autohide_id = setTimeout(() => {
+    mxbar.style.display = 'none';
+  }, autohide_ms);
+}
+
+function autohide_off() {
+  clearTimeout(autohide_id);
+}   
 
 function hotzone(e) {
   return e.clientY < 89 && e.clientX < 89;
 }
 
-
-const cxdiv = document.createElement('div');
-cxdiv.className = 'contextmenu';
-cxdiv.inert = true;
-
-document.body.appendChild(cxdiv);
-TTinit(cxdiv);
-
-
-cxdiv.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-action]');
-  if (!el) return;
-  const fn = el.dataset.action;
-  for (let i = 0; i < allOverlays.length; i++) {
-    if (allCoords[i] !== null) {
-      const pool = { coord: allCoords[i], overlay: allOverlays[i] };
-      dispatch(fn, pool);
-      hide_menus();
-      return;
-    }
-  }
-});
+// www AAA ANON
 document.addEventListener('click', (e) => {
   if (clickSuppressNext) {
     clickSuppressNext = false; return;
@@ -396,23 +453,16 @@ document.addEventListener('click', (e) => {
       o.setPosition(undefined);
   });
 });   
+// www AAA ANON
 
-function autohide_on() {
-  clearTimeout(autohide_id);
-  autohide_id = setTimeout(() => {
-    mxbar.style.display = 'none';
-  }, autohide_ms);
-}
-
-function autohide_off() {
-  clearTimeout(autohide_id);
-}   
+// ===== xMENU =====
 function mxmenu() {
 
 
   mxbar.addEventListener('focusin', autohide_off);
   mxbar.addEventListener('focusout', autohide_on);
 
+// www AAA ANON
   document.addEventListener('pointerdown', (e) => {
     if (hotzone(e)) {
       mxbar.style.display = 'flex';
@@ -422,6 +472,7 @@ function mxmenu() {
       autohide_off();
     }
   }, { capture: true });   
+// www AAA ANON
 
 
   const mxlist = document.createElement('ul');
@@ -468,6 +519,7 @@ function mxmenu() {
 
   
 
+// www AAA ANON
   mxbtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (clickSuppressNext) { clickSuppressNext = false; return; }
@@ -478,6 +530,7 @@ function mxmenu() {
       autohide_off();
     }
   });
+// www AAA ANON
 
 
   mxbar.style.display = 'flex';
@@ -493,9 +546,11 @@ function cxmenu(map) {
   overlay.getElement().classList.add('overlay');
   map.addOverlay(overlay);
   set_ds(overlay.getElement(), ds_overlay);
+// www AAA ANON
   overlay.getElement().addEventListener(
     'beforeinput', e => e.preventDefault()
   );
+// www AAA ANON
 
 
   const idx = allOverlays.length;
@@ -525,6 +580,7 @@ function show_cxlist(x, y) {
   map.on('contextmenu', on_cxmenu);
 
   let pdX, pdY;
+// www AAA ANON
   map.on('pointerdown', (e) => {
     if (activeMenu) {
       activeMenu.style.display = 'none';
@@ -534,60 +590,17 @@ function show_cxlist(x, y) {
     pdX = e.originalEvent.clientX;
     pdY = e.originalEvent.clientY;
   });
+// www AAA ANON
+// www AAA ANON
   map.on('pointerup', (e) => {
     const pX = e.originalEvent.clientX - pdX;
     const pY = e.originalEvent.clientY - pdY;
     if (Math.hypot(pX, pY) > 5) clickSuppressNext = true;
   }); 
-}  
+// www AAA ANON
+}   
 
-
-
-function SIPxXXD() {
-  // stub
-}
-
-function getAltitude(coord, overlay) {
-  const idx = allOverlays.indexOf(overlay);
-  const [lng, lat] = ol.proj.toLonLat(coord);
-  const sources = [ {
-    label: 'Open-Meteo: DEM90',
-    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`,
-    parse: d => d.elevation[0]
-  }, ];
-  Promise.allSettled(
-    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
-  ).then(results => {
-    const lines = results.map((r, i) =>
-      r.status === 'fulfilled'
-        ? `<span aria-hidden="true">⛰️</span> ${r.value.toFixed(1)} meters<br>${sources[i].label}`
-        : `? ${sources[i].label}`
-    ).join('<br>');
-    allCoords[idx] = coord;
-    overlay.setPosition(coord);
-    overlay.getElement().innerHTML = `<div aria-live="polite">${lines}</div>`;
-    overlay.getElement().focus();
-  });
-}
-
-function toggleOSM() {
-  const mOSM = document.getElementById('mapOSM');
-  const visible = getComputedStyle(mOSM).display !== 'none';
-  if (!visible) {
-    mOSM.style.display = 'block';
-    mOSM.style.flex = '1';
-    requestAnimationFrame(() => {
-      mapOSM.updateSize();
-      const mAER = mapAerial.getView();
-      mapOSM.getView().setCenter(mAER.getCenter());
-      mapOSM.getView().setZoom(mAER.getZoom());
-    });
-  } else {
-    mOSM.style.display = 'none';
-    mapAerial.updateSize();
-  }
-}
-
+// ===== EXPORT =====
 mxmenu();
 cxmenu(mapAerial);
 cxmenu(mapOSM);
@@ -601,4 +614,4 @@ CANON  other code must conform
 //wip  work in progress
 //www  what im working on right now
 //!!!  warning
-*/
+*/   
