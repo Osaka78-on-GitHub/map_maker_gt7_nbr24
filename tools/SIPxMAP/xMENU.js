@@ -1,6 +1,6 @@
-// version:20261229_4
+// version:20261229_5
 // codename:modprep
-// changelog:experimenting with 'let anchor;' as a simple method to get back to last known user focus
+// changelog:experimenting with 'let anchor;' focusin EL and 'anchor.focus();' in and as a simple method to get back to last known user focus
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -248,14 +248,8 @@ function get_ds() {
   set_ds(cxdiv, ds_cxdiv);
   activeMenu = null;
   
-  // CCC cascade effect attemping to utilize tabindex, and whatever document layout tree the document has inherently to find the last known safe landing zone for ui focus
-  let el = document.activeElement;
-  while (el && el !== document.body) {
-    if (el.offsetParent !== null && el.tabIndex >= 0) break;
-    el = el.parentElement;
-  }
-  (el || document.body).focus();
-  // CCC
+  // LAST KNOWN FOCUS ANCHOR
+  anchor.focus();
 }
 function set_ds(el, ds) {
   if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
@@ -426,13 +420,16 @@ document.addEventListener('click', (e) => {
 });
 // KEYNAV CALL
 document.addEventListener('keydown', (e) => {
-  anchor = document.activeElement;
-  console.log('anchor:', anchor); //does anchor pass??
   keynav(e, {
     hotkeys: { m: show_mxbar, o: toggleOSM },
-    pass: get_ds
+    pass: get_ds,
   })
 });
+// FOCUS ANCHOR
+document.addEventListener('focusin', (e) => {
+  if (!e.target.closest('[role="menu"]'))
+    anchor = e.target;
+});   
 // ===== xMENU =====
 function mxmenu() {
   mxbar.addEventListener('focusin', autohide_off);
