@@ -1,6 +1,6 @@
-// version:20261228_9
+// version:20261229_1
 // codename:modprep
-// changelog:variable names xy as coords to XY
+// changelog:split off KEYNAV to module xKEYNAV.js, added keynav import, added cascade section to get_ds, try my best to give the event manager the ability to make perfect calls and control the hotkey assignments
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -8,6 +8,7 @@
 // footnotes below
 // ===== IMPORTS =====
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
+import { keynav } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xKEYNAV.js';
 // ===== TOP LEVEL SCOPE =====
 let activeMenu = null;
 let allCoords = [];
@@ -244,6 +245,15 @@ function get_ds() {
   set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
   set_ds(cxdiv, ds_cxdiv);
   activeMenu = null;
+  
+  // CCC cascade effect attemping to utilize tabindex, and whatever document layout tree the document has inherently to find the last known safe landing zone for ui focus
+  let el = document.activeElement;
+  while (el && el !== document.body) {
+    if (el.offsetParent !== null && el.tabIndex >= 0) break;
+    el = el.parentElement;
+  }
+  (el || document.body).focus();
+  // CCC
 }
 function set_ds(el, ds) {
   if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
@@ -378,52 +388,6 @@ cxdiv.addEventListener('click', (e) => {
     }
   }
 });
-// ===== xKEYNAV =====
-let items, cur, next;
-const LUT_hotkey = {
-  "m": show_mxbar,
-  "o": toggleOSM, //wip
-};
-const LUT_keynav = {
-  btn: {
-    "Escape":    () => mxbtn.blur(),
-    "Enter":     () => mxbtn.click(),
-    "ArrowDown": () => { mxbtn.click(); items[0].focus(); },
-    "ArrowUp":   () => { mxbtn.click(); items[items.length - 1].focus(); },
-  },
-  list: {
-    "Escape":    () => { get_ds(); mxbtn.focus(); },
-    "Enter":     () => { cur === -1 ? (get_ds(), mxbtn.focus()) : document.activeElement.click(); },
-    "ArrowDown": () => { cur === -1 ? items[0].focus() : next(1); },
-    "ArrowUp":   () => { cur === -1 ? items[items.length - 1].focus() : next(-1); },
-    //"ArrowRight": "", //wip
-    //"ArrowLeft" : "", //wip
-    "Home":      () => items[0].focus(),
-    "End":       () => items[items.length - 1].focus(),
-  },
-};
-function keynav(e) {
-  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-    const hk = LUT_hotkey[e.key];
-    if (hk) { hk(); return; }
-  }
-  if (activeMenu && activeMenu.contains(document.activeElement)
-    && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
-    const match = items.find(el => el.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
-    if (match) { e.preventDefault(); match.click(); return; }
-  }
-  items = [...(activeMenu || mxlist).querySelectorAll('[role="menuitem"]')];
-  cur   = items.indexOf(document.activeElement);
-  next  = (d) => items[(cur + d + items.length) % items.length].focus();
-  const activeList = activeMenu ? activeMenu.querySelector('[role="menu"]') : mxlist;
-  const state = !activeList.inert ? 'list' : (document.activeElement === mxbtn ? 'btn' : null);
-  const action = state && LUT_keynav[state]?.[e.key];
-  if (!action) return;
-  e.preventDefault();
-  action();
-}
-document.addEventListener('keydown', keynav);
 // ===== xEVENT =====
 function autohide_on() {
   clearTimeout(autohide_id);
@@ -437,6 +401,8 @@ function autohide_off() {
 function hotzone(e) {
   return e.clientY < 89 && e.clientX < 89;
 }
+// EVENT MANAGER PERFECT CALLS
+// HOTZONE CALL
 document.addEventListener('click', (e) => {
   if (clickSuppressNext) {
     clickSuppressNext = false; return;
@@ -455,7 +421,12 @@ document.addEventListener('click', (e) => {
     if (o.getPosition() && !o.getElement().contains(e.target))
       o.setPosition(undefined);
   });
-});   
+});
+// KEYNAV CALL
+document.addEventListener('keydown', (e) => keynav(e, {
+  hotkeys: { m: show_mxbar, o: toggleOSM },
+  pass: get_ds
+}));
 // ===== xMENU =====
 function mxmenu() {
   mxbar.addEventListener('focusin', autohide_off);
