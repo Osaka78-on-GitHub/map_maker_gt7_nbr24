@@ -1,13 +1,13 @@
-// version:20261229_4
+// version:20261229_5
 // codename:modprep
-// changelog:give LUT_keynav, menu access to document.activeElement
+// changelog:give back 'let x'
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // ===== xKEYNAV =====
-let items, cur, next, pass;
+let x, items, cur, next, pass;
 const LUT_keynav = {
   menu: {
     "Escape":    () => { pass(); },
