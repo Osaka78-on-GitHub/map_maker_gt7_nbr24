@@ -1,19 +1,19 @@
-// version:20261229_6
+// version:20261229_7
 // codename:modprep
-// changelog:alter logic to allow hotkeys through, but reject any calls about anything else other than role=menu
+// changelog:hesitantly testing arrowkey down logic on menu LUT_keynav
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // ===== xKEYNAV =====
-let x, items, cur, next, pass;
+let x, y, items, cur, next, pass;
 const LUT_keynav = {
   menu: {
     "Escape":    () => { pass(); },
-    "Enter":     () => { document.activeElement.click(); },
-    "ArrowDown": () => { document.activeElement.click(); items[0].focus(); },
-    "ArrowUp":   () => { document.activeElement.click(); items[items.length - 1].focus(); },
+    "Enter":     () => { x.click(); },
+    "ArrowDown": () => { x.click(); y.focus(); },
+    "ArrowUp":   () => { x.click(); items[items.length - 1].focus(); },
   },
   menuitem: {
     "Escape":    () => { pass(); },
@@ -28,6 +28,7 @@ const LUT_keynav = {
 };
 function keynav(e, { hotkeys, pass: p }) {
   x = document.activeElement;
+  y = document.querySelector('[role="menu"]:not([inert]) [role="menuitem"]')
   pass = p;
   // hotkey
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
