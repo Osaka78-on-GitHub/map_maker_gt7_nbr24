@@ -1,6 +1,6 @@
-// version:20261229_1
+// version:20261229_2
 // codename:modprep
-// changelog:split off KEYNAV to module xKEYNAV.js, added keynav import, added cascade section to get_ds, try my best to give the event manager the ability to make perfect calls and control the hotkey assignments
+// changelog:add toggleOSM to main menu list for testing purposes
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -134,6 +134,7 @@ const noderelations = [
   },
   { ID: 2,
     members: [
+      { type: "fn", ref: 1, role: "item" },
       { type: "fn", ref: 3, role: "item" },
     ],
     tags: { type: "menu", mainmenu: true } },
