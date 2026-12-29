@@ -1,6 +1,6 @@
-// version:20261229_18
+// version:20261229_19
 // codename:modprep
-// changelog:testing downarrow on menu console line, trying verbose notation x.getAttribute('aria-controls')
+// changelog:testing downarrow dumbest idea ever, down arrow as click
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -12,12 +12,12 @@ const LUT_keynav = {
   menu: {
     "Escape":    () => { pass(); },
     "Enter":     () => { x.click(); },
-    "ArrowDown": () => {
-      console.log(x.getAttribute('aria-controls'));
+    "ArrowDown": () => { x.click(); },
+/*    console.log(x.getAttribute('aria-controls'));
       const el = document.getElementById(x.getAttribute('aria-controls'));
       el.hidden = false;
       el.focus();
-    },
+    },*/
   },
   menuitem: {
     "Escape":    () => { pass(); },
