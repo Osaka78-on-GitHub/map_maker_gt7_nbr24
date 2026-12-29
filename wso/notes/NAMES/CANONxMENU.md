@@ -6,7 +6,7 @@ will forever save everyone mountains of time.
 
 GOOD LUCK WITH IT
 ```js
-// version:20261228_6
+// version:20261228_7
 // codename:wordshavemeaning
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.m
 // language:Java Script
@@ -115,6 +115,7 @@ xyz
 /* FOOTNOTES
 // ABBREVIATIONS
 ddd   duplicated
+el    element
 EL    event listener
 MI    menu item
 X,Y   co-ordinates
