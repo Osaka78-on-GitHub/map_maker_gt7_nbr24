@@ -37,10 +37,11 @@ It touches Main Menu Bar, Button and List.
 | focus      | CLICK button | list                    |
 | focus      | ARROWDOWN    | list                    |
 | focus/show | TYPEAHEAD    | item > exec > show > AH |
+| show       | TAB          | focus                   |
 | show       | CLICK button | list                    |
 | show       | focus in     | AH stop                 |
 | show       | focus out    | AH start                |
-| show       | TAB          | focus                   |
+| show       | hover        | pause AH > show         |
 | show       | AH           | timeout > hide          |
 | show/list  | CLICK NOT HZ | hide                    |
 | show/list  | TAB          | pass                    |
