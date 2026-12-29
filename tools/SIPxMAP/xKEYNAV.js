@@ -1,27 +1,23 @@
-// version:20261229_1
+// version:20261229_2
 // codename:modprep
-// changelog:created file xKEYNAV.js which is formerly KEYNAV section 1:1 from xMENU.js
+// changelog:move event listener to caller, change LUT_keynav to accept active element from role=menu and role=menuitem, introduce pass, state, container, hotkeys defined by caller, not controlled by LUT
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // ===== xKEYNAV =====
-let items, cur, next;
-const LUT_hotkey = {
-  "m": show_mxbar,
-  "o": toggleOSM, //wip
-};
+let x, items, cur, next, pass;
 const LUT_keynav = {
-  btn: {
-    "Escape":    () => mxbtn.blur(),
-    "Enter":     () => mxbtn.click(),
-    "ArrowDown": () => { mxbtn.click(); items[0].focus(); },
-    "ArrowUp":   () => { mxbtn.click(); items[items.length - 1].focus(); },
+  menu: {
+    "Escape":    () => { pass(); },
+    "Enter":     () => { x.click(); },
+    "ArrowDown": () => { x.click(); items[0].focus(); },
+    "ArrowUp":   () => { x.click(); items[items.length - 1].focus(); },
   },
-  list: {
-    "Escape":    () => { get_ds(); mxbtn.focus(); },
-    "Enter":     () => { cur === -1 ? (get_ds(), mxbtn.focus()) : document.activeElement.click(); },
+  menuitem: {
+    "Escape":    () => { pass(); },
+    "Enter":     () => { cur === -1 ? pass() : x.click(); },
     "ArrowDown": () => { cur === -1 ? items[0].focus() : next(1); },
     "ArrowUp":   () => { cur === -1 ? items[items.length - 1].focus() : next(-1); },
     //"ArrowRight": "", //wip
@@ -30,28 +26,32 @@ const LUT_keynav = {
     "End":       () => items[items.length - 1].focus(),
   },
 };
-function keynav(e) {
+function keynav(e, { hotkeys, pass: p }) {
+  x = document.activeElement;
+  pass = p;
+  const container = x.closest('[role="menu"]');
+  const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);   
+  // hotkey
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-    const hk = LUT_hotkey[e.key];
+    const hk = hotkeys[e.key];
     if (hk) { hk(); return; }
   }
-  if (activeMenu && activeMenu.contains(document.activeElement)
+  // typeahead
+  if (container && container.contains(x)
     && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const items = [...activeMenu.querySelectorAll('[role="menuitem"]')];
+    const items = [...container.querySelectorAll('[role="menuitem"]')];
     const match = items.find(el => el.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
     if (match) { e.preventDefault(); match.click(); return; }
   }
-  items = [...(activeMenu || mxlist).querySelectorAll('[role="menuitem"]')];
-  cur   = items.indexOf(document.activeElement);
+  // keynav
+  items = container ? [...container.querySelectorAll('[role="menuitem"]')] : [];
+  cur   = items.indexOf(x);
   next  = (d) => items[(cur + d + items.length) % items.length].focus();
-  const activeList = activeMenu ? activeMenu.querySelector('[role="menu"]') : mxlist;
-  const state = !activeList.inert ? 'list' : (document.activeElement === mxbtn ? 'btn' : null);
   const action = state && LUT_keynav[state]?.[e.key];
   if (!action) return;
   e.preventDefault();
   action();
 }
-document.addEventListener('keydown', keynav);
 /* FOOTNOTES
 ## SHORTHAND
 CANON  other code must conform
