@@ -193,6 +193,7 @@ function getViewportLONLAT(map) {
     tr: ol.proj.toLonLat([ext[2], ext[3]]),
   };
 }
+window.getViewportLONLAT = getViewportLONLAT;
 // ===== xSHOW =====
 const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
