@@ -36,7 +36,6 @@ It touches Main Menu Bar, Button and List.
 | focus      | ESCAPE       | show > AH               |
 | focus      | CLICK button | list                    |
 | focus      | ARROWDOWN    | list > first item       |
-| focus      | ARROWUP      | list > last item        |
 | focus/show | TYPEAHEAD    | item > exec > show > AH |
 | show       | CLICK button | list                    |
 | show       | focus in     | AH stop                 |
