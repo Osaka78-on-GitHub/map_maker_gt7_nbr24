@@ -1,6 +1,6 @@
-// version:20261229_5
+// version:20261229_6
 // codename:modprep
-// changelog:experimenting with 'let anchor;' focusin EL and 'anchor.focus();' in and as a simple method to get back to last known user focus
+// changelog:function getViewportLONLAT to grab quick and dirty coords for track defaults
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -185,6 +185,13 @@ function getAltitude(coord, overlay) {
 }
 function SIPxXXD() {
   // stub
+}
+function getViewportLONLAT(map) {
+  const ext = map.getView().calculateExtent(map.getSize());
+  return {
+    bl: ol.proj.toLonLat([ext[0], ext[1]]),
+    tr: ol.proj.toLonLat([ext[2], ext[3]]),
+  };
 }
 // ===== xSHOW =====
 const mxbar = document.getElementById('main-menu-bar');
