@@ -1,10 +1,11 @@
 // version:20261229_24
 // codename:modprep
-// changelog:removed console log debug line from menu arrowdown section
+// changelog:seems good. if you find a bug let me know at Github Issues. look at the version number 24, that was how many shots it took to get the ball in the menu ArrowDown hole. thats like a quadruple bogey or something. so dont expect too much from me
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
+// issues:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/issues
 // footnotes below
 // ===== xKEYNAV =====
 let x, items, cur, next, pass;
