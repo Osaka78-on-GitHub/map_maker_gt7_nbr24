@@ -1,3 +1,5 @@
+# Talkback says "list" on basemap
+## Ask Brave says
 If TalkBack is announcing "list" specifically **on the basemap layer itself** (not the controls), it's because TalkBack is treating the layer container (`.ol-layers` or the individual `.ol-layer` div) as a list — likely because it has multiple child elements and no explicit role to override that interpretation.
 
 **Quick fix — tell TalkBack the map is a single region, not a list of items:**
