@@ -1,6 +1,6 @@
-// version:20261229_3
+// version:20261229_4
 // codename:modprep
-// changelog:"Find altitude" to "Get altitude"
+// changelog:experimenting with 'let anchor;' as a simple method to get back to last known user focus
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -14,6 +14,7 @@ let activeMenu = null;
 let allCoords = [];
 let allOverlays = [];
 let clickSuppressNext = false;
+let anchor;
 let autohide_id;
 const autohide_ms = 34000
 // ===== xDS =====
@@ -424,10 +425,14 @@ document.addEventListener('click', (e) => {
   });
 });
 // KEYNAV CALL
-document.addEventListener('keydown', (e) => keynav(e, {
-  hotkeys: { m: show_mxbar, o: toggleOSM },
-  pass: get_ds
-}));
+document.addEventListener('keydown', (e) => {
+  anchor = document.activeElement;
+  console.log('anchor:', anchor); //does anchor pass??
+  keynav(e, {
+    hotkeys: { m: show_mxbar, o: toggleOSM },
+    pass: get_ds
+  })
+});
 // ===== xMENU =====
 function mxmenu() {
   mxbar.addEventListener('focusin', autohide_off);
