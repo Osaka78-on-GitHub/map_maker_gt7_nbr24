@@ -1,6 +1,6 @@
-// version:20261229_5
+// version:20261229_6
 // codename:modprep
-// changelog:give back 'let x'
+// changelog:alter logic to allow hotkeys through, but reject any calls about anything else other than role=menu
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -29,13 +29,14 @@ const LUT_keynav = {
 function keynav(e, { hotkeys, pass: p }) {
   x = document.activeElement;
   pass = p;
-  const container = x.closest('[role="menu"]');
-  const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);
   // hotkey
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
     const hk = hotkeys[e.key];
     if (hk) { hk(); return; }
   }
+  const container = x.closest('[role="menu"]');
+  if (!container) return;
+  const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);
   // typeahead
   if (container && container.contains(x)
     && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
