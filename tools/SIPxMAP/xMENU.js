@@ -1,6 +1,6 @@
-// version:20261229_2
+// version:20261229_3
 // codename:modprep
-// changelog:add toggleOSM to main menu list for testing purposes
+// changelog:"Find altitude" to "Get altitude"
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -105,7 +105,7 @@ const nodes = [
     tags: { 
       args: "coord, overlay",
       label: "Altitude",
-      tooltip: "Find altitude for this co-ordinate.",
+      tooltip: "Get altitude for this co-ordinate.",
       info: "Uses Open-Meteo as the primary source for lookups. Topographical resolution is notated in the search result and dependant on the source. For example, 'DEM90' means 90 meter resolution.",
     }
   },
