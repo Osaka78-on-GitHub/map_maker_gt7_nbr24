@@ -1,0 +1,23 @@
+If TalkBack is announcing "list" specifically **on the basemap layer itself** (not the controls), it's because TalkBack is treating the layer container (`.ol-layers` or the individual `.ol-layer` div) as a list — likely because it has multiple child elements and no explicit role to override that interpretation.
+
+**Quick fix — tell TalkBack the map is a single region, not a list of items:**
+
+On your map container div, add:
+
+```html
+<div id="map" class="map" role="region" aria-label="Map" tabindex="0"></div>
+```
+
+This is the pattern from [OpenLayers' own accessibility example](https://openlayers.org/en/latest/examples/accessible.html). The `role="region"` + `aria-label` makes TalkBack announce the whole map as one named region and prevents it from drilling into the internal layer divs and announcing list semantics.
+
+**If that alone doesn't stop it**, the `.ol-layers` wrapper div (OpenLayers auto-creates this inside the viewport) may need:
+
+```css
+/* or via JS after map init */
+document.querySelector('.ol-layers').setAttribute('role', 'presentation');
+```
+
+`role="presentation"` strips the implicit list semantics from the container without hiding it visually.
+
+**To confirm the source**, inspect the DOM in Chrome DevTools while TalkBack focus is on the basemap — look at the `.ol-layer` div and its parent for any `role` attribute or unexpected `<ul>`/`<li>` structure. If you see a `role="list"` inherited from a framework or wrapper, that's your culprit.
+
