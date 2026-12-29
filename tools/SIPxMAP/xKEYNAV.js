@@ -1,4 +1,4 @@
-// version:20261229_7
+// version:20261229_8
 // codename:modprep
 // changelog:hesitantly testing arrowkey down logic on menu LUT_keynav
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
@@ -7,12 +7,12 @@
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // ===== xKEYNAV =====
-let x, y, items, cur, next, pass;
+let x, items, cur, next, pass;
 const LUT_keynav = {
   menu: {
     "Escape":    () => { pass(); },
     "Enter":     () => { x.click(); },
-    "ArrowDown": () => { x.click(); y.focus(); },
+    "ArrowDown": () => { x.click(); document.querySelector('[role="menu"]:not([inert]) [role="menuitem"]').focus(); },
     "ArrowUp":   () => { x.click(); items[items.length - 1].focus(); },
   },
   menuitem: {
@@ -28,7 +28,6 @@ const LUT_keynav = {
 };
 function keynav(e, { hotkeys, pass: p }) {
   x = document.activeElement;
-  y = document.querySelector('[role="menu"]:not([inert]) [role="menuitem"]')
   pass = p;
   // hotkey
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
