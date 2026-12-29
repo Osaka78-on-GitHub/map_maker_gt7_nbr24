@@ -1,6 +1,6 @@
-// version:20261229_16
+// version:20261229_17
 // codename:modprep
-// changelog:testing downarrow on menu console line, trying aria-controls instead of ariaControls
+// changelog:testing downarrow on menu console line, trying 'aria-controls' instead of naked aria-controls
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -13,8 +13,8 @@ const LUT_keynav = {
     "Escape":    () => { pass(); },
     "Enter":     () => { x.click(); },
     "ArrowDown": () => {
-      console.log(x.aria-controls);
-      const el = document.getElementById(x.aria-controls);
+      console.log(x.'aria-controls');
+      const el = document.getElementById(x.'aria-controls');
       el.hidden = false;
       el.focus();
     },
