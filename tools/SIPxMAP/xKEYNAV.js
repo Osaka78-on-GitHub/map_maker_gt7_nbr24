@@ -1,4 +1,4 @@
-// version:20261229_8
+// version:202612299
 // codename:modprep
 // changelog:hesitantly testing arrowkey down logic on menu LUT_keynav
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
@@ -12,7 +12,11 @@ const LUT_keynav = {
   menu: {
     "Escape":    () => { pass(); },
     "Enter":     () => { x.click(); },
-    "ArrowDown": () => { x.click(); document.querySelector('[role="menu"]:not([inert]) [role="menuitem"]').focus(); },
+    "ArrowDown": () => {
+      const el = document.getElementById(this.ariaControls);
+      el.hidden = false;
+      el.firstElementChild.focus();
+    }
     "ArrowUp":   () => { x.click(); items[items.length - 1].focus(); },
   },
   menuitem: {
