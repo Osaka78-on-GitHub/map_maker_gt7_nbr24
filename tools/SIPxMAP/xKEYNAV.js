@@ -1,6 +1,6 @@
-// version:20261229_23
+// version:20261229_24
 // codename:modprep
-// changelog:testing downarrow logic on menu this is the closest version that sort of works, plus click prior now. and testing better guard logic on the state. trying to avoid false keynav calls
+// changelog:removed console log debug line from menu arrowdown section
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -14,7 +14,6 @@ const LUT_keynav = {
     "Enter":     () => { x.click(); },
     "ArrowDown": () => {
       x.click();
-      console.log(x.getAttribute('aria-controls'));
       const el = document.getElementById(x.getAttribute('aria-controls'));
       el.hidden = false;
       el.focus();
