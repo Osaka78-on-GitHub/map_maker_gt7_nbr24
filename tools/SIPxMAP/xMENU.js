@@ -1,6 +1,6 @@
-// version:20261229_8
+// version:20261230_1
 // codename:modprep
-// changelog:function getViewportLONLAT to grab quick and dirty coords for track defaults
+// changelog:EL mouseenter mouseleave mxbar to fix HITLIST item 14. Auto-hide — hover doesn't pause timer, added ABBREVIATIONS to FOOTNOTES
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -442,6 +442,8 @@ document.addEventListener('focusin', (e) => {
 function mxmenu() {
   mxbar.addEventListener('focusin', autohide_off);
   mxbar.addEventListener('focusout', autohide_on);
+  mxbar.addEventListener('mouseenter', autohide_off);
+  mxbar.addEventListener('mouseleave', autohide_on);
   document.addEventListener('pointerdown', (e) => {
     if (hotzone(e)) {
       mxbar.style.display = 'flex';
@@ -516,4 +518,12 @@ CANON  other code must conform
 //wip  work in progress
 //www  what im working on right now
 //!!!  warning
-*/   
+//ddd  duplication
+// ABBREVIATIONS
+el         element
+EL         event listener
+MI         menu item
+X,Y        co-ordinates
+x,y,z      throwaway names
+XX not xx: signifies acronym
+*/
