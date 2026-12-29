@@ -1,4 +1,4 @@
-// version:20261229_6
+// version:20261229_8
 // codename:modprep
 // changelog:function getViewportLONLAT to grab quick and dirty coords for track defaults
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
@@ -187,7 +187,7 @@ function SIPxXXD() {
   // stub
 }
 function getViewportLONLAT(map) {
-  const ext = map.getView().calculateExtent(map.getSize());
+  const ext = mapAerial.getView().calculateExtent(mapAerial.getSize());
   return {
     bl: ol.proj.toLonLat([ext[0], ext[1]]),
     tr: ol.proj.toLonLat([ext[2], ext[3]]),
