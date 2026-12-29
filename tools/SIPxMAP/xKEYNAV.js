@@ -1,6 +1,6 @@
-// version:20261229_2
+// version:20261229_3
 // codename:modprep
-// changelog:move event listener to caller, change LUT_keynav to accept active element from role=menu and role=menuitem, introduce pass, state, container, hotkeys defined by caller, not controlled by LUT
+// changelog:rectified the export keynav i forgot
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -30,7 +30,7 @@ function keynav(e, { hotkeys, pass: p }) {
   x = document.activeElement;
   pass = p;
   const container = x.closest('[role="menu"]');
-  const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);   
+  const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);
   // hotkey
   if (!e.ctrlKey && !e.metaKey && !e.altKey) {
     const hk = hotkeys[e.key];
@@ -52,6 +52,8 @@ function keynav(e, { hotkeys, pass: p }) {
   e.preventDefault();
   action();
 }
+// ===== EXPORT =====
+export { keynav };
 /* FOOTNOTES
 ## SHORTHAND
 CANON  other code must conform
