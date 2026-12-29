@@ -1,17 +1,10 @@
-// version:20261225_6
+// version:20261225_7
 // codename:vivaldihitlist
-// changelog:basemap focus workaround, fix tabindex
+// changelog:removed hitlist as it was done for now, mapOSM and mapAerial have been on the tabindex 0 for a while now, id call that test pass. you can tab to the maps, and get free pan and zoom. very nice
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
-/* HITLIST 20261221
-1.  No control surface — xMENUS cannot reconfigure maps
-2.  Foundation: needs function/instance/namespace pattern
-    for 40+ basemaps (currently 2 consts, no factory)
-3.  Sync only wired for mapOSM↔mapAerial — no generic
-    sync for future basemaps
-4.  Add OSM and Aerial basemaps to the tabindex 0
-*/   
+
 
 // --- Setup ---
 const params = new URLSearchParams(window.location.search);
@@ -53,8 +46,8 @@ export const mapAerial = new ol.Map({
   ],
   controls: ol.control.defaults.defaults({ zoom: false, attribution: false }).extend([attributionNBR]),
 });
-document.getElementById('mapOSM').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
-document.getElementById('mapAerial').querySelector('.ol-viewport').tabIndex = 0; //www tabindex test
+document.getElementById('mapOSM').querySelector('.ol-viewport').tabIndex = 0;
+document.getElementById('mapAerial').querySelector('.ol-viewport').tabIndex = 0;
 
 
 // --- Sync ---
