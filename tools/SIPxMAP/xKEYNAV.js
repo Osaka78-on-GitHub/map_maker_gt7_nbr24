@@ -1,6 +1,6 @@
-// version:20261229_14
+// version:20261229_15
 // codename:modprep
-// changelog:tentatively trying the return guard on the state instead of the container. i dont think menu lut was ever hitting. i was assuming it was, but apparently the browser gives you enter on a button for free
+// changelog:testing downarrow on menu console line
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -13,6 +13,7 @@ const LUT_keynav = {
     "Escape":    () => { pass(); },
     "Enter":     () => { x.click(); },
     "ArrowDown": () => {
+      console.log(x.ariaControls);
       const el = document.getElementById(x.ariaControls);
       el.hidden = false;
       el.focus();
