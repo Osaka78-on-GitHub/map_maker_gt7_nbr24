@@ -1,6 +1,6 @@
-// version:20261229_21
+// version:20261229_23
 // codename:modprep
-// changelog:testing downarrow logic on menu this is the closest version that sort of works
+// changelog:testing downarrow logic on menu this is the closest version that sort of works, plus click prior now. and testing better guard logic on the state. trying to avoid false keynav calls
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -13,6 +13,7 @@ const LUT_keynav = {
     "Escape":    () => { pass(); },
     "Enter":     () => { x.click(); },
     "ArrowDown": () => {
+      x.click();
       console.log(x.getAttribute('aria-controls'));
       const el = document.getElementById(x.getAttribute('aria-controls'));
       el.hidden = false;
@@ -39,7 +40,8 @@ function keynav(e, { hotkeys, pass: p }) {
     if (hk) { hk(); return; }
   }
   const container = x.closest('[role="menu"]');
-  const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);
+  const state = container && !container.inert ? 'menuitem'
+    : (x.getAttribute('aria-haspopup') === 'menu' ? 'menu' : null);
   if (!state) return;
   // typeahead
   if (container && container.contains(x)
