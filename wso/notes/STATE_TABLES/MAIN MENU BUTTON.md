@@ -1,6 +1,6 @@
-<!--version:20261227_1-->
+<!--version:20261230_1-->
 <!--codename:perfectbutton-->
-<!--changelog:add relevant link: State Tables, modified link edit to blob-->
+<!--changelog:added line for show hover show -->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md-->
 <!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
@@ -41,7 +41,7 @@ It touches Main Menu Bar, Button and List.
 | show       | CLICK button | list                    |
 | show       | focus in     | AH stop                 |
 | show       | focus out    | AH start                |
-| show       | hover        | pause AH > show         |
+| show       | hover        | AH stop > show          |
 | show       | AH           | timeout > hide          |
 | show/list  | CLICK NOT HZ | hide                    |
 | show/list  | TAB          | pass                    |
