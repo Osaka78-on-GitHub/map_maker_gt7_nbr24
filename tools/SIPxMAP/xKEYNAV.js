@@ -1,6 +1,6 @@
-// version:20261229_13
+// version:20261229_14
 // codename:modprep
-// changelog:hesitantly testing arrowkey down logic on menu LUT_keynav, note change of state table for main menu button, now arrowup on main menu button is not accounted for at all, down arrow on focused main menu button should open the drop down and focus the entire list. then menuitem logic can take over  on next keypress
+// changelog:tentatively trying the return guard on the state instead of the container. i dont think menu lut was ever hitting. i was assuming it was, but apparently the browser gives you enter on a button for free
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -38,8 +38,8 @@ function keynav(e, { hotkeys, pass: p }) {
     if (hk) { hk(); return; }
   }
   const container = x.closest('[role="menu"]');
-  if (!container) return;
   const state = container && !container.inert ? 'menuitem' : (!container ? 'menu' : null);
+  if (!state) return;
   // typeahead
   if (container && container.contains(x)
     && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
