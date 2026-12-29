@@ -1,6 +1,6 @@
-// version:202612299
+// version:20261229_10
 // codename:modprep
-// changelog:hesitantly testing arrowkey down logic on menu LUT_keynav
+// changelog:hesitantly testing arrowkey down logic on menu LUT_keynav, missed a comma i think
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -16,7 +16,7 @@ const LUT_keynav = {
       const el = document.getElementById(this.ariaControls);
       el.hidden = false;
       el.firstElementChild.focus();
-    }
+    },
     "ArrowUp":   () => { x.click(); items[items.length - 1].focus(); },
   },
   menuitem: {
