@@ -53,6 +53,8 @@ It touches Main Menu Bar, Button and List.
 | list       | ARROWUP      | prev item               |
 | list       | HOME         | first item              |
 | list       | END          | last item               |
+| list       | PAGE UP      | first item              |
+| list       | PAGE DOWN    | last item               |
 
 ## FOOTNOTES
 ### RELEVANT
