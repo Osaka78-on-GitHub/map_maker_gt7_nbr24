@@ -1,15 +1,15 @@
-// version:20261230_1
+// version:20261230_2
 // codename:modprep
-// changelog:EL mouseenter mouseleave mxbar to fix HITLIST item 14. Auto-hide — hover doesn't pause timer, added ABBREVIATIONS to FOOTNOTES
+// changelog:added index to FOOTNOTES, testing // LAST KNOWN FOCUS ANCHOR requestAnimationFrame
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
-// ===== IMPORTS =====
+// IMPORT =====
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 import { keynav } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xKEYNAV.js';
-// ===== TOP LEVEL SCOPE =====
+// TOP LEVEL SCOPE =====
 let activeMenu = null;
 let allCoords = [];
 let allOverlays = [];
@@ -17,7 +17,7 @@ let clickSuppressNext = false;
 let anchor;
 let autohide_id;
 const autohide_ms = 34000
-// ===== xDS =====
+// xDS =====
 const ds_mxbar = {
   attr: {
     "id": "main-menu-bar",
@@ -141,7 +141,7 @@ const noderelations = [
     tags: { type: "menu", mainmenu: true } },
 ];
 const nodepool = { toggleOSM, getAltitude, SIPxXXD };
-// ===== xDO =====
+// xDO =====
 function toggleOSM() {
   const mOSM = document.getElementById('mapOSM');
   const visible = getComputedStyle(mOSM).display !== 'none';
@@ -194,7 +194,7 @@ function getViewportLONLAT(map) {
   };
 }
 window.getViewportLONLAT = getViewportLONLAT;
-// ===== xSHOW =====
+// xSHOW =====
 const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
 const mxlist = document.createElement('ul');
@@ -257,7 +257,9 @@ function get_ds() {
   activeMenu = null;
   
   // LAST KNOWN FOCUS ANCHOR
-  anchor.focus();
+  requestAnimationFrame(() => {
+    anchor.focus();
+  });
 }
 function set_ds(el, ds) {
   if (ds.aria)  Object.entries(ds.aria).forEach(([k, v]) => el.setAttribute(k, v));
@@ -358,7 +360,7 @@ function TTmake(cx) {
     })
     .join('');
 }
-// ===== xEXEC =====
+// xEXEC =====
 function clickrunner(e) { 
   const DA = findDA(e);
   if (!DA) return;
@@ -392,7 +394,7 @@ cxdiv.addEventListener('click', (e) => {
     }
   }
 });
-// ===== xEVENT =====
+// xEVENT =====
 function autohide_on() {
   clearTimeout(autohide_id);
   autohide_id = setTimeout(() => {
@@ -406,7 +408,7 @@ function hotzone(e) {
   return e.clientY < 89 && e.clientX < 89;
 }
 // EVENT MANAGER PERFECT CALLS
-// HOTZONE CALL
+// CALL HOTZONE
 document.addEventListener('click', (e) => {
   if (clickSuppressNext) {
     clickSuppressNext = false; return;
@@ -426,7 +428,7 @@ document.addEventListener('click', (e) => {
       o.setPosition(undefined);
   });
 });
-// KEYNAV CALL
+// CALL KEYNAV
 document.addEventListener('keydown', (e) => {
   keynav(e, {
     hotkeys: { m: show_mxbar, o: toggleOSM },
@@ -438,7 +440,7 @@ document.addEventListener('focusin', (e) => {
   if (!e.target.closest('[role="menu"]'))
     anchor = e.target;
 });   
-// ===== xMENU =====
+// xMENU =====
 function mxmenu() {
   mxbar.addEventListener('focusin', autohide_off);
   mxbar.addEventListener('focusout', autohide_on);
@@ -505,11 +507,12 @@ function cxmenu(map) {
     if (Math.hypot(pX, pY) > 5) clickSuppressNext = true;
   }); 
 }
-// ===== EXPORT =====
+// EXPORT =====
 mxmenu();
 cxmenu(mapAerial);
 cxmenu(mapOSM);
-export const menus = { mxmenu, cxmenu };   
+export const menus = { mxmenu, cxmenu };
+// END =====
 /* FOOTNOTES
 ## SHORTHAND
 CANON  other code must conform
@@ -526,4 +529,22 @@ MI         menu item
 X,Y        co-ordinates
 x,y,z      throwaway names
 XX not xx: signifies acronym
+*/
+/*
+// INDEX
+IMPORT
+TOP LEVEL SCOPE
+xDS
+xDO
+xSHOW
+--LAST KNOWN FOCUS ANCHOR
+--TOOLTIPS
+xEXEC
+xEVENT
+--EVENT MANAGER PERFECT CALLS
+--CALL HOTZONE
+--CALL KEYNAV
+--FOCUS ANCHOR
+xMENU
+EXPORT
 */
