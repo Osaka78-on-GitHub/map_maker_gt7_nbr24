@@ -1,6 +1,6 @@
-// version:20261230_2
+// version:20261230_3
 // codename:modprep
-// changelog:added index to FOOTNOTES, testing // LAST KNOWN FOCUS ANCHOR requestAnimationFrame
+// changelog:ds_overlay remove content editable, it was ok on desktop for tabbing to Ctrl+C but retarded on mobile where keyboard pops up for no reason and you can type in the overlay. good riddence to this hacky shortcut to a nice copy to clipboard button
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -87,9 +87,6 @@ const ds_cxlist = {
   },
 };
 const ds_overlay = {
-  attr: {
-    "contenteditable": "plaintext-only",
-  },
   prop: {
     "tabIndex": 0,
   },
