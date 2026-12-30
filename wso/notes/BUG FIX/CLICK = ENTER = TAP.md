@@ -396,3 +396,82 @@ xMENU https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/S
 At the time of the first bug report—**December 27, 2026 at 02:43 UTC**—`xMENU.js` was version **`20261226_3`**, codename **`hitlistvivaldifix`**. The exact file snapshot is [pinned to the report commit](https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/9daa01e100230973e7a5fbdffd16f3342c58bc79/tools/SIPxMAP/xMENU.js); its file blob was `e2ba50b78bad8e0db7405e8e9c5c81aaf63d4738`.
 
 For the reported **Tab-skips-basemap** bug, the key detail is that this version has keyboard handling for Enter, arrows, Home, End, and Escape—but **no Tab handler**. The menu button and list had `tabIndex: 0` (the list was initially inert and hidden), so Tab navigation was left to the browser’s normal DOM order. That means this snapshot doesn’t show a special `TAB → basemap` behavior in `xMENU.js`; the basemap’s placement or focusability may have been controlled elsewhere. The report itself is in [`LIVE BUGS.md` at that commit](https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/9daa01e100230973e7a5fbdffd16f3342c58bc79/wso/notes/BUG%20FIX/LIVE%20BUGS.md).
+
+
+## BRAVE
+**GOAL: xTRACKS.js**
+
+You're right, scrap the contenteditable theory. Here's the actual killer:
+
+**The tooltip delay.**
+
+Bugged version — tooltip renders **synchronously** on `mouseover`:
+
+```js
+container.addEventListener('mouseover', (e) => {
+    const li = e.target.closest('[role="menuitem"]');
+    if (li) show(li, e.clientX, e.clientY);
+});
+```
+
+On a phone, the first tap fires the compatibility mouse events (`pointerdown` → `pointerup` → `mouseover` → `click`). The `mouseover` fires **between** `pointerup` and `click`. The tooltip `<span>` gets positioned at the cursor coordinates — which is exactly where the finger is — and **physically covers the `<li>`** before `click` resolves. Second tap hits the tooltip, not the item.
+
+Live version — tooltip is **delayed 2000ms**:
+
+```js
+const TTms = 2000;
+// ...
+container.addEventListener('mouseover', (e) => {
+    const MI = findMI(e);
+    if (!MI) return;
+    clearTimeout(TTtimeout);
+    TTtimeout = setTimeout(() => TTshow(MI, e.clientX, e.clientY), TTms);
+});
+```
+
+The tooltip never appears during the tap sequence. Both taps land on the `<li>`. The phone's focus-then-click pipeline completes uninterrupted.
+
+That's your "timing of render to give phone a split second to focus" — it's the `setTimeout` on the tooltip. And "tooltips blocking the cursor" is the same thing: the tooltip was a physical obstacle at the tap coordinates.
+
+One code change killed it: **synchronous `show()` → `setTimeout(2000ms)`**.
+
+
+**GOAL: xTRACKS.js**
+
+Yes. One place. In the live version, `get_ds()`:
+
+```js
+function get_ds() {
+  set_ds(document.getElementById("main-menu-button"), ds_mxbtn);
+  set_ds(document.getElementById("main-menu-list"), ds_mxlist);
+  set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
+  set_ds(cxdiv, ds_cxdiv);
+  activeMenu = null;
+  
+  // LAST KNOWN FOCUS ANCHOR
+  requestAnimationFrame(() => {
+    anchor.focus();
+  });
+}
+```
+
+This is called from `close()` which is called from the click handler after `dispatch()`.
+
+**What it does to the tap path:**
+
+1. Tap resolves → `click` fires → `dispatch()` → `close()` → `get_ds()`
+2. Synchronously: menu gets `inert = true`, `display: none`
+3. **Next frame (~16ms):** `anchor.focus()`
+
+The bugged version's `ds()` / `closeAllMenus()` does steps 1–2 but **never restores focus**. The element that had focus is now inert/hidden, so focus drops to `<body>`. The phone's touch pipeline for the *next* interaction starts from a broken focus state.
+
+The rAF gives the browser one frame to settle the DOM mutation (inert + display:none) before moving focus. That's your "split second to focus" — not a full second, but one frame. Enough for the phone to not have a dangling focus reference when the next tap arrives.
+
+That's the only rAF in the click→close path. `show_cxlist` and `show_mxbar` also use rAF but for *opening* focus, not closing.
+
+
+
+
+
+
+
