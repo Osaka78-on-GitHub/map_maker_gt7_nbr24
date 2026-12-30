@@ -23,3 +23,12 @@ document.querySelector('.ol-layers').setAttribute('role', 'presentation');
 
 **To confirm the source**, inspect the DOM in Chrome DevTools while TalkBack focus is on the basemap — look at the `.ol-layer` div and its parent for any `role` attribute or unexpected `<ul>`/`<li>` structure. If you see a `role="list"` inherited from a framework or wrapper, that's your culprit.
 
+3. TB TTS: TalkBack says "list" on basemap
+
+The .ol-viewport has tabindex="0" but no aria-label. TalkBack has nothing to announce so it's grabbing a nearby role. Add a label where you set the tabindex:
+
+const vp = document.getElementById('mapAerial').querySelector('.ol-viewport');
+vp.tabIndex = 0;
+vp.setAttribute('aria-label', 'Aerial map');
+
+Same for OSM. One line each. TalkBack now says "Aerial map, button" instead of "list."
