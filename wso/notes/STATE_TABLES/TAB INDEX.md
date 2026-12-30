@@ -115,3 +115,29 @@ but it is like this
 4. menu button
 
 Main Menu button should always be 1st after browser passes focus to page
+
+## NOTES
+I passed the above to ASK BRAVE and this is what he had to say about it:
+
+## ASK BRAVE says
+There it is. `#main-menu-bar` is third in the DOM. Maps are first and second. That's why the button tabs last.
+
+Move it to the top:
+
+```html
+<body>
+  <div id="main-menu-bar">
+    <button id="main-menu-button">Menu</button>
+  </div>
+  <div class="basemap" id="mapOSM"></div>
+  <div class="basemap" id="mapAerial"></div>
+  <!-- scripts -->
+</body>
+```
+
+It's `position: fixed` — DOM position has zero effect on where it appears on screen. Only on tab order. First in DOM = first tab stop. No `tabindex="1"`, no positive tabindex. Just where it lives.
+
+That's hitlist 37, solved. One div moved.
+
+
+
