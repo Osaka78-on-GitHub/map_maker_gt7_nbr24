@@ -1,13 +1,11 @@
-// version:20261230_2
+// version:20261230_3
 // codename:modprep
-// changelog:adding Page Up/Down, as in https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
+// changelog:working on logic for typeahead gate, remove some comments, testing this OR line in the gate '|| document.getElementById(x.getAttribute('aria-controls'));'
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
-// ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // issues:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/issues
 // footnotes below
-// ===== xKEYNAV =====
 let x, items, cur, next, pass;
 const LUT_keynav = {
   menu: {
@@ -50,6 +48,7 @@ function keynav(e, { hotkeys, pass: p }) {
     if (hk) { hk(); return; }
   }
   const container = x.closest('[role="menu"]');
+    || document.getElementById(x.getAttribute('aria-controls')); 
   const state = container && !container.inert ? 'menuitem'
     : (x.getAttribute('aria-haspopup') === 'menu' ? 'menu' : null);
   if (!state) return;
@@ -69,14 +68,5 @@ function keynav(e, { hotkeys, pass: p }) {
   e.preventDefault();
   action();
 }
-// ===== EXPORT =====
 export { keynav };
-/* FOOTNOTES
-## SHORTHAND
-CANON  other code must conform
-??     im not sure
-//xxx  code block edges
-//wip  work in progress
-//www  what im working on right now
-//!!!  warning
-*/
+
