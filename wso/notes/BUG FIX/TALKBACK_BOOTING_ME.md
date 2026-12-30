@@ -7,7 +7,8 @@
 <!--rel:?-->
 <!--rel:?-->
 # bugnum:2
-## Bug Description:?
+## Bug Description: TALKBACK LZ Talkback boots me on toggle OSM
+
 ## Bug Affects:?
 
 ## POTENTIAL FIX 1
