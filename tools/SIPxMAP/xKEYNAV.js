@@ -1,6 +1,6 @@
-// version:20261230_4
+// version:20261230_5
 // codename:modprep
-// changelog:remove ';' to join OR, working on logic for typeahead gate, remove some comments, testing this OR line in the gate '|| document.getElementById(x.getAttribute('aria-controls'));'
+// changelog:drastically altered typeahed logic
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -48,19 +48,21 @@ function keynav(e, { hotkeys, pass: p }) {
     const hk = hotkeys[e.key];
     if (hk) { hk(); return; }
   }
+  // typeahead — independent of keynav state
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const list = document.querySelector('[role="menu"]:not([inert])');
+    if (list) {
+      const items = [...list.querySelectorAll('[role="menuitem"]')];
+      const match = items.find(el => el.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (match) { e.preventDefault(); match.click(); return; }
+    }
+  }   
+  // keynav
   const container = x.closest('[role="menu"]')
     || document.getElementById(x.getAttribute('aria-controls')); 
   const state = container && !container.inert ? 'menuitem'
     : (x.getAttribute('aria-haspopup') === 'menu' ? 'menu' : null);
   if (!state) return;
-  // typeahead
-  if (container && container.contains(x)
-    && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const items = [...container.querySelectorAll('[role="menuitem"]')];
-    const match = items.find(el => el.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
-    if (match) { e.preventDefault(); match.click(); return; }
-  }
-  // keynav
   items = container ? [...container.querySelectorAll('[role="menuitem"]')] : [];
   cur   = items.indexOf(x);
   next  = (d) => items[(cur + d + items.length) % items.length].focus();
