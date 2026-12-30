@@ -1,6 +1,6 @@
-<!--version:20261230_1-->
+<!--version:20261230_2-->
 <!--codename:perfectbutton-->
-<!--changelog:added line for show hover show -->
+<!--changelog:added lines for Page Up and Page Down-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md-->
 <!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:MAIN MENU BUTTON.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/MAIN%20MENU%20BUTTON.md-->
