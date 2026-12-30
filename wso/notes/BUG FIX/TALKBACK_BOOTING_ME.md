@@ -1,7 +1,7 @@
 <!--version:20261230_1-->
 <!--bugnum:2-->
 <!--codename:talkthattalk-->
-<!--changelog:?-->
+<!--changelog:Filed bug report officially, this is becoming a joke-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/TALKBACK_BOOTING_ME.md-->
 <!--rel:?-->
 <!--rel:?-->
@@ -9,21 +9,76 @@
 # bugnum:2
 ## Bug Description: TALKBACK LZ Talkback boots me on toggle OSM
 
-## Bug Affects:?
+## Bug Affects:Mobile, Talkback
 
 ## POTENTIAL FIX 1
-### Title:?
-codename:?
+### Title:anchor
+codename:anchor
 
-Suggested by:?
+Suggested by:Brave
 
-Details:?
+Details: try make safe LZ for the page at all times which is logical to the user
+Anchor is an Event Listener on focusin, which updates the anchor variable on every focus in that is not a menu or menu item
 
-Relevant files:?
+```js
+// TOP LEVEL SCOPE =====
+let anchor;
+//...
+  // LAST KNOWN FOCUS ANCHOR
+  requestAnimationFrame(() => {
+    anchor.focus();
+  });
+//...
+// FOCUS ANCHOR
+document.addEventListener('focusin', (e) => {
+  if (!e.target.closest('[role="menu"]'))
+    anchor = e.target;
+}); 
+```
+
+
+Relevant files:
+xMENU.js https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
+
+Relevant specifications:?
+## POTENTIAL FIX 2
+### Title: Autohide something
+codename:
+
+Suggested by:
+
+Details: 
+
+
+Relevant files:
 
 Relevant specifications:?
 
+## POTENTIAL FIX 2
+### Title: Anchor overwriting itself
+codename: dumbanchor
 
+Suggested by: OSAKA
+
+Details: Maybe the anchor is a good idea but fails at it one job. Maybe its getting
+overwritten so the page still has nothing when it needs it
+
+
+Relevant files:
+
+Relevant specifications:?
+## POTENTIAL FIX 3
+### Title: Anchor overwriting itself
+codename: LZRHONAVU
+
+Suggested by: OSAKA
+
+Details: Set a conditional logic onto the ds, so its not playing guessing games about the LZ
+
+
+Relevant files:
+
+Relevant specifications:?
 ## BUG HUNTING NOTES
 ## BRAVE Here's the list, compiled from this session:
 
