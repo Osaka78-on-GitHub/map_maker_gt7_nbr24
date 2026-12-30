@@ -377,3 +377,22 @@ ENTER is unaffected. Both `<button>` and `<li tabindex="0">` fire `click` on ENT
 
 
 
+
+## OSAKA
+
+I asked copilot im trying to figure out how i killed this bug
+
+i ended up calling is CLICK=TAP=ENTER because that is what i think the ui should be
+
+but this is the first record of me documenting the bug
+
+
+what i need to know is what was the state of xMENU.js at the time of this bug report?
+
+xMENU.js is here
+xMENU https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
+
+# COPILOT
+At the time of the first bug report—**December 27, 2026 at 02:43 UTC**—`xMENU.js` was version **`20261226_3`**, codename **`hitlistvivaldifix`**. The exact file snapshot is [pinned to the report commit](https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/9daa01e100230973e7a5fbdffd16f3342c58bc79/tools/SIPxMAP/xMENU.js); its file blob was `e2ba50b78bad8e0db7405e8e9c5c81aaf63d4738`.
+
+For the reported **Tab-skips-basemap** bug, the key detail is that this version has keyboard handling for Enter, arrows, Home, End, and Escape—but **no Tab handler**. The menu button and list had `tabIndex: 0` (the list was initially inert and hidden), so Tab navigation was left to the browser’s normal DOM order. That means this snapshot doesn’t show a special `TAB → basemap` behavior in `xMENU.js`; the basemap’s placement or focusability may have been controlled elsewhere. The report itself is in [`LIVE BUGS.md` at that commit](https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/9daa01e100230973e7a5fbdffd16f3342c58bc79/wso/notes/BUG%20FIX/LIVE%20BUGS.md).
