@@ -1,5 +1,13 @@
 
 # LIVE BUGS
+## BUGNUM: 1
+Description: 'CLICK = ENTER = TAP' is just simply broken atm.
+
+URL : https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/CLICK%20%3D%20ENTER%20%3D%20TAP.md
+## BUGNUM: 2
+Description: TALKBACK LZ Talkback boots me on toggle OSM
+
+URL : https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/TALKBACK_BOOTING_ME.md
 
 ## OSAKA BUG FINDS
 ## Main Menu button in focus > TAB > is not landing on basemap when it should, it skips BM like BM is not in the tabindex 
