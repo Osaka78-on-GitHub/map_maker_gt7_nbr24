@@ -1,7 +1,7 @@
 <!--version:20261227_1-->
 <!--bugnum:1-->
 <!--codename:perfectselection-->
-<!--changelog:drafted state table-->
+<!--changelog:wrapping up bug report. bug is dead, trying to find some idea of what killed this bug-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/CLICK%20=%20ENTER%20=%20TAP.md-->
 <!--relevant:STATE TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/-->
 <!--relevant:STATES.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATES.md-->
