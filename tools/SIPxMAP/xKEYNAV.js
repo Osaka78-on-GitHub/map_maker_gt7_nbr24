@@ -1,6 +1,6 @@
-// version:20261230_1
+// version:20261230_2
 // codename:modprep
-// changelog:removed footnotes, adding Page Up/Down, as in https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
+// changelog:adding Page Up/Down, as in https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -23,14 +23,22 @@ const LUT_keynav = {
   menuitem: {
     "Escape":    () => { pass(); },
     "Enter":     () => { cur === -1 ? pass() : x.click(); },
-    "ArrowDown": () => { cur === -1 ? items[0].focus() : next(1); },
     "ArrowUp":   () => { cur === -1 ? items[items.length - 1].focus() : next(-1); },
+    "ArrowDown": () => { cur === -1 ? items[0].focus() : next(1); },
     //"ArrowRight": "", //wip
     //"ArrowLeft" : "", //wip
     "Home":      () => items[0].focus(),
     "End":       () => items[items.length - 1].focus(),
-    "PageUp":    () => items[0].focus(),
-    "PageDown":  () => items[items.length - 1].focus(),
+    "PageUp": () => {
+      const menu = x.closest('[role="menu"]');
+      const page = Math.max(1, Math.floor(menu.clientHeight / items[0].clientHeight));
+      next(-Math.min(page, cur));
+    },
+    "PageDown": () => {
+      const menu = x.closest('[role="menu"]');
+      const page = Math.max(1, Math.floor(menu.clientHeight / items[0].clientHeight));
+      next(Math.min(page, items.length - 1 - cur));
+    },
   },
 };
 function keynav(e, { hotkeys, pass: p }) {
@@ -63,3 +71,12 @@ function keynav(e, { hotkeys, pass: p }) {
 }
 // ===== EXPORT =====
 export { keynav };
+/* FOOTNOTES
+## SHORTHAND
+CANON  other code must conform
+??     im not sure
+//xxx  code block edges
+//wip  work in progress
+//www  what im working on right now
+//!!!  warning
+*/
