@@ -1,3 +1,11 @@
+<!--version:20261231_1-->
+<!--version:bugslive-->
+<!--changelog:confirmed dead BUGNUM1 Description: 'CLICK = ENTER = TAP' is just simply broken atm. moving him to DEAD BUGS-->
+<!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/LIVE%20BUGS.md-->
+<!--rel:BUG FIX https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/-->
+<!--rel:DEAD BUGS https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/BUG%20FIX/DEAD%20BUGS.md-->
+
+
 
 # LIVE BUGS
 ## BUGNUM: 1
