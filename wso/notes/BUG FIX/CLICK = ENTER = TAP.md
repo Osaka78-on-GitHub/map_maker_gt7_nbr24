@@ -30,7 +30,10 @@ No. Those two are it.
 
 Everything else in the diff is renames or restructuring with no behavioral change to the tap path. The bug can't survive without both of those in place. Lock it in.
 
+## COPILOT's BEST GUESS at it
+The strongest candidate is the tooltip change: at the first report, `xMENU.js` showed tooltips immediately on hover/focus. Later, commit [`86e4d7069b70`](https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/commit/86e4d7069b70) increased the tooltip delay to **2 seconds**. That fits the reported touch problem: a tooltip could otherwise appear under the finger and interfere with tapping the menu item.
 
+I’m less convinced that `requestAnimationFrame(...focus())` was the change that killed it: focus scheduling was already present in the original snapshot, while the later anchor-focus refactor was a separate change. So my current read is: **the delayed tooltip is the likely fix; the focus change may have contributed, but the history alone doesn’t establish that.**
 
 ## POTENTIAL FIX 1
 ### convert list items to buttons
@@ -483,7 +486,40 @@ The rAF gives the browser one frame to settle the DOM mutation (inert + display:
 
 That's the only rAF in the click→close path. `show_cxlist` and `show_mxbar` also use rAF but for *opening* focus, not closing.
 
+## OSAKA says
+Im going to ask you for a massive favour
 
+and i dont really care if you can fulfill it either way
+
+im just test driving you
+
+this  is the request
+
+keep in mind
+
+dont flood yourself
+
+the request
+
+are you able to look at the history of xMENU.js
+
+and discern which code changes killed this bug with absolute certainty
+
+or if not high degree of certainty
+
+or if you dont have that ability let me know
+
+
+i think you should be able to do that quite quickly
+
+would you like to help??
+
+## COPILOT
+Yes—I can help, and the history gives a **high-confidence candidate, but not absolute proof**.
+
+The strongest candidate is the tooltip change: at the first report, `xMENU.js` showed tooltips immediately on hover/focus. Later, commit [`86e4d7069b70`](https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/commit/86e4d7069b70) increased the tooltip delay to **2 seconds**. That fits the reported touch problem: a tooltip could otherwise appear under the finger and interfere with tapping the menu item.
+
+I’m less convinced that `requestAnimationFrame(...focus())` was the change that killed it: focus scheduling was already present in the original snapshot, while the later anchor-focus refactor was a separate change. So my current read is: **the delayed tooltip is the likely fix; the focus change may have contributed, but the history alone doesn’t establish that.**
 
 
 
