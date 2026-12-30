@@ -1,0 +1,236 @@
+/* HITLIST 20261231
+=== BROKEN OR AGAINST SPEC
+
+= CLOSE STATE
+39. hotzone pointerdown hides bar but never sets activeMenu = bar. Typeahead gate dead.
+40. map pointerdown hides activeMenu without calling ds(). Bar hidden but aria-expanded still "true", list still inert:false. Next M shows list without clicking button.   
+
+
+=== BUILT INS (BIN)
+PRINCIPLE
+Take full advantage of builtins aka free money.
+aria, tabindex, etc if you see more im not utilizing, please let me know
+= BIN TITLES note:may as well do titles on things to get the free fall back. This can be LUTTED, but check if it collides with native tool tips, and if it does capitalize on that. Always prefer builtin
+
+=== TALKBACK (BIN)
+= TTS
+TB 1 why does talk back say "list" when i swipe onto basemap?? that makes zero sense
+
+Talkback says list on basemap.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/Talkback%20says%20list%20on%20basemap.md
+=== TAB INDEX (BIN)
+=== LANDING ZONE
+
+= TB HZ HOTZONE
+18. TalkBack click button (main) — semi pass
+i can fernagle the button out of hiding with a weird two finger slide on hotzone
+19. TalkBack outside click (main) — fail
+why doesnt pinch to zoom or pan rotate on basemap hide main menu button
+= TB LZ LANDING ZONE
+36. Talkback, contextmenu > OpenStreetMap > kicks TABINDEX to browser home button. the SIPxMENU should pass TAB from contextmenu to basemap
+20. TalkBack Toggle OpenStreetMap boots me to browser address bar, i think the ds needs a permanent LZ on the page at all times, probably needs to be the main menu button or basemap. Main Menu Button dsLZ pretty much solves 2 things
+a. hitlist item 18 unhide menu on talkback is non issue if ds always autofocuses main menu button
+b. i dont really like the janky css solution to the basemap canvas painting over the native focus ring of the basemap, even though it is a near perfect solution. my style pref is hard edges no borders butting up to whatever is adjacent, so LZ on the basemap is a last resort i think because it brings up the border basicly permanently.
+21. TALKBACK test i can do easily
+## OSAKA says
+the one i can do on talkback is this
+
+
+use main menu button to toggle OpenStreetMap
+
+even that doesnt land me on the main menu button
+
+it still boots me to a blue rectangle on site information button on the address bar <- that seems to be talkback's LZ
+
+and the button literally has a white focus ring around it
+
+what does the code say??
+## BRAVE says
+The code is doing the right thing. `anchor.focus()` fires, the button gets the CSS focus ring (you can see it). The problem is **layout shift + TalkBack's accessibility tree**.
+
+Here's the sequence:
+
+1. `toggleOSM()` runs → `mOSM.style.display = 'none'` → the entire left panel vanishes → layout reflows
+2. `close()` → `get_ds()` → `anchor.focus()` → button gets focus
+3. TalkBack's virtual cursor is still reconciling the old accessibility tree (which had the OSM viewport in it) → it can't find the focused element in the new tree → falls back to browser chrome ("site information")
+
+The focus ring proves the DOM focus is correct. TalkBack just lost its grip during the reflow.
+
+**The fix is already in your codebase.** `show_mxbar` does exactly this:
+
+```js
+
+requestAnimationFrame(() => {
+    mxbtn.focus();
+});
+```
+
+It delays the focus to *after* the layout settles. You need the same in `get_ds`:
+
+```js
+function get_ds() {
+  set_ds(document.getElementById("main-menu-button"), ds_mxbtn);
+  set_ds(document.getElementById("main-menu-list"), ds_mxlist);
+  set_ds(document.getElementById("main-menu-bar"), ds_mxbar);
+  set_ds(cxdiv, ds_cxdiv);
+  activeMenu = null;
+  requestAnimationFrame(() => anchor.focus());
+}
+```
+
+One word moved: `anchor.focus()` → `requestAnimationFrame(() => anchor.focus())`.
+
+The rAF gives the browser one frame to finish the reflow (OSM map gone, layout settled) before you tell TalkBack "focus is here." By the time TalkBack queries the accessibility tree, the new layout is already committed. It finds the button. No more "site information."
+
+= TB FUNDAMENTAL
+21. im not sure but talkback may require every option available in the main menu button, which is probably a good idea anyway
+it is extremely difficult in talkback to hit hidden menus like context on longpress and very difficult to unhide main menu button with a tap on the hotzone
+
+
+
+=== TALKBACK END 
+=== DEFAULT STATE
+
+=== KEYNAV
+= KN ESCAPE
+30. escape not working on focused Altitude overlay
+Same pattern as before. `keynav` derives state from `x`:
+
+```js
+const container = x.closest('[role="menu"]');
+const state = container && !container.inert ? 'menuitem'
+  : (x.getAttribute('aria-haspopup') === 'menu' ? 'menu' : null);
+if (!state) return;
+```
+
+When focus is on the Altitude overlay:
+- `x.closest('[role="menu"]')` → `null` (overlay isn't inside a menu)
+- `x.getAttribute('aria-haspopup')` → `null` (overlay has no `aria-haspopup`)
+- `state` → `null`
+- `if (!state) return;` → keynav bails
+
+The overlay is in a state keynav doesn't recognize. Not `menu`, not `menuitem`, not a hotkey. It's just... a `contenteditable` div with `tabindex="0"`. Keynav sees it, doesn't know what to do with it, and walks away.
+
+The fix is either a direct listener on the overlay, or a third state in the derivation. But that's a design decision — the overlay isn't a menu, it's a result display. Does Escape on it mean "dismiss the overlay" (like `setPosition(undefined)`), or "pass to the next thing"?
+= KN ESCAPE
+41. Escape on cxMenu list calls ds() which resets main menu + sets activeMenu=null, but doesn't touch cxdiv. cxMenu stays visible, inert:false, and document click handler can't close it (checks activeMenu === cxdiv, which is now null).   
+=== KEYNAV END
+
+
+
+
+
+
+=== DOCS
+=== TOOLTIPS (under DOCS)
+27. make way to turn of tool tips
+28. add info button, for beginning of docs purposes
+
+=== OPTIMAL NOT OPTIMAL (ONO)
+= DOUBLE HANDLING ONO
+31. make sure OL overlay handler can just recieve instructions from the functions
+and that  the functions are not writing overlay shit. it should be handed over and written by a single worker every time, not ten functions doing 10 versions
+= GENERIC ONO
+32. the KEYNAV LUTS need to be more generic. they need to be one line per key max. not one line per key per function. and the function needs to be state tabled. all considerations need to be accounted for. and the function registers with the LUT. if the key is not in the LUT, the key is not available. So having Enter for 20 luts is dumb. and having the code in the lut is dumb as well. the lut should be more simple. like "Enter, focus, execute" "ArrowUp, nav" "m, HK, pool" or something. Expected hotkeys keep breaking or not being available when they should and i cant bolt on new functions to the keynav system. This way i can control the pool of hotkeys and what they are allowed to do from the LUT. this is as critical as the TABINDEX. the HOTKEY system needs to be bulletproof
+## OSAKA yeah that is right
+
+
+the problem is the pain
+
+the proposed solution is generalization
+
+
+do you agree that is the optimal solution
+
+or is there a better way more in line with the order of nature
+## BRAVE No. Generalization is still a sign. A prettier sign, but a sign. You're still centralizing hotkeys in one place (the LUT) and saying "here's what each key means." That's the office drawing the map.
+
+The order of nature is what you're already doing with everything else: **the element declares it.**
+
+`aria-keyshortcuts="M"` is already on your button. The DOM already knows what hotkey activates what. You don't need a pool, a registration, or a LUT entry for hotkeys. You need one line in `keynav`:
+
+```js
+const hk = x.getAttribute('aria-keyshortcuts');
+if (hk && hk.toLowerCase().includes(e.key.toLowerCase())) {
+  x.click();
+  return;
+}
+```
+
+| | Generalization (sign) | Element-declared (road) |
+|---|---|---|
+| Where hotkey lives | LUT / pool / call site | On the element itself |
+| Add new hotkey | Edit LUT + call site + register | Add `aria-keyshortcuts="X"` to the new element. Done. |
+| Remove element | Must also remove LUT entry | Gone. No orphan. |
+| "m" breaks because... | Pool is wrong, call site changed, LUT out of sync | Element doesn't exist or isn't focused. Self-evident. |
+
+Same pattern as `aria-controls` (what list I open), `aria-haspopup` (am I a menu button), `aria-keyshortcuts` (what key activates me). The element is its own spec. `keynav` just reads it. No pool, no registration, no LUT entry per hotkey.
+
+Your LUT shrinks to just the *navigation* keys (ArrowUp, ArrowDown, Home, End, Escape, Enter) — the ones that are about *state*, not *identity*. Hotkeys are about identity. Identity lives on the element.
+## OSAKA yes i agree with this principle
+
+
+i call it built ins
+
+and taking full advantage of there ability to give you free money
+
+that what im doing with tabindex
+
+
+and i agree that builtins supercede generalization especially if the end result is identical
+
+
+
+
+
+
+
+=== EXPERIMENT
+== NATURAL PHILOSOPHY
+= ASK AND YOU SHALL RECIEVE
+= REDUNANCY
+= ASK DON'T ASSUME
+= SYNC
+"The map is not the territory." Korzybski, 1931.
+"SYNC prior to LOCK" Osaka, 2026.
+"Ask don't assume." Ask Brave, 2026.
+= DEPENDANCY/PARAMETER INJECTION
+38. TEST THIS Parameter v hardcoded names
+Yes. Same disease, different organs:
+
+| Section | Symptom (too specific) | The generalised pattern |
+|---------|----------------------|------------------------|
+| xKEYNAV | `mxbtn` hardcoded in every btn arrow | `x = document.activeElement`, state-based |
+| xEXEC | `clickLI` calls `close()` (main only), cxdiv click loops overlays (cx only) | `clickrunner(e, closeFn)` — one function, close is a parameter |
+| xEVENT | `autohide_on/off` only knows `mxbar` | `autohide_on(el, ms)` — any element, any duration |
+| xEVENT | document click knows `cxdiv`, `mxbar`, `allOverlays` by name | "close whatever is open" — reads `activeMenu`, doesn't name it |
+| xSHOW | `show_mxlist` knows `mxbar`, `mxbtn` | `show_list(el, btn, ctx)` — the list, its toggle, its context |
+| xSHOW | `show_cxlist` knows `cxdiv` | same function, different element passed in |
+| xMENU | `mxmenu` and `cxmenu` are 80% identical wiring | `init_menu(el, ctx, opts)` — one init, parameterised |
+
+**The one rule that cures all of them:**
+
+> If a function names a specific element or specific menu, that element/menu should be a parameter. The function operates on the **pattern** (list, button, menu, overlay), not on the **instance** (mxlist, mxbtn, cxdiv).
+
+Keynav was the first to get the cure because it was the most painful. The others are the same surgery: find the hardcoded name, replace it with a parameter, pass it in from the caller.
+
+You don't do them all at once. You do one per version bump. Same as everything else. The next one to hit is the one that breaks next.
+
+
+
+
+
+
+
+=== FUNCTIONAL ADDITIONS FA
+== INFO
+FA 1. Descriptions (info tier) — not implemented
+== DS
+FA 2. Defualt State for TRACKS 
+starting with hooking up xTRACKS.js to be F5 coords for NBR24
+== COPY BUTTON
+FA 3. make it clear that some overlay is designed to be copy pasted, by copy to clipboard button on overlay
+
+=== MAYBE LATER
+ML1. Context mobile — css highlights work, can't see focus ring <- browser in charge of this one. its to do with how the browser handles the paint job on tap
+
+
