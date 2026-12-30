@@ -18,6 +18,20 @@ may be because of focus logic developed during
 vivaldihitlist fix
 
 very unfortunate
+
+## As of 20261231 this BUG IS CONFIRMED DEAD
+I dont know exactly how i killed it but i tried to document it in the end of the notes below
+this is ASK BRAVES best guess based on a diff of xMENU and the bug report. and I pretty much agree. The way the code was timing things on screen when this bug was wreaking havoc was a breeding ground for this family of bugs. Now we are running things in an orderly fashion and sequences of events can happen in a natural order with out a demolition derby every 5 seconds
+## ASK BRAVE BEST GUESS
+No. Those two are it.
+
+1. **Tooltip `setTimeout(2000ms)`** — removes the physical obstacle at tap coordinates
+2. **`rAF(() => anchor.focus())`** — gives the phone one frame to settle the DOM mutation before focus moves, so the next tap starts from a clean state
+
+Everything else in the diff is renames or restructuring with no behavioral change to the tap path. The bug can't survive without both of those in place. Lock it in.
+
+
+
 ## POTENTIAL FIX 1
 ### convert list items to buttons
 codename:buttmenu
