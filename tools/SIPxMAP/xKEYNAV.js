@@ -1,6 +1,6 @@
-// version:20261229_24
+// version:20261230_1
 // codename:modprep
-// changelog:seems good. if you find a bug let me know at Github Issues. look at the version number 24, that was how many shots it took to get the ball in the menu ArrowDown hole. thats like a quadruple bogey or something. so dont expect too much from me
+// changelog:removed footnotes, adding Page Up/Down, as in https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES/MAIN%20MENU%20BUTTON.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -29,6 +29,8 @@ const LUT_keynav = {
     //"ArrowLeft" : "", //wip
     "Home":      () => items[0].focus(),
     "End":       () => items[items.length - 1].focus(),
+    "PageUp":    () => items[0].focus(),
+    "PageDown":  () => items[items.length - 1].focus(),
   },
 };
 function keynav(e, { hotkeys, pass: p }) {
@@ -61,12 +63,3 @@ function keynav(e, { hotkeys, pass: p }) {
 }
 // ===== EXPORT =====
 export { keynav };
-/* FOOTNOTES
-## SHORTHAND
-CANON  other code must conform
-??     im not sure
-//xxx  code block edges
-//wip  work in progress
-//www  what im working on right now
-//!!!  warning
-*/
