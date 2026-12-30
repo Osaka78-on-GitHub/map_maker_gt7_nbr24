@@ -10,7 +10,7 @@
 ## MAIN MENU BUTTON
 This document is a simple, canonical state to state table for 
 the MAIN MENU BUTTON on SIPxGT7. 
-It touches Main Menu Bar, Button and List.
+It touches Main Menu Bar, Button and List as well as the entire menu system.
 
 | Key   | Description             |
 | :---- | :---------------------- |
@@ -53,8 +53,8 @@ It touches Main Menu Bar, Button and List.
 | list       | ARROWUP      | prev item               |
 | list       | HOME         | first item              |
 | list       | END          | last item               |
-| list       | PAGE UP      | first item              |
-| list       | PAGE DOWN    | last item               |
+| list       | PAGE UP      | list Page Up            |
+| list       | PAGE DOWN    | list Page Down          |
 
 ## FOOTNOTES
 ### RELEVANT
