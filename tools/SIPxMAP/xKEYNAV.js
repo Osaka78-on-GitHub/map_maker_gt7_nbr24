@@ -1,8 +1,9 @@
-// version:20261230_3
+// version:20261230_4
 // codename:modprep
-// changelog:working on logic for typeahead gate, remove some comments, testing this OR line in the gate '|| document.getElementById(x.getAttribute('aria-controls'));'
+// changelog:remove ';' to join OR, working on logic for typeahead gate, remove some comments, testing this OR line in the gate '|| document.getElementById(x.getAttribute('aria-controls'));'
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
+// ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // issues:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/issues
 // footnotes below
@@ -47,7 +48,7 @@ function keynav(e, { hotkeys, pass: p }) {
     const hk = hotkeys[e.key];
     if (hk) { hk(); return; }
   }
-  const container = x.closest('[role="menu"]');
+  const container = x.closest('[role="menu"]')
     || document.getElementById(x.getAttribute('aria-controls')); 
   const state = container && !container.inert ? 'menuitem'
     : (x.getAttribute('aria-haspopup') === 'menu' ? 'menu' : null);
