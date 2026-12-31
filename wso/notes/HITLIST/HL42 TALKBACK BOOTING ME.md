@@ -12,8 +12,23 @@ STATUS: [T]
 
 ## TRIED
 - rAF after close() → browser focus correct, TalkBack still drops
-- anchor.focus() before close() in clickrunner → not yet tested
+## TESTING
+// version:20261231_5
+// changelog:give clickrunner control of focus for a sec before close
+// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 
+- anchor.focus() before close() in clickrunner → not yet tested
+```js
+// xEXEC =====
+function clickrunner(e) { 
+  const DA = findDA(e);
+  if (!DA) return;
+  const fn = DA.dataset.action;
+  dispatch(fn, {});
+  anchor.focus(); <-this line
+  close();
+}
+```
 ## FIX
 Move anchor.focus() to before close() in clickrunner.
 
