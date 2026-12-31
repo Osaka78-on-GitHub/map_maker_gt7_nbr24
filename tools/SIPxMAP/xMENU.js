@@ -1,6 +1,6 @@
-// version:20261231_6
+// version:20261231_7
 // codename:modprep
-// changelog:ok goal is NBR24 list item on Main Menu //add getTrack to nodepool, noderelations, nodes, sort out imports for tracks
+// changelog:rectify getTrack to setTrack
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -156,7 +156,7 @@ const nodepool = {
   toggleOSM,
   getAltitude,
   SIPxXXD,
-  setTrack: tracks.getTrack, 
+  setTrack: tracks.setTrack, 
 };
 // xDO =====
 function toggleOSM() {
