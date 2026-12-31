@@ -1,6 +1,6 @@
-// version:20261231_5
+// version:20261231_6
 // codename:modprep
-// changelog:give clickrunner control of focus for a sec before close
+// changelog:ok goal is NBR24 list item on Main Menu //add getTrack to nodepool, noderelations, nodes, sort out imports for tracks
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -9,6 +9,7 @@
 // IMPORT =====
 import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 import { keynav } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xKEYNAV.js';
+import { tracks } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xTRACKS.js';
 // TOP LEVEL SCOPE =====
 let activeMenu = null;
 let allCoords = [];
@@ -119,6 +120,14 @@ const nodes = [
       info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
     }
   },
+  { ID: 4, funcname: "setTrack",
+    tags: { 
+      args: "track",
+      label: "NBR24",
+      tooltip: "Set track to NBR24",
+      info: "Set track to Nürburgring 24 Hour Layout.",
+    }
+  },
 ];
 const nodeIndex = {};
 nodes.forEach(n => nodeIndex[n.funcname] = n);   
@@ -139,10 +148,16 @@ const noderelations = [
     members: [
       { type: "fn", ref: 1, role: "item" },
       { type: "fn", ref: 3, role: "item" },
+      { type: "fn", ref: 4, role: "item" },
     ],
     tags: { type: "menu", mainmenu: true } },
 ];
-const nodepool = { toggleOSM, getAltitude, SIPxXXD };
+const nodepool = { 
+  toggleOSM,
+  getAltitude,
+  SIPxXXD,
+  setTrack: tracks.getTrack, 
+};
 // xDO =====
 function toggleOSM() {
   const mOSM = document.getElementById('mapOSM');
