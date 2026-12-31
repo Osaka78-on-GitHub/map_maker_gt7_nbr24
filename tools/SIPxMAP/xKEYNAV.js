@@ -1,6 +1,6 @@
-// version:20261231_1
+// version:20261231_2
 // codename:modprep
-// changelog:LUT_keynav now here
+// changelog:LUT_keynav moved to xMENU.js
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xKEYNAV.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -8,10 +8,6 @@
 // issues:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/issues
 // footnotes below
 let x, items, cur, next, pass;
-const LUT_hotkey = {
-  m: show_mxbar,
-  o: toggleOSM,
-};
 const LUT_keynav = {
   menu: {
     "Escape":    () => { pass(); },
