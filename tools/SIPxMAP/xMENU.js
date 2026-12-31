@@ -1,6 +1,6 @@
-// version:20261230_3
+// version:20261231_1
 // codename:modprep
-// changelog:ds_overlay remove content editable, it was ok on desktop for tabbing to Ctrl+C but retarded on mobile where keyboard pops up for no reason and you can type in the overlay. good riddence to this hacky shortcut to a nice copy to clipboard button
+// changelog:allowing typeahead logic gate to see whats going on with hotzone with this line `if (hotzone(e)) {`\n`activeMenu = mxbar;` fix stale aria state,  making talkback blind with this code `map.on('pointerdown', (e) => {`\n`if (activeMenu) {`\n`get_ds();`
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -445,13 +445,14 @@ function mxmenu() {
   mxbar.addEventListener('mouseleave', autohide_on);
   document.addEventListener('pointerdown', (e) => {
     if (hotzone(e)) {
+      activeMenu = mxbar;
       mxbar.style.display = 'flex';
       requestAnimationFrame(() => {
         document.querySelector('#main-menu-button').focus();
       });
       autohide_off();
     }
-  }, { capture: true });   
+  }, { capture: true });
   mxlist.addEventListener('click', (e) => {
     clickrunner(e);
   });
@@ -491,9 +492,7 @@ function cxmenu(map) {
   let pdX, pdY;
   map.on('pointerdown', (e) => {
     if (activeMenu) {
-      activeMenu.style.display = 'none';
-      activeMenu.inert = true;
-      activeMenu = null;
+      get_ds();
     }
     pdX = e.originalEvent.clientX;
     pdY = e.originalEvent.clientY;
