@@ -1,6 +1,6 @@
-// version:20261231_3
+// version:20261231_4
 // codename:modprep
-// changelog:trackpool added and it is a machine that reads the lut and splits the kv pairs into what xMENU needs
+// changelog:modify function setTrack(map, id) to setTrack(id)
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xTRACKS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -16,14 +16,13 @@ const trackpool = {};
 Object.keys(LUT_track_coords).forEach(k => {
   trackpool[k] = () => setTrack(k);
 });
-function setTrack(map, id) {
+function setTrack(id) {
   const t = LUT_track_coords[id];
   const bl = ol.proj.fromLonLat(t.BL);
   const tr = ol.proj.fromLonLat(t.TR);
   const extent = [bl[0], bl[1], tr[0], tr[1]];
   map.getView().fit(extent, { padding: [0, 0, 0, 0] });
 }
-setTrack(mapAerial, 'NBR24');
 function getViewportLONLAT(map) {
   const ext = mapAerial.getView().calculateExtent(mapAerial.getSize());
   return {
