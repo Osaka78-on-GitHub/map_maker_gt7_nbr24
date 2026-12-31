@@ -29,7 +29,7 @@ ROOT CAUSE: OL map.on('pointerdown') is single-pointer synthetic event.
 Pinch is multi-touch, OL filters it. Fix: listen on map.getTargetElement() DOM level instead.   
 = TB LZ LANDING ZONE
 36. Talkback, contextmenu > OpenStreetMap > kicks TABINDEX to browser home button. the SIPxMENU should pass TAB from contextmenu to basemap
-20. TalkBack Toggle OpenStreetMap boots me to browser address bar, i think the ds needs a permanent LZ on the page at all times, probably needs to be the main menu button or basemap. Main Menu Button dsLZ pretty much solves 2 things
+20. TalkBack Toggle OpenStreetMap boots me to browser address bar, i think the ds needs a permanent LZ on the page at all times, probably needs to be the main menu button or basemap. Main Menu Button dsLZ pretty much solves 2 things <- may not be that simple > it may be a timing issue
 a. hitlist item 18 unhide menu on talkback is non issue if ds always autofocuses main menu button
 b. i dont really like the janky css solution to the basemap canvas painting over the native focus ring of the basemap, even though it is a near perfect solution. my style pref is hard edges no borders butting up to whatever is adjacent, so LZ on the basemap is a last resort i think because it brings up the border basicly permanently.
 21. TALKBACK test i can do easily
