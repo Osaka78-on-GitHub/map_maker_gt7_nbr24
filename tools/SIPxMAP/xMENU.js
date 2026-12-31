@@ -1,6 +1,6 @@
-// version:20261231_3
+// version:20261231_4
 // codename:modprep
-// changelog:LUT_keynav moved to xKEYNAV
+// changelog:LUT_keynav moved to top of xDS
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -18,6 +18,11 @@ let anchor;
 let autohide_id;
 const autohide_ms = 34000
 // xDS =====
+// === Hotkeys here for now awaiting LUT file split off
+const LUT_hotkey = {
+  m: show_mxbar,
+  o: toggleOSM,
+};
 const ds_mxbar = {
   attr: {
     "id": "main-menu-bar",
