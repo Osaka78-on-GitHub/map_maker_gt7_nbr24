@@ -1,6 +1,6 @@
-// version:20261231_7
+// version:20261231_8
 // codename:modprep
-// changelog:rectify getTrack to setTrack
+// changelog:trackpool added to nodepool
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -156,7 +156,7 @@ const nodepool = {
   toggleOSM,
   getAltitude,
   SIPxXXD,
-  setTrack: tracks.setTrack, 
+  ...tracks.trackpool, 
 };
 // xDO =====
 function toggleOSM() {
