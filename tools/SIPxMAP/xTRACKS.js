@@ -1,6 +1,6 @@
-// version:20261231_5
+// version:20261231_6
 // codename:modprep
-// changelog:modify setTrack to askfor mapAerial not map
+// changelog:add NBRNords
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xTRACKS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -8,8 +8,13 @@ import { mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr
 const LUT_track_coords = {
   NBR24: {
     "BL": [ 6.918377678762595, 50.321462286836520 ],
-    "TR": [ 7.007043839611290, 50.381951103066484 ],
+    "TR": [ 7.007043839611290, 50.381951103066484 ]
   },
+  NBRNords: {
+    "BL": [ 6.9188662026165060, 50.336750134441644 ],
+    "TR": [ 7.0065554586297925, 50.381580429396195 ]
+  },
+  //
   // suzuka goes here next
 }
 const trackpool = {};
