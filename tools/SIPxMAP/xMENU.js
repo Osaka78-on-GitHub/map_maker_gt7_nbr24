@@ -1,6 +1,6 @@
 // version:20261231_8
 // codename:modprep
-// changelog:trackpool added to nodepool
+// changelog:modify node LUT for NBR24 
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -120,9 +120,8 @@ const nodes = [
       info: "Live worldwide WebRTC datachannel for 'Simulator Interface Packet GT7 ver 0.0' in raw, plaintext and decoded formats.",
     }
   },
-  { ID: 4, funcname: "setTrack",
+  { ID: 4, funcname: "NBR24",
     tags: { 
-      args: "track",
       label: "NBR24",
       tooltip: "Set track to NBR24",
       info: "Set track to Nürburgring 24 Hour Layout.",
