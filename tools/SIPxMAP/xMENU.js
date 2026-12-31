@@ -1,6 +1,6 @@
-// version:20261231_8
+// version:20261231_9
 // codename:modprep
-// changelog:modify node LUT for NBR24 
+// changelog:modify node LUT for NBRNords
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -123,8 +123,15 @@ const nodes = [
   { ID: 4, funcname: "NBR24",
     tags: { 
       label: "NBR24",
-      tooltip: "Set track to NBR24",
+      tooltip: "Set track to NBR24.",
       info: "Set track to Nürburgring 24 Hour Layout.",
+    }
+  },
+  { ID: 5, funcname: "NBRNords",
+    tags: { 
+      label: "NBR Nordschleife",
+      tooltip: "Set track to NBR Nordschleife.",
+      info: "Set track to Nürburgring Nordschleife.",
     }
   },
 ];
@@ -148,6 +155,7 @@ const noderelations = [
       { type: "fn", ref: 1, role: "item" },
       { type: "fn", ref: 3, role: "item" },
       { type: "fn", ref: 4, role: "item" },
+      { type: "fn", ref: 5, role: "item" },
     ],
     tags: { type: "menu", mainmenu: true } },
 ];
