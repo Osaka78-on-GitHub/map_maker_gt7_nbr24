@@ -1,6 +1,6 @@
-// version:20261231_1
+// version:20261231_2
 // codename:modprep
-// changelog:allowing typeahead logic gate to see whats going on with hotzone with this line `if (hotzone(e)) {`\n`activeMenu = mxbar;` fix stale aria state,  making talkback blind with this code `map.on('pointerdown', (e) => {`\n`if (activeMenu) {`\n`get_ds();`
+// changelog:added Andy and Frank to the cast in footer. 
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -533,6 +533,8 @@ TOP LEVEL SCOPE
 xDS
 xDO
 xSHOW
+--get_ds Andy Dufresne BOOK KEEPER
+--set_ds Frank Oz CORRECTIONS OFFICER
 --LAST KNOWN FOCUS ANCHOR
 --TOOLTIPS
 xEXEC
