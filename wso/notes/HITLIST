@@ -1,10 +1,6 @@
 /* HITLIST 20261231
 === BROKEN OR AGAINST SPEC
 
-= CLOSE STATE
-39. hotzone pointerdown hides bar but never sets activeMenu = bar. Typeahead gate dead.
-40. map pointerdown hides activeMenu without calling ds(). Bar hidden but aria-expanded still "true", list still inert:false. Next M shows list without clicking button.   
-
 
 === BUILT INS (BIN)
 PRINCIPLE
@@ -19,12 +15,18 @@ TB 1 why does talk back say "list" when i swipe onto basemap?? that makes zero s
 Talkback says list on basemap.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/Talkback%20says%20list%20on%20basemap.md
 === TAB INDEX (BIN)
 === LANDING ZONE
-
+42. rAF not enough for TalkBack. li is destroyed (inert+display:none) BEFORE rAF fires.
+TalkBack cursor is on the li, node vanishes, TalkBack falls to browser chrome before anchor.focus() lands.
+Fix: anchor.focus() in clickrunner BEFORE close(). TalkBack sees li→button→(li gone). No orphan moment.   
 = TB HZ HOTZONE
 18. TalkBack click button (main) — semi pass
 i can fernagle the button out of hiding with a weird two finger slide on hotzone
 19. TalkBack outside click (main) — fail
 why doesnt pinch to zoom or pan rotate on basemap hide main menu button
+19. TalkBack outside click (main) — fail
+why doesnt pinch to zoom or pan rotate on basemap hide main menu button
+ROOT CAUSE: OL map.on('pointerdown') is single-pointer synthetic event.
+Pinch is multi-touch, OL filters it. Fix: listen on map.getTargetElement() DOM level instead.   
 = TB LZ LANDING ZONE
 36. Talkback, contextmenu > OpenStreetMap > kicks TABINDEX to browser home button. the SIPxMENU should pass TAB from contextmenu to basemap
 20. TalkBack Toggle OpenStreetMap boots me to browser address bar, i think the ds needs a permanent LZ on the page at all times, probably needs to be the main menu button or basemap. Main Menu Button dsLZ pretty much solves 2 things
