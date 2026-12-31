@@ -8,9 +8,24 @@
 // PURPOSE: this document represents the DEFAULT STATE of everything in SIPxGT7 big enough for a LUT or STATE TO STATE TABLE. The file at this stage is not yet the final source of truth on the data in the LUTs because that is maybe for the end game. For now this file is basicly my thoughts on LUTs in relation to SIPxGT7
 /* INDEX
 LUTs for xBASEMAP
+  const ds_mapOSM
+  const ds_mapAerial
 LUTs for xMENU
+  const LUT_hotkey
+  const ds_mxbar
+  const ds_mxbtn
+  const ds_mxlist
+  const ds_cxdiv
+  const ds_cxlist
+  const ds_overlay
+  const nodes
+  const nodeIndex
+  const noderelations
+  const nodepool
 LUTs for xKEYNAV
+  const LUT_keynav
 LUTs for xTRACKS
+  const TRACKS
 */
 // ===== LUTs for xBASEMAP
 // cur:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xBASEMAP.js
