@@ -1,6 +1,6 @@
-// version:20261231_4
+// version:20261231_5
 // codename:modprep
-// changelog:modify function setTrack(map, id) to setTrack(id)
+// changelog:modify setTrack to askfor mapAerial not map
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xTRACKS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -21,7 +21,7 @@ function setTrack(id) {
   const bl = ol.proj.fromLonLat(t.BL);
   const tr = ol.proj.fromLonLat(t.TR);
   const extent = [bl[0], bl[1], tr[0], tr[1]];
-  map.getView().fit(extent, { padding: [0, 0, 0, 0] });
+  mapAerial.getView().fit(extent, { padding: [0, 0, 0, 0] });
 }
 function getViewportLONLAT(map) {
   const ext = mapAerial.getView().calculateExtent(mapAerial.getSize());
