@@ -1,6 +1,6 @@
-// version:20261231_4
+// version:20261231_5
 // codename:modprep
-// changelog:LUT_keynav moved to top of xDS
+// changelog:give clickrunner control of focus for a sec before close
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -368,6 +368,7 @@ function clickrunner(e) {
   if (!DA) return;
   const fn = DA.dataset.action;
   dispatch(fn, {});
+  anchor.focus();
   close();
 }
 function findDA(e) {
