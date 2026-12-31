@@ -1,0 +1,21 @@
+version:20261231_1
+=== STATUS testing
+=== TAB INDEX (BIN)
+=== LANDING ZONE
+=== DESCRIPTION: TALKBACK BOOTING ME
+42. rAF not enough for TalkBack. li is destroyed (inert+display:none) BEFORE rAF fires.
+TalkBack cursor is on the li, node vanishes, TalkBack falls to browser chrome before anchor.focus() lands.
+Fix: anchor.focus() in clickrunner BEFORE close(). TalkBack sees li→button→(li gone). No orphan moment.   
+## 42 — rAF not enough for TalkBack
+
+STATUS: [T]
+
+## TRIED
+- rAF after close() → browser focus correct, TalkBack still drops
+- anchor.focus() before close() in clickrunner → not yet tested
+
+## FIX
+Move anchor.focus() to before close() in clickrunner.
+
+## TEST
+TalkBack on → open dropdown → execute item → cursor stays on button.   
