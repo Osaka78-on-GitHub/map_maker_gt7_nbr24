@@ -58,8 +58,8 @@ document.addEventListener('keydown', (e) => {
 // ===== LUTs for xTRACKS
 const TRACKS = {
   NBR24: {
-    "BL": [6.918377678762595, 50.32146228683652 ],
-    "TR": [7.00704383961129,  50.381951103066484],
+    "BL": [ 6.918377678762595, 50.321462286836520 ],
+    "TR": [ 7.007043839611290, 50.381951103066484 ],
   }
   // suzuka goes here next
   // then bathurst
