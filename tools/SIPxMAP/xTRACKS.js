@@ -1,6 +1,6 @@
-// version:20261231_1
+// version:20261231_2
 // codename:modprep
-// changelog:add this file to repo
+// changelog:modify setTrack to open up the BLTR array
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xTRACKS.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // footnotes below
@@ -14,7 +14,9 @@ const LUT_Track_Coords = {
 }
 function setTrack(map, id) {
   const t = LUT_Track_Coords[id];
-  const extent = ol.proj.fromLonLat([t.BL, t.TR]);
+  const bl = ol.proj.fromLonLat(t.BL);
+  const tr = ol.proj.fromLonLat(t.TR);
+  const extent = [bl[0], bl[1], tr[0], tr[1]];
   map.getView().fit(extent, { padding: [0, 0, 0, 0] });
 }
 setTrack(mapAerial, 'NBR24');
