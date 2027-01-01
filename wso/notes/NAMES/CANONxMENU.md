@@ -1,7 +1,7 @@
-<!--version:20260101_6-->
+<!--version:20260101_7-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:updating xEXEC-->
+<!--changelog:how:remove Keynav section from body, it is imported now-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -136,12 +136,6 @@ function findDA
 function dispatch
 function close
 EL click cxdiv
-// xKEYNAV
-let items, cur, next
-const LUT_hotkey
-const LUT_keynav
-function keynav
-EL keydown document
 // xEVENT
 function autohide_on
 function autohide_off
