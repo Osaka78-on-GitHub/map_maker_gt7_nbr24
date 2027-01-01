@@ -181,14 +181,6 @@ MI    menu item
 TT    tooltip
 X,Y   co-ordinates
 x,y,z throwaway names
-// SHORTHAND
-CANON other code must conform
-??    im not sure
-wip   work in progress
-ddd   duplicated
-www   what im working on right now
-xxx   code block edges
-!!!   warning
 // NAME PHILOSHOPHY
 ALL NAMES are intentionally "Relational to Purpose or Parent (PP)" and itentionally hierachical.
 file names:     PP punchy
@@ -197,8 +189,6 @@ variable names: PP shorter and shorter
 CAPS:           PP established
 generic names:  generic ONLY allowed if PP context automatically clarifies a generic name meaning and MUST relate strictly to relevant specification
 XX not xx:      signifies acronym
-// GLARING OMMISSIONS
-split function keynav into funcs keynav, typeahead, hotkey
 // NOTES
 // note heirachy structure, this file is modularization preparation. the heirachy is being decided now and will knock on into the way the modules are split. 
 // note heirachy is TOP DOWN: so MODULENAME=FILENAME > TOP LEVEL SCOPE > xNAME=FUTUREMODULENAME > functionNAME > letNAME > constNAME
@@ -208,5 +198,15 @@ split function keynav into funcs keynav, typeahead, hotkey
 // QUESTIONS
 if something doesnt make sense why, ASK
 // ISSUES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/issues
+// GLARING OMMISSIONS
+split function keynav into funcs keynav, typeahead, hotkey
+// SHORTHAND
+CANON other code must conform
+??    im not sure
+wip   work in progress
+ddd   duplicated
+www   what im working on right now
+xxx   code block edges
+!!!   warning
 END */
 ```
