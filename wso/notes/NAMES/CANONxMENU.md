@@ -1,7 +1,7 @@
 <!--version:20260101_5-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:updating Abbreviations-->
+<!--changelog:how:updating xEXEC-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -129,10 +129,12 @@ function TTinit
   EL focusout  container
 function TTmake
 // xEXEC
+function clickrunner
+  const DA
+  const fn
+function findDA
 function dispatch
 function close
-function findDA
-function clickrunner
 EL click cxdiv
 // xKEYNAV
 let items, cur, next
