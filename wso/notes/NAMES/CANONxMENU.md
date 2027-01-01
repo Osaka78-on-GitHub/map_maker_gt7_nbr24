@@ -25,7 +25,7 @@ GOOD LUCK WITH IT
 abc
 // FILE ID =====
 // IMPORT =====
-import {mapOSM, mapAerial} from xBASEMAP
+import { mapOSM, mapAerial } from xBASEMAP
   const params
   const center
   const zoom
