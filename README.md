@@ -1,3 +1,10 @@
+<!--
+version:20270101_1
+codename:whiparound
+changelog:why:updating readme
+changelog:how:add file id, update sections: Map Maker
+file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/README.md
+-->
 # WIP
 
 Designed with assistance from the Brave Search AI assistant.
@@ -26,12 +33,7 @@ https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 
 - **Left panel:** OSM base map (toggle with "OSM" button)
 - **Right panel:** DOP20 aerial photography (Rheinland-Pfalz Geoportal WMS)
-- **Draw/edit:** Geoman toolbar (top-left of aerial panel)
-- **Tags:** "Tags" button opens a panel to add/edit key=value tags per feature.
-- **Persistence:** All edits auto-save to browser localStorage. Open the page
-  later and your work is still there.
-- **Export:** "Export" button downloads a GeoJSON file.
-
+- various simply lovely things that are not not optimal
 
 
 ## SIPxGT7
