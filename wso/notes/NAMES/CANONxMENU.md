@@ -1,7 +1,7 @@
-<!--version:20260101_2-->
+<!--version:20260101_3-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:adding BASEMAP import index-->
+<!--changelog:how:adding TRACKS import index-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -51,6 +51,17 @@ import {keynav} from xKEYNAV
   // keynav
   export {keynav}
 import {tracks} from xTRACKS
+  import { mapAerial } from xBASEMAP
+  const LUT_track_coords
+    NBR24
+    NBRNords
+  const trackpool
+  function setTrack
+  function getViewportLONLAT
+  export const tracks
+    setTrack
+    LUT_track_coords
+    trackpool
 // TOP LEVEL SCOPE
 let allOverlays
 let allCoords
