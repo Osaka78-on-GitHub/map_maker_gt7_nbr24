@@ -1,7 +1,7 @@
-<!--version:20260101_11-->
+<!--version:20270102_1-->
 <!--codename:wordshavemeaning-->
-<!--changelog:why:dumping abbreviations and shorthand here, get it out of every file, planning to make it separate references down the track, trying to get more speed out of the browser, previously it was duplicated across many code files-->
-<!--changelog:how:consolidate footnotes abbreviations and shorthand-->
+<!--changelog:why:simplification of doc order-->
+<!--changelog:how:shifted position of footnote sections-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
