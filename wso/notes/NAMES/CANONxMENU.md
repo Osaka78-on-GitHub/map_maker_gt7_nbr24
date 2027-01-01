@@ -1,4 +1,4 @@
-<!--version:20260101_10-->
+<!--version:20260101_11-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
 <!--changelog:how:update xDO import-->
@@ -75,7 +75,7 @@ import { xDO } from xDO
     getAltitude
     SIPxXXD
   }
-// IMPORT DESTRUCTURE
+// IMPORT DESTRUCTURE =====
 const { mapOSM, mapAerial } = basemap
 const { toggleOSM, getAltitude, SIPxXXD, } = xDO
 // TOP LEVEL SCOPE =====
