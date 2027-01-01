@@ -1,11 +1,11 @@
-// version:20270101_4
+// version:20270101_5
 // codename:modprep
-// changelog:why:set up parameters for xDO
-// changelog:how:add idx to const pool, add node args for getAltitude idx, setCoord
+// changelog:why:speed
+// changelog:how:boil down footnotes, ref links
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
-// ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
-// ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
+// ref:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
+// ref:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // IMPORT =====
 import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -24,7 +24,7 @@ let anchor;
 let autohide_id;
 const autohide_ms = 34000
 // xDS =====
-// === Hotkeys here for now awaiting LUT file split off
+// Hotkey place holder before LUT file split off
 const LUT_hotkey = {
   m: show_mxbar,
   o: toggleOSM,
@@ -498,17 +498,16 @@ export const menus = { mxmenu, cxmenu };
 // END =====
 /* FOOTNOTES
 ## SHORTHAND
-CANON  other code must conform
-??     im not sure
-//xxx  code block edges
-//wip  work in progress
-//www  what im working on right now
-//!!!  warning
-//ddd  duplication
-// ABBREVIATIONS
+CANON other code must conform
+??    im not sure
+xxx   code block edges
+wip   work in progress
+www   what im working on right now
+!!!   warning
+ddd   duplication
+## ABBREVIATIONS EXAMPLES
 el         element
 EL         event listener
-MI         menu item
 X,Y        co-ordinates
 x,y,z      throwaway names
 XX not xx: signifies acronym
