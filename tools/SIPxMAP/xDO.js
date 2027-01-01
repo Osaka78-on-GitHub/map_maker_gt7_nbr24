@@ -1,7 +1,7 @@
-// version:20270101_1
+// version:20270101_2
 // codename:modprep
-// changelog:why:split xDO to module for sanity
-// changelog:how:straight copy paste from xMENU, set up file id, footnotes, body, first draft, export xDO
+// changelog:why:set up foundational method to pass critical variables back and forth, this will be wip from here on out, seaching for perfect method
+// changelog:how:idx, setCoord as parameters for getAltitude
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xDO.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -29,9 +29,10 @@ function toggleOSM() {
     mapAerial.updateSize();
   }
 }
-function getAltitude(coord, overlay) {
-  const idx = allOverlays.indexOf(overlay);
+function getAltitude(coord, overlay, idx, setCoord) {
+  const idx = allOverlays.indexOf(overlay); //??? keep
   const [lng, lat] = ol.proj.toLonLat(coord);
+  setCoord(idx, coord);
   const sources = [ {
     label: 'Open-Meteo: DEM90',
     url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`,
