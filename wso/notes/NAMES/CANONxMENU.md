@@ -1,7 +1,7 @@
-<!--version:20260101_3-->
+<!--version:20260101_4-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:updating xDO-->
+<!--changelog:how:updating xSHOW-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -105,8 +105,9 @@ function show_mxlist
 function show_cxlist
 function hide_menus
 function fit
-function get_ds
-function set_ds
+function get_ds // Andy Dufresne - Book Keeper
+  // LAST KNOWN FOCUS ANCHOR
+function set_ds // Frank Oz - Corrections Officer
 function makeItems
 function getItems
   const NR
@@ -116,14 +117,16 @@ function TTinit
   let TTtimeout
   const TTms
   const TToffset
-  function TThide
   function TTshow
-  function MIfind
-  EL mouseover
-  EL mousemove
-  EL mouseout
-  EL focusin
-  EL focusout
+    const TTdesc
+    const TT
+  function TThide
+  function findMI
+  EL mouseover container
+  EL mousemove container
+  EL mouseout  container
+  EL focusin   container
+  EL focusout  container
 function TTmake
 // xEXEC
 function dispatch
