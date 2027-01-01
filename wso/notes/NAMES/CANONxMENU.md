@@ -1,7 +1,7 @@
 <!--version:20260101_3-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:adding TRACKS import index-->
+<!--changelog:how:updating xDO-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -82,12 +82,19 @@ const noderelations
 const nodepool
 // xDO
 function toggleOSM
+  const mOSM
+  const visible
 function getAltitude
   const idx //ddd
-  // wip function overlayformat
-  // wip function overlayrender
-function getViewportLONLAT
+  const [lng, lat]
+  const sources
+// wip function overlayformat
+  Promise.allSettled
+// wip function overlayrender
+  allCoords[idx]
 function SIPxXXD
+function getViewportLONLAT
+  const ext
 // xSHOW
 const mxbar
 const mxbtn
