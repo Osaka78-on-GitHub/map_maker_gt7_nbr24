@@ -1,15 +1,17 @@
-// version:20261231_9
+// version:20270101_1
 // codename:modprep
-// changelog:modify node LUT for NBRNords
+// changelog:updating index, wip splitting xDO to module, updated basemap import and destructure method
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // ref:STATE_TABLES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/STATE_TABLES
 // footnotes below
 // IMPORT =====
-import { mapOSM, mapAerial } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
+import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 import { keynav } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xKEYNAV.js';
 import { tracks } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xTRACKS.js';
+// IMPORT DESTRUCTURE
+const { mapOSM, mapAerial } = basemap;
 // TOP LEVEL SCOPE =====
 let activeMenu = null;
 let allCoords = [];
@@ -555,11 +557,18 @@ x,y,z      throwaway names
 XX not xx: signifies acronym
 */
 /*
-// INDEX
+// INDEX BASIC WORKING STRUCTURE
 IMPORT
+{mapOSM, mapAerial} from xBASEMAP
+{keynav} from xKEYNAV
+{tracks} from xTRACKS
 TOP LEVEL SCOPE
 xDS
 xDO
+function toggleOSM
+function getAltitude
+function SIPxXXD
+function getViewportLONLAT
 xSHOW
 --get_ds Andy Dufresne BOOK KEEPER
 --set_ds Frank Oz CORRECTIONS OFFICER
