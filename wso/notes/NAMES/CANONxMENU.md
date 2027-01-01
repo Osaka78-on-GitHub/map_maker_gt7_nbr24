@@ -1,7 +1,7 @@
-<!--version:20260101_4-->
+<!--version:20260101_5-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:updating xSHOW-->
+<!--changelog:how:updating Abbreviations-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -169,9 +169,13 @@ xyz
 /* FOOTNOTES
 // ABBREVIATIONS
 ddd   duplicated
+DA    data action
 el    element
 EL    event listener
+fn    function
+idx   index
 MI    menu item
+TT    tooltip
 X,Y   co-ordinates
 x,y,z throwaway names
 // SHORTHAND
