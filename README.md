@@ -2,7 +2,7 @@
 version:20270101_1
 codename:whiparound
 changelog:why:updating readme
-changelog:how:add file id, update sections: Map Maker
+changelog:how:toggle with OSM button, to toggle with O hotkey
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/README.md
 -->
 # WIP
@@ -28,22 +28,13 @@ https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 | `cloudflare`  | Signal server | WebRTC pipe          |
 
 ## Map Maker
-
-
-
-- **Left panel:** OSM base map (toggle with "OSM" button)
-- **Right panel:** DOP20 aerial photography (Rheinland-Pfalz Geoportal WMS)
+- **Left panel:** OSM basemap (toggle with "O" hotkey)
+- **Right panel:** Aerial photography (Best in class)
 - various simply lovely things that are not not optimal
 
 
 ## SIPxGT7
 CLI for 'Simulator Interface Packet GT7 ver 0.0.'
-
-
-
-   
-
-
 
 ### Config
 Add your PlayStation(s) to `config.py`
@@ -63,7 +54,6 @@ python3.15 main.py
 ### Minimum Requirements
 PlayStation, GT7 and SIPxGT7 on same LAN
 (Tested on GT7 1.72, PS4, PS5, Ubuntu22, Python3.15)
-
 
 ## Credits
 | What            | Who                       | License | Where                                                                                                         |
@@ -95,8 +85,6 @@ This is the big one. The Salsa20 key, packet sizes, masks (0xDEADBEAF / 0xDEADBE
 | **Beregoz**         | Feature: "C" telemetry format discovered: [Surfaces](https://github.com/Nenkai/PDTools/issues/18#issuecomment-4156683754)                    |
 | **MoebiusX**        | [Minimal Java Script Salsa20 stream cipher](https://github.com/MoebiusX/gt7-telemetry-analyzer/blob/main/src/capture/salsa20.js)             |
 | **GT Planet**       | Gave us a place to talk [GTPlanet.net](https://www.gtplanet.net)                                                                             |
-
-
 
 ## Other credits
 
