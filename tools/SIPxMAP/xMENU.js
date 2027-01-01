@@ -1,9 +1,7 @@
-// version:20270101_3
+// version:20270101_4
 // codename:modprep
-// changelog:why:A split xDO module off for sanity of mind, file order and compartmentalization.
-// changelog:how:A cut xDO from here, paste to xDO.js aka rip the bandaid off, aka suckitandsee, import xDO destructure xDO
-// changelog:why:B speed
-// changelog:how:B move index to ref:CANONxMENU.md
+// changelog:why:set up parameters for xDO
+// changelog:how:add idx to const pool, add node args for getAltitude idx, setCoord
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -114,7 +112,7 @@ const nodes = [
   },
   { ID: 2, funcname: "getAltitude",
     tags: { 
-      args: "coord, overlay",
+      args: "coord, overlay, idx, setCoord",
       label: "Altitude",
       tooltip: "Get altitude for this co-ordinate.",
       info: "Uses Open-Meteo as the primary source for lookups. Topographical resolution is notated in the search result and dependant on the source. For example, 'DEM90' means 90 meter resolution.",
@@ -367,7 +365,13 @@ cxdiv.addEventListener('click', (e) => {
   const fn = DA.dataset.action;
   for (let i = 0; i < allOverlays.length; i++) {
     if (allCoords[i] !== null) {
-      const pool = { coord: allCoords[i], overlay: allOverlays[i] };
+      const pool = { 
+        coord: allCoords[i],
+        overlay: allOverlays[i],
+        idx: i, setCoord: (i, c) => { 
+          allCoords[i] = c;
+        },
+      };
       dispatch(fn, pool);
       hide_menus();
       return;
