@@ -58,7 +58,7 @@ import { tracks } from xTRACKS
     LUT_track_coords
     trackpool
 import { xDO } from xDO
-  import {mapOSM, mapAerial} from xBASEMAP
+  import { basemap } from xBASEMAP
   const { mapOSM, mapAerial } = basemap
   function toggleOSM
     const mOSM
