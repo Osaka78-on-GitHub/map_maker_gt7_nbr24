@@ -1,7 +1,7 @@
-<!--version:20260101_8-->
+<!--version:20260101_10-->
 <!--codename:wordshavemeaning-->
-<!--changelog:why:working on index-->
-<!--changelog:how:update xEVENT, added ===== for headings -->
+<!--changelog:why:A working on index, B add glaring ommission, C whiparound-->
+<!--changelog:how:update xMENU B notes on keynav-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -143,14 +143,16 @@ EL focusin document // FOCUS ANCHOR
 function mxmenu
   EL focusin     mxbar
   EL focusout    mxbar
+  EL mouseenter  mxbar
+  EL mouseleave  mxbar
   EL pointerdown document
   EL click       mxlist
   EL click       mxbtn
 function cxmenu
   const overlay
   EL beforeinput overlay
-  const idx //ddd
-  const cx
+  const idx   //ddd
+  const mapID
   function on_cxmenu
   EL contextmenu map
   let pdX, pdY
@@ -182,8 +184,7 @@ CAPS:           PP established
 generic names:  generic ONLY allowed if PP context automatically clarifies a generic name meaning and MUST relate strictly to relevant specification
 XX not xx:      signifies acronym
 // GLARING OMMISSIONS
-function typeahead
-???
+split function keynav into funcs keynav, typeahead, hotkey
 // NOTES
 // note heirachy structure, this file is modularization preparation. the heirachy is being decided now and will knock on into the way the modules are split. 
 // note heirachy is TOP DOWN: so MODULENAME=FILENAME > TOP LEVEL SCOPE > xNAME=FUTUREMODULENAME > functionNAME > letNAME > constNAME
