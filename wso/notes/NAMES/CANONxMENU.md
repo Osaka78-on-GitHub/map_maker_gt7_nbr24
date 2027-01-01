@@ -1,7 +1,9 @@
-<!--version:20260101_1-->
+<!--version:20260101_2-->
 <!--codename:wordshavemeaning-->
-<!--changelog:working on INDEX concept to keep track of what is where, by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
+<!--changelog:why:working on index-->
+<!--changelog:how:adding BASEMAP import index-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
+<!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
 This document is a simple attempt at canonical names for xMENU.js.
 It relates to the entirety of SIPxGT7.
@@ -24,6 +26,22 @@ abc
 // FILE ID
 // IMPORT
 import {mapOSM, mapAerial} from xBASEMAP
+  // setup
+  const params
+  const center
+  const zoom
+  const STORAGE_KEY
+  // Map 1 OSM
+  const attributionOSM
+  const mapOSM
+  // Map 2 Aerial
+  const attributionNBR
+  const mapAerial
+  // Sync
+  let mapLOCK
+  function mapSYNC
+  // EXPORT
+  export const basemap = { mapOSM, mapAerial };
 import {keynav} from xKEYNAV
   let x, items, cur, next, pass;
   const LUT_keynav
