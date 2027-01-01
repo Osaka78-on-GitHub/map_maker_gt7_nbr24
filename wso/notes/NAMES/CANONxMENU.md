@@ -1,3 +1,7 @@
+<!--version:20260101_1-->
+<!--codename:wordshavemeaning-->
+<!--changelog:working on INDEX concept to keep track of what is where, by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
+<!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 # CANON xMENU
 This document is a simple attempt at canonical names for xMENU.js.
 It relates to the entirety of SIPxGT7.
@@ -6,9 +10,10 @@ will forever save everyone mountains of time.
 
 GOOD LUCK WITH IT
 ```js
-// version:20261228_7
+// FILE ID
+// version:20260101_1
 // codename:wordshavemeaning
-// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.m
+// file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
 // language:Java Script
 // purpose:illustrationonly
 // order:top feeds bottom
@@ -17,8 +22,17 @@ GOOD LUCK WITH IT
 // MODPREP.LIVE attempts to conform the last working live xMENU.js to the concepts and orders laid out in this doc.
 abc
 // FILE ID
-// IMPORTS
-import { mapOSM, mapAerial } from xBASEMAP
+// IMPORT
+import {mapOSM, mapAerial} from xBASEMAP
+import {keynav} from xKEYNAV
+  let x, items, cur, next, pass;
+  const LUT_keynav
+  function keynav
+  // hotkey
+  // typeahead
+  // keynav
+  export {keynav}
+import {tracks} from xTRACKS
 // TOP LEVEL SCOPE
 let allOverlays
 let allCoords
@@ -43,6 +57,7 @@ function getAltitude
   const idx //ddd
   // wip function overlayformat
   // wip function overlayrender
+function getViewportLONLAT
 function SIPxXXD
 // xSHOW
 const mxbar
@@ -139,5 +154,6 @@ function typeahead
 // B if an entire xNAME is TOP LEVEL state it like so, for eg. '// xDS // TOP LEVEL SCOPE'
 // QUESTIONS
 if something doesnt make sense why, ASK
+// ISSUES https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/issues
 END */
 ```
