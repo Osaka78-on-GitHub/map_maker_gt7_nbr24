@@ -1,7 +1,7 @@
 <!--version:20260101_10-->
 <!--codename:wordshavemeaning-->
-<!--changelog:why:A working on index, B add glaring ommission, C whiparound-->
-<!--changelog:how:update xMENU B notes on keynav-->
+<!--changelog:why:working on index-->
+<!--changelog:how:update xDO import-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -57,14 +57,37 @@ import { tracks } from xTRACKS
     setTrack
     LUT_track_coords
     trackpool
+import { xDO } from xDO
+  // xDO =====
+  import {mapOSM, mapAerial} from xBASEMAP
+  const { mapOSM, mapAerial } = basemap
+  function toggleOSM
+    const mOSM
+    const visible
+  function getAltitude
+    const [lng, lat]
+    const sources
+  // wip function overlayformat
+  // wip function overlayrender
+  function SIPxXXD
+  export const xDO = {
+    toggleOSM
+    getAltitude
+    SIPxXXD
+  }
+// IMPORT DESTRUCTURE
+const { mapOSM, mapAerial } = basemap
+const { toggleOSM, getAltitude, SIPxXXD, } = xDO
 // TOP LEVEL SCOPE =====
-let allOverlays
-let allCoords
 let activeMenu
+let allCoords
+let allOverlays
 let clickSuppressNext
+let anchor
 let autohide_id
 const autohide_ms
 // xDS // TOP LEVEL SCOPE =====
+const LUT_hotkey
 const ds_mxbar
 const ds_mxbtn
 const ds_mxlist
@@ -75,21 +98,6 @@ const nodes
 const nodeIndex
 const noderelations
 const nodepool
-// xDO =====
-function toggleOSM
-  const mOSM
-  const visible
-function getAltitude
-  const idx //ddd
-  const [lng, lat]
-  const sources
-// wip function overlayformat
-  Promise.allSettled
-// wip function overlayrender
-  allCoords[idx]
-function SIPxXXD
-function getViewportLONLAT
-  const ext
 // xSHOW =====
 const mxbar
 const mxbtn
