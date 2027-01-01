@@ -1,7 +1,7 @@
 <!--version:20260101_11-->
 <!--codename:wordshavemeaning-->
-<!--changelog:why:working on index-->
-<!--changelog:how:update xDO import-->
+<!--changelog:why:dumping abbreviations and shorthand here, get it out of every file, planning to make it separate references down the track, trying to get more speed out of the browser, previously it was duplicated across many code files-->
+<!--changelog:how:consolidate footnotes abbreviations and shorthand-->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -170,9 +170,8 @@ export const menus = { mxmenu, cxmenu }
 // FOOTNOTES =====
 xyz
 /* FOOTNOTES
-// ABBREVIATIONS
+// ABBREVIATION EXAMPLES
 ===== heading
-ddd   duplicated
 DA    data action
 el    element
 EL    event listener
@@ -183,6 +182,14 @@ TT    tooltip
 X,Y   co-ordinates
 x,y,z throwaway names
 // SHORTHAND
+CANON other code must conform
+??    im not sure
+wip   work in progress
+ddd   duplicated
+www   what im working on right now
+xxx   code block edges
+!!!   warning
+// NAME PHILOSHOPHY
 ALL NAMES are intentionally "Relational to Purpose or Parent (PP)" and itentionally hierachical.
 file names:     PP punchy
 function names: PP long
