@@ -1,6 +1,7 @@
-// version:20270101_1
+// version:20270101_2
 // codename:modprep
-// changelog:updating index, wip splitting xDO to module, updated basemap import and destructure method
+// changelog:why:name clash on mapID and cxmenu and so on
+// changelog:how:mapID variablename to mapID
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -249,8 +250,8 @@ function show_mxlist() {
   activeMenu = mxbar;
   mxbtn.setAttribute("aria-expanded", "true");
 }
-function show_cxlist(X, Y, cx) {
-  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(cx)}</ul>${TTmake(cx)}`;
+function show_cxlist(X, Y, mapID) {
+  cxdiv.innerHTML = `<ul role="menu" aria-orientation="vertical" tabindex="0">${makeItems(mapID)}</ul>${TTmake(mapID)}`;
 
   cxdiv.style.display = 'block';
   fit(cxdiv, X, Y);
@@ -293,8 +294,8 @@ function set_ds(el, ds) {
   if (ds.prop)  Object.entries(ds.prop).forEach(([k, v]) => el[k] = v);
   if (ds.style) Object.entries(ds.style).forEach(([k, v]) => el.style[k] = v);
 }
-function makeItems(cx) {
-  return getItems(cx)
+function makeItems(mapID) {
+  return getItems(mapID)
     .map(fn => {
       const t = nodeIndex[fn].tags;
       const describedBy = t.tooltip ? ` aria-describedby="TT-${fn}"` : '';
@@ -302,8 +303,8 @@ function makeItems(cx) {
     })
     .join('');
 }
-function getItems(cx) {
-  const NR = noderelations.find(r => r.tags[cx]);
+function getItems(mapID) {
+  const NR = noderelations.find(r => r.tags[mapID]);
   return NR ? NR.members.map(m => nodes.find(n => n.ID === m.ref).funcname) : [];
 }
 function getLabel(fn) {
@@ -376,8 +377,8 @@ function TTinit(container) {
     if (MI) TThide();
   });
 }
-function TTmake(cx) {
-  return getItems(cx)
+function TTmake(mapID) {
+  return getItems(mapID)
     .map(fn => {
       const t = nodeIndex[fn].tags;
       return t.tooltip
@@ -508,7 +509,7 @@ function cxmenu(map) {
     'beforeinput', e => e.preventDefault()
   );
   const idx = allOverlays.length;
-  const cx = map.getTargetElement().id;
+  const mapID = map.getTargetElement().id;
   allOverlays.push(overlay);
   allCoords.push(null);
   function on_cxmenu(e) {
@@ -516,7 +517,7 @@ function cxmenu(map) {
     clickSuppressNext = true;
     hide_menus();
     allCoords[idx] = e.coordinate;
-    show_cxlist(e.originalEvent.clientX, e.originalEvent.clientY, cx);
+    show_cxlist(e.originalEvent.clientX, e.originalEvent.clientY, mapID);
   }
   map.on('contextmenu', on_cxmenu);
   let pdX, pdY;
@@ -557,9 +558,10 @@ x,y,z      throwaway names
 XX not xx: signifies acronym
 */
 /*
-// INDEX BASIC WORKING STRUCTURE
+// INDEX OVERVIEW
+FILE ID
 IMPORT
-{mapOSM, mapAerial} from xBASEMAP
+{basemap} from xBASEMAP
 {keynav} from xKEYNAV
 {tracks} from xTRACKS
 TOP LEVEL SCOPE
@@ -570,16 +572,16 @@ function getAltitude
 function SIPxXXD
 function getViewportLONLAT
 xSHOW
---get_ds Andy Dufresne BOOK KEEPER
---set_ds Frank Oz CORRECTIONS OFFICER
---LAST KNOWN FOCUS ANCHOR
---TOOLTIPS
+function get_ds Andy Dufresne BOOK KEEPER
+function set_ds Frank Oz CORRECTIONS OFFICER
+// LAST KNOWN FOCUS ANCHOR
+// TOOLTIPS
 xEXEC
 xEVENT
---EVENT MANAGER PERFECT CALLS
---CALL HOTZONE
---CALL KEYNAV
---FOCUS ANCHOR
+// EVENT MANAGER PERFECT CALLS
+// CALL HOTZONE
+// CALL KEYNAV
+// FOCUS ANCHOR
 xMENU
 EXPORT
 */
