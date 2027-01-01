@@ -1,7 +1,9 @@
-// version:20270101_2
+// version:20270101_3
 // codename:modprep
-// changelog:why:name clash on mapID and cxmenu and so on
-// changelog:how:mapID variablename to mapID
+// changelog:why:A split xDO module off for sanity of mind, file order and compartmentalization.
+// changelog:how:A cut xDO from here, paste to xDO.js aka rip the bandaid off, aka suckitandsee, import xDO destructure xDO
+// changelog:why:B speed
+// changelog:how:B move index to ref:CANONxMENU.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -11,8 +13,10 @@
 import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
 import { keynav } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xKEYNAV.js';
 import { tracks } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xTRACKS.js';
+import { xDO } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xDO.js';
 // IMPORT DESTRUCTURE
 const { mapOSM, mapAerial } = basemap;
+const { toggleOSM, getAltitude, SIPxXXD, } = xDO;
 // TOP LEVEL SCOPE =====
 let activeMenu = null;
 let allCoords = [];
@@ -168,59 +172,7 @@ const nodepool = {
   SIPxXXD,
   ...tracks.trackpool, 
 };
-// xDO =====
-function toggleOSM() {
-  const mOSM = document.getElementById('mapOSM');
-  const visible = getComputedStyle(mOSM).display !== 'none';
-  if (!visible) {
-    mOSM.style.display = 'block';
-    mOSM.style.flex = '1';
-    requestAnimationFrame(() => {
-      mapOSM.updateSize();
-      const mAER = mapAerial.getView();
-      mapOSM.getView().setCenter(mAER.getCenter());
-      mapOSM.getView().setZoom(mAER.getZoom());
-    });
-  } else {
-    mOSM.style.display = 'none';
-    mapAerial.updateSize();
-  }
-}
-function getAltitude(coord, overlay) {
-  const idx = allOverlays.indexOf(overlay);
-  const [lng, lat] = ol.proj.toLonLat(coord);
-  const sources = [ {
-    label: 'Open-Meteo: DEM90',
-    url: `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`,
-    parse: d => d.elevation[0]
-  }, ];
-// wip function overlayformat
-  Promise.allSettled(
-    sources.map(s => fetch(s.url).then(r => r.json()).then(s.parse))
-  ).then(results => {
-    const lines = results.map((r, i) =>
-      r.status === 'fulfilled'
-        ? `<span aria-hidden="true">⛰️</span> ${r.value.toFixed(1)} meters<br>${sources[i].label}`
-        : `? ${sources[i].label}`
-    ).join('<br>');
-// wip function overlayrender
-    allCoords[idx] = coord;
-    overlay.setPosition(coord);
-    overlay.getElement().innerHTML = `<div aria-live="polite">${lines}</div>`;
-    overlay.getElement().focus();
-  });
-}
-function SIPxXXD() {
-  // stub
-}
-function getViewportLONLAT(map) {
-  const ext = mapAerial.getView().calculateExtent(mapAerial.getSize());
-  return {
-    bl: ol.proj.toLonLat([ext[0], ext[1]]),
-    tr: ol.proj.toLonLat([ext[2], ext[3]]),
-  };
-}
-window.getViewportLONLAT = getViewportLONLAT;
+
 // xSHOW =====
 const mxbar = document.getElementById('main-menu-bar');
 const mxbtn = document.querySelector('#main-menu-button');
@@ -556,32 +508,4 @@ MI         menu item
 X,Y        co-ordinates
 x,y,z      throwaway names
 XX not xx: signifies acronym
-*/
-/*
-// INDEX OVERVIEW
-FILE ID
-IMPORT
-{basemap} from xBASEMAP
-{keynav} from xKEYNAV
-{tracks} from xTRACKS
-TOP LEVEL SCOPE
-xDS
-xDO
-function toggleOSM
-function getAltitude
-function SIPxXXD
-function getViewportLONLAT
-xSHOW
-function get_ds Andy Dufresne BOOK KEEPER
-function set_ds Frank Oz CORRECTIONS OFFICER
-// LAST KNOWN FOCUS ANCHOR
-// TOOLTIPS
-xEXEC
-xEVENT
-// EVENT MANAGER PERFECT CALLS
-// CALL HOTZONE
-// CALL KEYNAV
-// FOCUS ANCHOR
-xMENU
-EXPORT
 */
