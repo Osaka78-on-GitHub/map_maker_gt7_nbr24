@@ -1,7 +1,7 @@
-<!--version:20260101_7-->
+<!--version:20260101_8-->
 <!--codename:wordshavemeaning-->
 <!--changelog:why:working on index-->
-<!--changelog:how:remove Keynav section from body, it is imported now-->
+<!--changelog:how:update xEVENT, added ===== for headings -->
 <!--file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md-->
 <!--note:by the nature of xMENU basicly being the seed of the entire xMAP group of files, this file will most probably become the defacto index for SIPxMAP-->
 # CANON xMENU
@@ -23,34 +23,29 @@ GOOD LUCK WITH IT
 // concepts from abc to xyz is passed to MODPREP.LIVE
 // MODPREP.LIVE attempts to conform the last working live xMENU.js to the concepts and orders laid out in this doc.
 abc
-// FILE ID
-// IMPORT
+// FILE ID =====
+// IMPORT =====
 import {mapOSM, mapAerial} from xBASEMAP
-  // setup
   const params
   const center
   const zoom
   const STORAGE_KEY
-  // Map 1 OSM
   const attributionOSM
   const mapOSM
-  // Map 2 Aerial
   const attributionNBR
   const mapAerial
-  // Sync
   let mapLOCK
   function mapSYNC
-  // EXPORT
   export const basemap = { mapOSM, mapAerial };
-import {keynav} from xKEYNAV
+import { keynav } from xKEYNAV
   let x, items, cur, next, pass;
   const LUT_keynav
   function keynav
   // hotkey
   // typeahead
   // keynav
-  export {keynav}
-import {tracks} from xTRACKS
+  export { keynav }
+import { tracks } from xTRACKS
   import { mapAerial } from xBASEMAP
   const LUT_track_coords
     NBR24
@@ -62,14 +57,14 @@ import {tracks} from xTRACKS
     setTrack
     LUT_track_coords
     trackpool
-// TOP LEVEL SCOPE
+// TOP LEVEL SCOPE =====
 let allOverlays
 let allCoords
 let activeMenu
 let clickSuppressNext
 let autohide_id
 const autohide_ms
-// xDS // TOP LEVEL SCOPE
+// xDS // TOP LEVEL SCOPE =====
 const ds_mxbar
 const ds_mxbtn
 const ds_mxlist
@@ -80,7 +75,7 @@ const nodes
 const nodeIndex
 const noderelations
 const nodepool
-// xDO
+// xDO =====
 function toggleOSM
   const mOSM
   const visible
@@ -95,7 +90,7 @@ function getAltitude
 function SIPxXXD
 function getViewportLONLAT
   const ext
-// xSHOW
+// xSHOW =====
 const mxbar
 const mxbtn
 const mxlist
@@ -128,7 +123,7 @@ function TTinit
   EL focusin   container
   EL focusout  container
 function TTmake
-// xEXEC
+// xEXEC =====
 function clickrunner
   const DA
   const fn
@@ -136,12 +131,15 @@ function findDA
 function dispatch
 function close
 EL click cxdiv
-// xEVENT
+// xEVENT =====
 function autohide_on
 function autohide_off
 function hotzone
-EL click document
-// xMENU
+// EVENT MANAGER PERFECT CALLS
+EL click   document // CALL HOTZONE
+EL keydown document // CALL KEYNAV
+EL focusin document // FOCUS ANCHOR
+// xMENU =====
 function mxmenu
   EL focusin     mxbar
   EL focusout    mxbar
@@ -158,12 +156,13 @@ function cxmenu
   let pdX, pdY
   EL pointerdown map
   EL pointerup   map
-// EXPORT
+// EXPORT =====
 export const menus = { mxmenu, cxmenu }
-// FOOTNOTES
+// FOOTNOTES =====
 xyz
 /* FOOTNOTES
 // ABBREVIATIONS
+===== heading
 ddd   duplicated
 DA    data action
 el    element
