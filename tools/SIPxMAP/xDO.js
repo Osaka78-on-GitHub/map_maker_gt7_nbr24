@@ -1,7 +1,7 @@
-// version:20270101_3
+// version:20270101_4
 // codename:modprep
-// changelog:why:set up foundational method to pass critical variables back and forth, this will be wip from here on out, seaching for perfect method
-// changelog:how:remove line from getAltitude 'const idx = allOverlays.indexOf(overlay); //??? keep'
+// changelog:why:error Uncaught (in promise) ReferenceError: allCoords is not defined at xDO.js:50:5
+// changelog:how:Line 50 is the old direct write. Replace it with setCoord: `setCoord(idx, coord);`
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xDO.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -47,7 +47,7 @@ function getAltitude(coord, overlay, idx, setCoord) {
         : `? ${sources[i].label}`
     ).join('<br>');
 // wip function overlayrender
-    allCoords[idx] = coord;
+    setCoord(idx, coord);
     overlay.setPosition(coord);
     overlay.getElement().innerHTML = `<div aria-live="polite">${lines}</div>`;
     overlay.getElement().focus();
