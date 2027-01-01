@@ -1,11 +1,10 @@
-// version:20270101_4
+// version:20270101_5
 // codename:modprep
-// changelog:why:error Uncaught (in promise) ReferenceError: allCoords is not defined at xDO.js:50:5
-// changelog:how:Line 50 is the old direct write. Replace it with setCoord: `setCoord(idx, coord);`
+// changelog:why:speed
+// changelog:how:remove footnotes
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xDO.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:CANONxMENU.md https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
-// footnotes below
 // xDO =====
 // IMPORT =====
 import { basemap } from 'https://osaka78-on-github.github.io/map_maker_gt7_nbr24/tools/SIPxMAP/xBASEMAP.js';
@@ -63,20 +62,3 @@ export const xDO = {
   SIPxXXD,
 };
 // END =====
-/* FOOTNOTES
-## SHORTHAND
-CANON  other code must conform
-??     im not sure
-//xxx  code block edges
-//wip  work in progress
-//www  what im working on right now
-//!!!  warning
-//ddd  duplication
-// ABBREVIATIONS
-el         element
-EL         event listener
-MI         menu item
-X,Y        co-ordinates
-x,y,z      throwaway names
-XX not xx: signifies acronym
-*/
