@@ -3,7 +3,7 @@ version:20270102_1
 codename:perfectinformation
 changelog:WHY:document designed to save pain later, based on the methods AWK used to design AWK and Linus uses to work on LINUX. Design Document is a AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say.
 changelog:HOW:back and forth between OSAKA78 and ASK BRAVE
-file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOCS/INFO%20BUTTON.md
+file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOC/INFO%20BUTTON.md
 rel:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/INFO_TAG_DUMP.md
 -->
 ## DESIGN DOCUMENT
@@ -25,8 +25,6 @@ Click the button, the `info` string appears in a tooltip.
 #### TOGGLE OFF everything resets to default state.
 
 ### DESIGN WITH FUTURE IN MIND (FOOTNOTES DD1*)
-
-
 
 ## WHY PHILOSOPHICLY
 The philosophy of SIPxGT7 UI, INFO, TOOLTIPS, CONTEXT MENU, AUTOHIDE MAIN MENU, DOCS is all the same. The thing should be literally and obviously self evident, behave naturally and look beautiful, whatever the thing is... 
@@ -65,10 +63,6 @@ const nodeIndex
 function fit
 e.stopPropagation
 ```
-
-
-
-
 ## ORDER OF OPERATIONS
 
 ```js
@@ -167,8 +161,39 @@ function TTinfo(IB, text) {
 ```
 ### MH8 
 ```js
-const IS = document.querySelector('.info-active');
-if (IS && !IS.contains(e.target)) IS.remove();
+// EVENT MANAGER PERFECT CALLS
+// CALL HOTZONE
+//...
+  allOverlays.forEach(o => {
+    if (o.getPosition() && !o.getElement().contains(e.target))
+      o.setPosition(undefined);
+  });
+  // MH8
+  const IS = document.querySelector('.info-active');
+  if (IS && !IS.contains(e.target)) IS.remove();
+```
+It does this:
+
+1. `document.querySelector('.info-active')` — finds the info tooltip on screen. If there is none, `IS` is null.
+2. `!IS.contains(e.target)` — checks if the click landed on the tooltip itself. If the click is somewhere else, this is true.
+3. `IS.remove()` — deletes the tooltip from the page.
+
+Put together: "If the info tooltip is showing and you clicked somewhere that isn't it, delete it."
+
+That's the same thing the existing `allOverlays.forEach` loop does for the getAltitude overlay. Same pattern. Different target.
+
+It goes inside the existing `document.addEventListener('click', ...)` handler, right next to the `allOverlays` loop. One line. That's the whole CH6.
+### MH9 GENESIS OF SLOW LANE
+```js
+document.addEventListener('click', (e) => {
+  if (!infoOn) return;
+  // MH10
+  const IB = e.target.closest('[data-info]');  // MH10
+  if (IB) {
+    e.stopPropagation();
+    TTinfo(IB, nodeIndex[IB.dataset.info].tags.info);
+  }
+});   
 ```
 ### MH10
 ```js
