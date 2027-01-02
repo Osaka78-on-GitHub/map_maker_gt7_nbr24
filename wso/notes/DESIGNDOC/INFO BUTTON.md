@@ -60,11 +60,11 @@ INFO BUTTON also tests the beginning of `Settings` / `user prefs` / `config` for
 `closest`
 
 ## ORDER OF OPERATIONS
-### refID
-IB info button
+
 ```js
 
 // FILE: xMENU.js
+// KEY: IB refID info button
 // TOP LEVEL SCOPE =====
 let infoOn           // NEW IB1
 // xDS =====
