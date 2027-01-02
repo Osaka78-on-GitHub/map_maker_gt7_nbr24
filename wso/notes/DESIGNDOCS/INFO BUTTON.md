@@ -46,7 +46,7 @@ But communication is hard and that's why exposition exists in movie dialog.
 | key    | description        |
 | ------ | ------------------ |
 | ds     | default state      |
-| SWITCH | execute toggleInfo |
+| SWITCH | toggle info button |
 | show   | show info button   |
 
 | State | Input  | State |
@@ -61,7 +61,7 @@ But communication is hard and that's why exposition exists in movie dialog.
 | ds    | default state     |
 | CLICK | CLICK=ENTER=TAP   |
 | IO    | info overlay      |
-| INFO  | click INFO BUTTON |
+| INFO  | CLICK info button |
 | show  | show info overlay |
 
 | State | Input        | State |
@@ -72,7 +72,7 @@ But communication is hard and that's why exposition exists in movie dialog.
 | show  | CLICK NOT IO | ds    |
 
 wip these terms are muddy
-TTinfo
+show_ixspan
 info overlay
 execute toggleInfo
 
@@ -80,10 +80,10 @@ execute toggleInfo
 
 
 ## HOW: INTERFACE
-- `makeItems`: adds the button when `infoshow` && `t.info`
-- document click listener: catches `[data-info]`, stops propagation, calls `TTinfo`
-- `toggleInfo`: flips `infoshow`, re-renders open menu
-- `TTinfo`: creates span, positions with `fit()`.
+- `makeItems`: adds the button when `ixbtn_on` && `t.info`
+- document click listener: catches `[data-info]`, stops propagation, calls `show_ixspan`
+- `toggleInfo`: flips `ixbtn_on`, re-renders open menu
+- `show_ixspan`: creates span, positions with `fit()`.
 - `IS.remove()` — deletes the tooltip from the page when user clicks out of the hotspot.
 
 
@@ -99,9 +99,9 @@ execute toggleInfo
 ## RAW MATERIALS
 ## NAMES NEW
 ```js
-let infoshow
+let ixbtn_on
 function toggleInfo
-function TTinfo
+function show_ixspan
 data-info
 ```
 
@@ -132,7 +132,7 @@ CHx  refID how concept
 MHx  refID how method
 */
 // TOP LEVEL SCOPE =====
-let infoshow         // NEW MH1 CH1
+let ixbtn_on         // NEW MH1 CH1
 // xDS =====
 const nodes          // MOD     CH1
   toggleInfo         // NEW MH2 CH1
@@ -143,7 +143,7 @@ const nodepool       // MOD     CH1
 function toggleInfo  // NEW MH5 CH1
 // xSHOW =====
 function makeItems   // MOD MH6 CH3,4
-function TTinfo      // NEW MH7 CH5
+function show_ixspan      // NEW MH7 CH5
 // xEVENT =====
 // EVENT MANAGER PERFECT CALLS
 EL click document    // MOD MH8
@@ -153,7 +153,7 @@ EL click document    // NEW MH9 CH2
 ## HOW METHODS
 ### MH1 ON/OFF SWITCH
 ```js
-let infoshow = false;
+let ixbtn_on = false;
 ```
 ### MH2 NODES
 ```js
@@ -195,14 +195,14 @@ This fits stongly with 'prefer builtins' and 'map is not the territory'.
 ```js
 function makeItems() {
 //...
-  const infoBtn = (infoshow && t.info)
+  const infoBtn = (ixbtn_on && t.info)
     ? `<button type="button" class="info" data-info="${fn}" aria-label="Info">i</button>`
     : '';
   return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}${infoBtn}</li>`;
 ```
 ### MH7 NEW TOOLTIP WRITER
 ```js
-function TTinfo(IB, text) {
+function show_ixspan(IB, text) {
   const existing = document.querySelector('.info-active');
   if (existing) existing.remove();
 
@@ -243,12 +243,12 @@ It goes inside the existing `document.addEventListener('click', ...)` handler, r
 ### MH9 GENESIS OF SLOW LANE
 ```js
 document.addEventListener('click', (e) => {
-  if (!infoshow) return;
+  if (!ixbtn_on) return;
   // MH10
   const IB = e.target.closest('[data-info]');  // MH10
   if (IB) {
     e.stopPropagation();
-    TTinfo(IB, nodeIndex[IB.dataset.info].tags.info);
+    show_ixspan(IB, nodeIndex[IB.dataset.info].tags.info);
   }
 });   
 ```
@@ -302,12 +302,12 @@ such as `clickrunner` or `m` HOTKEY, for example.
 ### SLOW LANE functions
 and introducing for the first time:
 
-`TTinfo` is the slow lane. It creates a tooltip span, positions it. It is NOT in the `nodepool`. It is NOT in the LUT. It is a utility function called directly.
+`show_ixspan` is the slow lane. It creates a tooltip span, positions it. It is NOT in the `nodepool`. It is NOT in the LUT. It is a utility function called directly.
 ```
 // FAST LANE UNTOUCHED
 clickrunner → dispatch → nodepool[fn]()
 // SLOW LANE GENESIS
-document EL → closest('[data-info]') → nodeIndex[fn].tags.info → TTinfo()
+document EL → closest('[data-info]') → nodeIndex[fn].tags.info → show_ixspan()
 ```
 ### CH6 HIDE INFO CROSSROADS
 Because the design is geared towards and needed for mobile, we cannot rely on standard tool tip behaviour models.
@@ -321,10 +321,10 @@ That's the whole state-to-state. Two states. One transition. The user doesn't kn
 The info button emulates exactly that. Click info → it appears. Click anywhere else → it's gone. Same as altitude. Same user experience. Different content.
 
 ## HOW: INTERFACE
-- `makeItems`: adds the button when `infoshow` && `t.info`
-- document click listener: catches `[data-info]`, stops propagation, calls `TTinfo`
-- `toggleInfo`: flips `infoshow`, re-renders open menu
-- `TTinfo`: creates span, positions with `fit()`.
+- `makeItems`: adds the button when `ixbtn_on` && `t.info`
+- document click listener: catches `[data-info]`, stops propagation, calls `show_ixspan`
+- `toggleInfo`: flips `ixbtn_on`, re-renders open menu
+- `show_ixspan`: creates span, positions with `fit()`.
 - `IS.remove()` — deletes the tooltip from the page when user clicks out of the hotspot.
 
 
