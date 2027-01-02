@@ -1,15 +1,10 @@
 <!--
+file DDINFOBUTTON
 version:20270102_1
 codename:perfectinformation
-changelog:WHY:document designed to save pain later, based on the methods AWK used to design AWK and Linus uses to work on LINUX. Design Document is a AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say.
-changelog:HOW:back and forth between OSAKA78 and ASK BRAVE
-file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOC/INFO%20BUTTON.md
 -->
-
-
 # DESIGN DOC: INFO BUTTON
 This document lays out a plan for INFO on SIPxGT7.
-
 
 ## WHAT
 ### CURRENT SYSTEM
@@ -65,7 +60,10 @@ INFO BUTTON also tests the beginning of `Settings` / `user prefs` / `config` for
 `closest`
 
 ## ORDER OF OPERATIONS
+### refID
+IB info button
 ```js
+
 // FILE: xMENU.js
 // TOP LEVEL SCOPE =====
 let infoOn           // NEW IB1
@@ -114,10 +112,7 @@ Copy button uses the same pattern. `data-copy` instead of `data-info`.
 Same document listener, one more `closest()` check. Same lane.
 Panel uses the same pattern. Buttons in the panel carry `data-info`.
 No new mechanism. Same lane.
-
+```
 
 The illustration shows the full xMENU structure. New items are marked `// NEW`. Modified items are marked `// MODIFIED`. `clickrunner` is explicitly `// UNTOUCHED — the lead`. You can see at a glance: three new functions, one new state var, one new document listener, one new node. Everything else is where it already is.
 
-# FOOTNOTES
-## DOC: DESIGN DOC WHY
-This document is designed purely to save pain later and is based on the methods AWK used to design AWK and Linus uses to work on LINUX. 'Design Document' is an AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say with no official Design Doc. I will move the Linus ref to the INFO BUTTON notes soon.
