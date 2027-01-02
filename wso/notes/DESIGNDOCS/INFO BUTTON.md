@@ -366,7 +366,6 @@ Panel uses the same pattern. Buttons in the panel carry `data-info`.
 No new mechanism. Same lane.
 
 
-The illustration shows the full xMENU structure. New items are marked `// NEW`. Modified items are marked `// MODIFIED`. `clickrunner` is explicitly `// UNTOUCHED — the lead`. You can see at a glance: three new functions, one new state var, one new document listener, one new node. Everything else is where it already is.
 
 # FOOTNOTES
 ## RELEVANT
