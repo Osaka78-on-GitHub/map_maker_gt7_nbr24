@@ -4,6 +4,7 @@ codename:perfectinformation
 changelog:WHY:document designed to save pain later, based on the methods AWK used to design AWK and Linus uses to work on LINUX. Design Document is a AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say.
 changelog:HOW:back and forth between OSAKA78 and ASK BRAVE
 file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOC/INFO%20BUTTON.md
+rel:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/INFO_TAG_DUMP.md
 -->
 ## DESIGN DOCUMENT
 codename:perfectinformation
@@ -42,24 +43,28 @@ But communication is hard and that's why exposition exists in movie dialog.
 
 
 ## NAMES NEW
-`let infoOn`
-`function toggleInfo`
-`function TTinfo`
-`data-info`
+```js
+let infoOn
+function toggleInfo
+function TTinfo
+data-info
+```
 
 ## NAMES SYS MODIFIED YES
-`function makeItems`
-`const nodepool`
-`const noderelations`
-`const nodes`
-
+```js
+function makeItems
+const nodepool
+const noderelations
+const nodes
+```
 ## NAMES SYS MODIFIED NO
-`function clickrunner`
-`function dispatch`
-`const nodeIndex`
-`function fit`
-`e.stopPropagation`
-
+```js
+function clickrunner
+function dispatch
+const nodeIndex
+function fit
+e.stopPropagation
+```
 
 
 
@@ -163,8 +168,11 @@ No new mechanism. Same lane.
 
 
 The illustration shows the full xMENU structure. New items are marked `// NEW`. Modified items are marked `// MODIFIED`. `clickrunner` is explicitly `// UNTOUCHED — the lead`. You can see at a glance: three new functions, one new state var, one new document listener, one new node. Everything else is where it already is.
+
 # FOOTNOTES
-## DOC: DESIGN DOC WHY
+## RELEVANT
+INFO TAG DUMP https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/INFO_TAG_DUMP.md
+## DOC: DESIGN DOC WHY?
 This document is designed purely to save pain later and is based on the methods AWK used to design AWK and Linus uses to work on LINUX. 'Design Document' is an AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say with no official Design Doc. I will move the Linus ref to the INFO BUTTON notes soon.
 ## NOTE: IB3 NATIVE BUTTON
 This concept is purely ASK BRAVE's idea, and I want to test this concept hard with this INFO BUTTON. The idea arose around the concept of 'Map is not the Territory.' And I believe it is intended to solve:
