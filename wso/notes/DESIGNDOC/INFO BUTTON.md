@@ -44,7 +44,7 @@ But communication is hard and that's why exposition exists in movie dialog.
 
 ## NAMES NEW
 ```js
-let infoOn
+let infoshow
 function toggleInfo
 function TTinfo
 data-info
@@ -77,31 +77,60 @@ e.stopPropagation
 /* KEY =====
 NEW  NAMES NEW
 MOD  NAMES SYS MODIFIED YES
-IBx  refID info button
+CHx  refID how concept
+MHx  refID how method
 */
 // TOP LEVEL SCOPE =====
-let infoOn           // NEW IB1
+let infoshow         // NEW MH1 CH1
 // xDS =====
-const nodes          // MOD IB1
-  toggleInfo         // NEW IB1
-const noderelations  // MOD IB1
-const nodepool       // MOD IB1
-  toggleInfo         // NEW IB1
+const nodes          // MOD     CH1
+  toggleInfo         // NEW MH2 CH1
+const noderelations  // MOD MH3 CH1
+const nodepool       // MOD     CH1
+  toggleInfo         // NEW MH4 CH1
 // xDO =====
-function toggleInfo  // NEW IB1
+function toggleInfo  // NEW MH5 CH1
 // xSHOW =====
-function makeItems   // MOD IB3 IB4
-function TTinfo      // NEW IB5
+function makeItems   // MOD MH6 CH3,4
+function TTinfo      // NEW MH7 CH5
 // xEVENT =====
 // EVENT MANAGER PERFECT CALLS
-EL click   document  // NEW IB2
+EL click document    // NEW MH8 CH2
+  const IB           //     MH9
 ```
-## HOW: CONCEPTS
-
-### IB1: MODULAR not not optimal
-Add new features without slowing down every other thing on the system.
-
-#### METHOD
+## HOW METHODS
+### MH1 ON/OFF SWITCH
+```js
+let infoshow = false;
+```
+### MH2 NODES
+```js
+const nodes = {
+//...
+{ ID: 5, funcname: "toggleInfo",
+  tags: {
+    label: "Info",
+    tooltip: "Toggle info buttons.",
+  }
+```
+### MH3 NODERELATIONS
+```js
+const noderelations = [
+//...
+  { ID: 2,
+    members: [
+//...
+      { type: "fn", ref: 5, role: "item" },
+```
+### MH4 NODEPOOL
+```js
+const nodepool = { 
+//...
+  ...tracks.trackpool,
+  toggleInfo,
+```
+### MH5 TAG ATTRIBUTE CLASS TYPE
+This fits stongly with 'prefer builtins' and 'map is not the territory'.
 ```js
 <button 
   type="button"
@@ -110,23 +139,50 @@ Add new features without slowing down every other thing on the system.
   aria-label="Info"
 >i</button>
 ```
+### MH9
 ```js
-const ib = e.target.closest('[data-info]');
-// ib.dataset.info → "toggleOSM"
+const IB = e.target.closest('[data-info]');
+// IB.dataset.info → "toggleOSM"
 // nodeIndex["toggleOSM"].tags.info → "Toggle split screen with..."   
 ```
-```
-// FAST LANE UNTOUCHED
-clickrunner → dispatch → nodepool[fn]()
-// SLOW LANE GENESIS
-document EL → closest('[data-info]') → nodeIndex[fn].tags.info → TTinfo()
-```
-### IB2: PERFECT CALLS: CALL INFO
+## HOW: CONCEPTS
+
+### CH1: MODULAR not not optimal
+Add new features without slowing down every other thing on the system.
+
+
+### CH2: PERFECT CALLS: CALL INFO
 Document-level listener, that only runs when needed by the presence of the INFO BUTTON being shown on screen. Not per-container. One listener, covers main menu, context menu, future panels, overlays. Add a new container, the info button works in it.
-### IB3: NATIVE BUTTON
+### CH3: NATIVE BUTTON
 The button is a native `<button>`. Free focus, free activation, free TalkBack. No `<li tabindex="0">`. No two-tap bug. 
-### IB4: `data-info="${fn}"` on the button. The document listener reads it, looks up `nodeIndex[fn].tags.info`. No args, no pool, no `dispatch`.
-### IB5: SLOW LANE FAST LANE
+### CH4: HOW INFO BUTT KNOWS WHAT INFO BUTT SHOWS
+`data-info="${fn}"` on the button. The document listener reads it, looks up `nodeIndex[fn].tags.info`. No args, no pool, no `dispatch`.
+
+CH4 answers one question: **how does the button know which info to show?**
+
+It doesn't. It doesn't need to.
+
+```
+<button data-info="toggleOSM">i</button>
+         ^^^^^^^^^^^^^^^^^^^
+         this is just the funcname. a pointer.
+```
+
+When you click it:
+
+```
+IB.dataset.info → "toggleOSM"
+nodeIndex["toggleOSM"].tags.info → "Toggle split screen with OpenStreetMap and Aerial basemaps."
+```
+
+The button carries the **key**. The LUT carries the **value**. The document listener is the bridge between them.
+
+"No args, no pool, no dispatch" means: it doesn't go through the fast lane. It's not in `nodepool`. It's not a node. The document listener does the LUT read itself. Three lines. No `dispatch` call. No `close()`. No `anchor.focus()`. Just: find the button, read the key, look up the text, render it.
+
+CH4 is saying: **the button is a pointer, not a container.** It points at the LUT. The LUT already has the answer.
+
+
+### CH5: SLOW LANE FAST LANE
 Conceptually, you dont want rendering to slow down the next UI interaction. So here we are trying to split off:
 ### FAST LANE functions
 such as `clickrunner` or `m` HOTKEY, for example.
@@ -134,12 +190,20 @@ such as `clickrunner` or `m` HOTKEY, for example.
 and introducing for the first time:
 
 `TTinfo` is the slow lane. It creates a tooltip span, positions it. It is NOT in the `nodepool`. It is NOT in the LUT. It is a utility function called directly.
+```
+// FAST LANE UNTOUCHED
+clickrunner → dispatch → nodepool[fn]()
+// SLOW LANE GENESIS
+document EL → closest('[data-info]') → nodeIndex[fn].tags.info → TTinfo()
+```
 
 ## HOW: INTERFACE
 - `makeItems`: adds the button when `infoOn` && `t.info`
 - document click listener: catches `[data-info]`, stops propagation, calls `TTinfo`
 - `toggleInfo`: flips `infoOn`, re-renders open menu
 - `TTinfo`: creates span, positions with `fit()`, auto-dismisses
+
+
 
 
 ## WHAT BREAKS
@@ -174,7 +238,7 @@ The illustration shows the full xMENU structure. New items are marked `// NEW`. 
 INFO TAG DUMP https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/INFO_TAG_DUMP.md
 ## DOC: DESIGN DOC WHY?
 This document is designed purely to save pain later and is based on the methods AWK used to design AWK and Linus uses to work on LINUX. 'Design Document' is an AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say with no official Design Doc. I will move the Linus ref to the INFO BUTTON notes soon.
-## NOTE: IB3 NATIVE BUTTON
+## NOTE: CH3 NATIVE BUTTON
 This concept is purely ASK BRAVE's idea, and I want to test this concept hard with this INFO BUTTON. The idea arose around the concept of 'Map is not the Territory.' And I believe it is intended to solve:
 - code spaghetti
 - locations for element tags, natural syncronicity between the element and the map of the element.
