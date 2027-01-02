@@ -1,7 +1,7 @@
 // version:20270101_5
 // codename:modprep
-// changelog:why:speed
-// changelog:how:boil down footnotes, ref links
+// changelog:why:clarity
+// changelog:how:annotate CALL HOTZONE to CALL HOTSPOT NOT HOTSPOT
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -392,21 +392,25 @@ function hotzone(e) {
   return e.clientY < 89 && e.clientX < 89;
 }
 // EVENT MANAGER PERFECT CALLS
-// CALL HOTZONE
+// CALL HOTSPOT NOT HOTSPOT
 document.addEventListener('click', (e) => {
   if (clickSuppressNext) {
     clickSuppressNext = false; return;
   }
+  // HZ
   if (hotzone(e)) return;
+  // CX
   if (activeMenu === cxdiv && !cxdiv.contains(e.target)) {
     cxdiv.style.display = 'none';
     cxdiv.inert = true;
     activeMenu = null;
   }
+  // MX
   if (mxbar && !mxbar.contains(e.target)) {
     get_ds();
     mxbar.style.display = 'none';
   }
+  // OL
   allOverlays.forEach(o => {
     if (o.getPosition() && !o.getElement().contains(e.target))
       o.setPosition(undefined);
