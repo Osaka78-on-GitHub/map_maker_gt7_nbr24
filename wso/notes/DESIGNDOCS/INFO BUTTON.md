@@ -65,17 +65,6 @@ function makeItems
 `T.info`
 e.target.closest('[data-info]');
 ```
-NAMES
-`ixspan`
-`info`
-`ixbtn`
-`makeItems`
-`ixbtn_on`
-`T.info`
-`[data-info]`
-`show_ixspan`
-`toggle_ixbtn`
-
 ## STATE TO STATE TABLES
 ### Default State of `ixbtn`
 - `ixbtn` is hidden
@@ -120,41 +109,6 @@ NAMES
 - `toggle_ixbtn`: flips `ixbtn_on`, re-renders open menu
 - `show_ixspan`: creates span, positions with `fit()`.
 - `ixspan.remove()` — deletes the tooltip from the page when user clicks out of the hotspot.
-
-
-
-
-
-
-
-
-
-
-
-## RAW MATERIALS
-## NAMES NEW
-```js
-let ixbtn_on
-function toggle_ixbtn
-function show_ixspan
-data-info
-```
-
-## NAMES SYS MODIFIED YES
-```js
-function makeItems
-const nodepool
-const noderelations
-const nodes
-```
-## NAMES SYS MODIFIED NO
-```js
-function clickrunner
-function dispatch
-const nodeIndex
-function fit
-e.stopPropagation
-```
 ## ORDER OF OPERATIONS
 
 ```js
