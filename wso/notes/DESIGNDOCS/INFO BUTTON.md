@@ -43,6 +43,7 @@ But communication is hard and that's why exposition exists in movie dialog.
 ### Default State of INFO BUTTON
 - info button is hidden
 - info overlay is hidden
+
 | key    | description        |
 | ------ | ------------------ |
 | ds     | default state      |
@@ -56,6 +57,7 @@ But communication is hard and that's why exposition exists in movie dialog.
 
 ### Default State of INFO OVERLAY
 - info overlay is hidden
+
 | key   | description       |
 | ----- | ----------------- |
 | ds    | default state     |
