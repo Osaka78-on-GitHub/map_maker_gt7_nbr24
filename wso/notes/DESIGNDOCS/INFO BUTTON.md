@@ -39,7 +39,64 @@ But communication is hard and that's why exposition exists in movie dialog.
 
 `INFO BUTTON` also tests the seed form or beginnings of `Settings` `user preferences` `user config` for the entirety of SIPxGT7.
 
+## STATE TO STATE TABLES
+### Default State of INFO BUTTON
+- info button is hidden
+- info overlay is hidden
+| key    | description        |
+| ------ | ------------------ |
+| ds     | default state      |
+| SWITCH | execute toggleInfo |
+| show   | show info button   |
 
+| State | Input  | State |
+| ----- | ------ | ----- |
+| ds    | SWITCH | show  |
+| show  | SWITCH | ds    |
+
+### Default State of INFO OVERLAY
+- info overlay is hidden
+| key   | description       |
+| ----- | ----------------- |
+| ds    | default state     |
+| CLICK | CLICK=ENTER=TAP   |
+| IO    | info overlay      |
+| INFO  | click INFO BUTTON |
+| show  | show info overlay |
+
+| State | Input        | State |
+| ----- | ------------ | ----- |
+| ds    | INFO         | show  |
+| show  | INFO         | ds    |
+| show  | CLICK IO     | show  |
+| show  | CLICK NOT IO | ds    |
+
+wip these terms are muddy
+TTinfo
+info overlay
+execute toggleInfo
+
+
+
+
+## HOW: INTERFACE
+- `makeItems`: adds the button when `infoshow` && `t.info`
+- document click listener: catches `[data-info]`, stops propagation, calls `TTinfo`
+- `toggleInfo`: flips `infoshow`, re-renders open menu
+- `TTinfo`: creates span, positions with `fit()`.
+- `IS.remove()` — deletes the tooltip from the page when user clicks out of the hotspot.
+
+
+
+
+
+
+
+
+
+
+
+## RAW MATERIALS
 ## NAMES NEW
 ```js
 let infoshow
@@ -138,7 +195,7 @@ This fits stongly with 'prefer builtins' and 'map is not the territory'.
 ```js
 function makeItems() {
 //...
-  const infoBtn = (infoOn && t.info)
+  const infoBtn = (infoshow && t.info)
     ? `<button type="button" class="info" data-info="${fn}" aria-label="Info">i</button>`
     : '';
   return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}${infoBtn}</li>`;
@@ -186,7 +243,7 @@ It goes inside the existing `document.addEventListener('click', ...)` handler, r
 ### MH9 GENESIS OF SLOW LANE
 ```js
 document.addEventListener('click', (e) => {
-  if (!infoOn) return;
+  if (!infoshow) return;
   // MH10
   const IB = e.target.closest('[data-info]');  // MH10
   if (IB) {
@@ -264,20 +321,16 @@ That's the whole state-to-state. Two states. One transition. The user doesn't kn
 The info button emulates exactly that. Click info → it appears. Click anywhere else → it's gone. Same as altitude. Same user experience. Different content.
 
 ## HOW: INTERFACE
-- `makeItems`: adds the button when `infoOn` && `t.info`
+- `makeItems`: adds the button when `infoshow` && `t.info`
 - document click listener: catches `[data-info]`, stops propagation, calls `TTinfo`
-- `toggleInfo`: flips `infoOn`, re-renders open menu
-- `TTinfo`: creates span, positions with `fit()`, auto-dismisses
+- `toggleInfo`: flips `infoshow`, re-renders open menu
+- `TTinfo`: creates span, positions with `fit()`.
+- `IS.remove()` — deletes the tooltip from the page when user clicks out of the hotspot.
 
 
 
 
-## WHAT BREAKS
-Nothing. `clickrunner` is the lead. He is untouched.
-The slow lane is bolted below him. He never sees it.
-`stopPropagation` is the wall. The info button click
-dies before it reaches `clickrunner`. No existing
-code path is modified.
+
 
 ## NEXT STEPS THIS DOC FORESEES AS POSSIBLE
 *IF THE IDEAS PRESENTED HERE ARE TRUE.*
