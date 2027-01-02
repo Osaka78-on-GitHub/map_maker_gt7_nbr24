@@ -1,7 +1,7 @@
-// version:20270102_1
+// version:20270102_2
 // codename:modprep
 // changelog:why:clarity
-// changelog:how:annotate CALL HOTZONE to CALL HOTSPOT NOT HOTSPOT
+// changelog:how:change `const t` to `const T` for tags to match CANONxMENU.md
 // file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/tools/SIPxMAP/xMENU.js
 // live:https://osaka78-on-github.github.io/map_maker_gt7_nbr24/
 // ref:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/NAMES/CANONxMENU.md
@@ -247,8 +247,8 @@ function set_ds(el, ds) {
 function makeItems(mapID) {
   return getItems(mapID)
     .map(fn => {
-      const t = nodeIndex[fn].tags;
-      const describedBy = t.tooltip ? ` aria-describedby="TT-${fn}"` : '';
+      const T = nodeIndex[fn].tags;
+      const describedBy = T.tooltip ? ` aria-describedby="TT-${fn}"` : '';
       return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}</li>`;
     })
     .join('');
@@ -330,9 +330,9 @@ function TTinit(container) {
 function TTmake(mapID) {
   return getItems(mapID)
     .map(fn => {
-      const t = nodeIndex[fn].tags;
-      return t.tooltip
-        ? `<span id="TT-${fn}" role="tooltip" class="tooltip">${t.tooltip}</span>`
+      const T = nodeIndex[fn].tags;
+      return T.tooltip
+        ? `<span id="TT-${fn}" role="tooltip" class="tooltip">${T.tooltip}</span>`
         : '';
     })
     .join('');
