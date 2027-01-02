@@ -3,7 +3,7 @@ version:20270102_1
 codename:perfectinformation
 changelog:WHY:document designed to save pain later, based on the methods AWK used to design AWK and Linus uses to work on LINUX. Design Document is a AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say.
 changelog:HOW:back and forth between OSAKA78 and ASK BRAVE
-file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOC/INFO%20BUTTON.md
+file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOCS/INFO%20BUTTON.md
 rel:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/INFO_TAG_DUMP.md
 -->
 ## DESIGN DOCUMENT
@@ -28,7 +28,7 @@ Click the button, the `info` string appears in a tooltip.
 
 
 
-## WHY
+## WHY PHILOSOPHICLY
 The philosophy of SIPxGT7 UI, INFO, TOOLTIPS, CONTEXT MENU, AUTOHIDE MAIN MENU, DOCS is all the same. The thing should be literally and obviously self evident, behave naturally and look beautiful, whatever the thing is... 
 
 But communication is hard and that's why exposition exists in movie dialog. 
@@ -95,8 +95,9 @@ function makeItems   // MOD MH6 CH3,4
 function TTinfo      // NEW MH7 CH5
 // xEVENT =====
 // EVENT MANAGER PERFECT CALLS
-EL click document    // NEW MH8 CH2
-  const IB           //     MH9
+EL click document    // MOD MH8
+EL click document    // NEW MH9 CH2
+  const IB           //     MH10
 ```
 ## HOW METHODS
 ### MH1 ON/OFF SWITCH
@@ -139,7 +140,37 @@ This fits stongly with 'prefer builtins' and 'map is not the territory'.
   aria-label="Info"
 >i</button>
 ```
-### MH9
+### MH6 MODIFY EXISTING FUNC
+```js
+function makeItems() {
+//...
+  const infoBtn = (infoOn && t.info)
+    ? `<button type="button" class="info" data-info="${fn}" aria-label="Info">i</button>`
+    : '';
+  return `<li role="menuitem" tabindex="0" data-action="${fn}"${describedBy}>${getLabel(fn)}${infoBtn}</li>`;
+```
+### MH7 NEW TOOLTIP WRITER
+```js
+function TTinfo(IB, text) {
+  const existing = document.querySelector('.info-active');
+  if (existing) existing.remove();
+
+  const span = document.createElement('span');
+  span.setAttribute('role', 'tooltip');
+  span.className = 'tooltip info-active';
+  span.textContent = text;
+  document.body.appendChild(span);
+  const r = IB.getBoundingClientRect();
+  fit(span, r.right, r.top);
+  span.style.visibility = 'visible';
+}   
+```
+### MH8 
+```js
+const IS = document.querySelector('.info-active');
+if (IS && !IS.contains(e.target)) IS.remove();
+```
+### MH10
 ```js
 const IB = e.target.closest('[data-info]');
 // IB.dataset.info → "toggleOSM"
@@ -196,6 +227,16 @@ clickrunner → dispatch → nodepool[fn]()
 // SLOW LANE GENESIS
 document EL → closest('[data-info]') → nodeIndex[fn].tags.info → TTinfo()
 ```
+### CH6 HIDE INFO CROSSROADS
+Because the design is geared towards and needed for mobile, we cannot rely on standard tool tip behaviour models.
+The dismissal/hide of the overlay needs to follow the pattern in getAltitude. If that is achievable then we have accomplished the 'WHY PHILOSOPHICLY' section.
+
+The current state to state for user dismissal of the getAltitude overlay is this:
+User sees it → click anywhere that isn't it → user doesn't see it.
+
+That's the whole state-to-state. Two states. One transition. The user doesn't know or care about getPosition(), allCoords, or isConnected. They see a thing, they tap somewhere else, the thing is gone.
+
+The info button emulates exactly that. Click info → it appears. Click anywhere else → it's gone. Same as altitude. Same user experience. Different content.
 
 ## HOW: INTERFACE
 - `makeItems`: adds the button when `infoOn` && `t.info`
