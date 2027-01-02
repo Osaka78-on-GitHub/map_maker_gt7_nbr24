@@ -15,16 +15,28 @@ This document lays out a plan for INFO on SIPxGT7.
 ## WHAT
 ### CURRENT SYSTEM
 - An INFO toggle in the main menu
-- drawing data for tooltip from existing `const nodes: info` aka `info`
+- A styled span `ixspan` drawing data from existing `const nodes: info` aka `info`
+
+#### Example of existing `info` tag:
+```js
+const nodes = [
+  { ID: 1, funcname: "toggleOSM",
+    tags: { 
+      label: "OpenStreetMap",
+      tooltip: "Toggle OpenStreetMap.",
+      info: "Toggle split screen with OpenStreetMap and Aerial basemaps.",
+    }
+  },
+```
 
 #### TOGGLE ON every menu item that has:
-an `INFO BUTTON` is a small "i" button justified right for every menu item where `info` is available.
-
-Click the button, the `info` string appears in a tooltip.
-
+An INFO BUTTON, aka `ixbtn`, which is a small "i" button justified right for every menu item where `info` is available.
 #### TOGGLE OFF everything resets to default state.
 
-### DESIGN WITH FUTURE IN MIND (FOOTNOTES DD1*)
+#### Click `ixbtn` > `info` string shows in `ixspan`.
+
+
+
 
 ## WHY PHILOSOPHICLY
 The philosophy of SIPxGT7 UI, INFO, TOOLTIPS, CONTEXT MENU, AUTOHIDE MAIN MENU, DOCS is all the same. The thing should be literally and obviously self evident, behave naturally and look beautiful, whatever the thing is... 
@@ -35,9 +47,9 @@ But communication is hard and that's why exposition exists in movie dialog.
 
 `info` has always been planned as the answer to no tooltips on mobile.
 
-`INFO BUTTON` makes `info` available to any facet of SIPxGT7, for any reason, in a simple fashion.
+`ixbtn` makes `info` available to any facet of SIPxGT7, for any reason, in a simple fashion.
 
-`INFO BUTTON` also tests the seed form or beginnings of `Settings` `user preferences` `user config` for the entirety of SIPxGT7.
+`ixbtn` also tests the seed form or beginnings of `Settings` `user preferences` `user config` for the entirety of SIPxGT7.
 
 ## RAW MATERIALS
 ## NAMES NEW
@@ -47,40 +59,50 @@ function toggle_ixbtn
 function show_ixspan
 data-info
 ```
+NAMES
+`ixspan`
+`info`
+`ixbtn`
+`makeItems`
+`ixbtn_on`
+`t.info`
+`[data-info]`
+`show_ixspan`
+`toggle_ixbtn`
 
 ## STATE TO STATE TABLES
-### Default State of INFO BUTTON
-- info button is hidden
-- info overlay is hidden
+### Default State of `ixbtn`
+- `ixbtn` is hidden
+- `ixspan` is hidden
 
-| key    | description        |
-| ------ | ------------------ |
-| ds     | default state      |
-| SWITCH | toggle info button |
-| show   | show info button   |
+| key    | description    |
+| ------ | ---------------|
+| ds     | default state  |
+| SWITCH | toggle `ixbtn` |
+| show   | show `ixbtn`   |
 
 | State | Input  | State |
 | ----- | ------ | ----- |
 | ds    | SWITCH | show  |
 | show  | SWITCH | ds    |
 
-### Default State of INFO OVERLAY
-- info span is hidden
+### Default State of `ixspan`
+- `ixspan` is hidden
 
-| key   | description       |
-| ----- | ----------------- |
-| ds    | default state     |
-| CLICK | CLICK=ENTER=TAP   |
-| IO    | info overlay      |
-| INFO  | CLICK info button |
-| show  | show info overlay |
+| key   | description     |
+| ----- | ----------------|
+| ds    | default state   |
+| CLICK | CLICK=ENTER=TAP |
+| IS    | `ixspan`        |
+| INFO  | CLICK `ixbtn`   |
+| show  | show `ixspan`   |
 
 | State | Input        | State |
-| ----- | ------------ | ----- |
+| ----- | -------------|-------|
 | ds    | INFO         | show  |
 | show  | INFO         | ds    |
-| show  | CLICK IO     | show  |
-| show  | CLICK NOT IO | ds    |
+| show  | CLICK IS     | show  |
+| show  | CLICK not IS | ds    |
 
 
 
@@ -169,7 +191,7 @@ const nodes = {
 { ID: 5, funcname: "toggle_ixbtn",
   tags: {
     label: "Info",
-    tooltip: "Toggle info buttons.",
+    tooltip: "Toggle info.",
   }
 ```
 ### MH3 NODERELATIONS
@@ -274,7 +296,7 @@ Add new features without slowing down every other thing on the system.
 
 
 ### CH2: PERFECT CALLS: CALL INFO
-Document-level listener, that only runs when needed by the presence of the INFO BUTTON being shown on screen. Not per-container. One listener, covers main menu, context menu, future panels, overlays. Add a new container, the info button works in it.
+Document-level listener, that only runs when needed by the presence of the `ixbtn` being shown on screen. Not per-container. One listener, covers main menu, context menu, future panels, overlays. Add a new container, the `ixbtn` works in it.
 ### CH3: SLOW LANE FAST LANE
 Conceptually, you dont want rendering to slow down the next UI interaction. So here we are trying to split off:
 ### FAST LANE functions
@@ -328,7 +350,7 @@ User sees it → click anywhere that isn't it → user doesn't see it.
 
 That's the whole state-to-state. Two states. One transition. The user doesn't know or care about getPosition(), allCoords, or isConnected. They see a thing, they tap somewhere else, the thing is gone.
 
-The info button emulates exactly that. Click info → it appears. Click anywhere else → it's gone. Same as altitude. Same user experience. Different content.
+The `ixbtn` emulates exactly that. Click info → it appears. Click anywhere else → it's gone. Same as altitude. Same user experience. Different content.
 
 ## HOW: INTERFACE
 - `makeItems`: adds the button when `ixbtn_on` && `t.info`
@@ -344,9 +366,9 @@ The info button emulates exactly that. Click info → it appears. Click anywhere
 
 ## NEXT STEPS THIS DOC FORESEES AS POSSIBLE
 *IF THE IDEAS PRESENTED HERE ARE TRUE.*
-
+### DESIGN WITH FUTURE IN MIND
 ### FUTURE SYSTEM
-As CURRENT SYSTEM (DD1*) but implemented by `context menu`, `config` and/or `settings`, accross SIPxGT7. Nothing currently exists to test drive this fully. But thought needs to go into things such as mechanisms to bolt `info` onto anything.
+As CURRENT SYSTEM but implemented by `context menu`, `config` and/or `settings`, accross SIPxGT7. Nothing currently exists to test drive this fully. But thought needs to go into things such as mechanisms to bolt `info` onto anything.
 
 #### TOGGLE ON as CURRENT SYSTEM
 but system wide on the 'Settings' level. Persists accross F5.
@@ -384,3 +406,14 @@ c ixtitle, ixtag, ixtype <-whatever ix is in the code
 ### clear names (c)
 c show_ixspan
 c toggle_ixbtn
+
+NAMES
+const ixspan
+const nodes = [tags:info:]
+const ixbtn
+function makeItems
+let ixbtn_on
+`t.info`
+`[data-info]`
+`show_ixspan`
+`toggle_ixbtn`
