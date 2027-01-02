@@ -305,7 +305,7 @@ CH5 answers one question: **how does the button know which info to show?**
 It doesn't. It doesn't need to.
 
 ```
-<button data-info="toggleOSM">i</button>
+<button data-info="toggleOSM">ⓘ</button>
          ^^^^^^^^^^^^^^^^^^^
          this is just the funcname. a pointer.
 ```
