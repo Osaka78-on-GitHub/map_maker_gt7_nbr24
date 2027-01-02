@@ -8,6 +8,8 @@ rel:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes
 -->
 ## DESIGN DOCUMENT
 codename:perfectinformation
+author:OSAKA78
+author:ASK BRAVE
 
 # INFO BUTTON
 This document lays out a plan for INFO on SIPxGT7.
