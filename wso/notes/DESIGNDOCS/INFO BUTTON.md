@@ -380,20 +380,20 @@ This concept is purely ASK BRAVE's idea, and I want to test this concept hard wi
 - future bugs caused by issues related to the dead bugs the above solutions killed.
 ## CLARIFICATION EXAMPLES
 ### muddy names (m) need to raise from generic
-m info <-reserved for info, data-info, tag: info, T.info
+m `info` <-reserved for info, data-info, tag: info, T.info
 
-m info overlay 
+m `info overlay` 
 
-m toggleInfo
+m `toggleInfo`
 
-c ixspan,ixdiv,ixoverlay,ix??? <-specific to context
+c `ixspan` `ixdiv` `ixoverlay` `ix???` <-specific to context
 
-c toggle_ixbtn
+c `toggle_ixbtn`
 
-c ixtitle, ixtag, ixtype <-whatever ix is in the code
+c `ixtitle` `ixtag` `ixtype` <-whatever ix is in the code
 ### clear names (c)
 
-c show_ixspan
+c `show_ixspan`
 
-c toggle_ixbtn
+c `toggle_ixbtn`
 
