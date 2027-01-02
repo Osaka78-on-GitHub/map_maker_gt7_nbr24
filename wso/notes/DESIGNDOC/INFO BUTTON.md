@@ -2,6 +2,9 @@
 file DDINFOBUTTON
 version:20270102_1
 codename:perfectinformation
+changelog:WHY:document designed to save pain later, based on the methods AWK used to design AWK and Linus uses to work on LINUX. Design Document is a AWK term, Linus uses the back and forth of the mailing list, patchnotes and Linus final say.
+changelog:HOW:back and forth between OSAKA78 and ASK BRAVE
+file:https://github.com/Osaka78-on-GitHub/map_maker_gt7_nbr24/blob/main/wso/notes/DESIGNDOC/INFO%20BUTTON.md
 -->
 # DESIGN DOC: INFO BUTTON
 This document lays out a plan for INFO on SIPxGT7.
