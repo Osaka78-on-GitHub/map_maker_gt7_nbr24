@@ -381,12 +381,19 @@ This concept is purely ASK BRAVE's idea, and I want to test this concept hard wi
 ## CLARIFICATION EXAMPLES
 ### muddy names (m) need to raise from generic
 m info <-reserved for info, data-info, tag: info, T.info
+
 m info overlay 
+
 m toggleInfo
+
 c ixspan,ixdiv,ixoverlay,ix??? <-specific to context
+
 c toggle_ixbtn
+
 c ixtitle, ixtag, ixtype <-whatever ix is in the code
 ### clear names (c)
+
 c show_ixspan
+
 c toggle_ixbtn
 
